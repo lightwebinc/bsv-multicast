@@ -296,7 +296,7 @@ routes, and ask nothing per proof.
 |---|---|
 | [overlay-bridge](https://github.com/lightwebinc/overlay-bridge) | serves `/v1/tip`, `/v1/root/{height}` and `/v1/header/{hash}` from the headers it receives on the BRC-135 lane |
 | [bcommon](https://github.com/lightwebinc/bcommon) `headers` | a client: root at a height, the tip, and a follower of the stream that drops kept roots on a reorganization |
-| bheader | a header daemon (`bheaderd`) that serves every route here from more than one source, with the checks of the service requirements |
+| [bheader](https://github.com/lightwebinc/bheader) | a header daemon (`bheaderd`) that serves every route here from more than one source, with the checks of the service requirements; beside them it answers the chaintracks routes a BRC-100 wallet's chain tracker calls, from the same chain |
 
 ## References
 
