@@ -94,6 +94,12 @@
   under review; wire version 0): soft-state interest in whole overlay
   topics, sent hop by hop over UDP 8729 from hosts through optional relays to
   the delivery edge, which applies it to the consumer's delivery filter
+- [Block Header Service Interface](brc-tbd-block-header-service.md) (draft,
+  not yet proposed; no number assigned): five read-only HTTP routes by which
+  a verifier asks a header service for the Merkle root at a height, the tip
+  and a header, and is pushed each new tip with what a reorganization
+  removed; "no such header" (404) is kept apart from "cannot say" (503), and
+  the caller is never identified
 - [Lane Numbering](lane-numbering.md): the port names the side of the fabric
   a lane sits on; fabric-side 872x, consumer-side one decade per bridge
 - [Deliver Once per Landing Site](deliver-once.md): one delivery slot per
