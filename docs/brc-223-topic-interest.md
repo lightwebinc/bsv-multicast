@@ -2,10 +2,9 @@
 
 Jeff Harris (jeff@lightweb.net)
 
-> **Canonical spec:** BRC-223, proposed in
-> [bsv-blockchain/BRCs pull request 391](https://github.com/bsv-blockchain/BRCs/pull/391)
-> as `transactions/0223.md` and under review there. This copy carries the
-> same text with links to the sibling documents in this directory.
+> **Canonical spec:** [BRC-223](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0223.md).
+> This copy carries the same text with links to the sibling documents in
+> this directory.
 
 ## Abstract
 
