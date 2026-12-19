@@ -90,10 +90,12 @@
   Companion to BRC-148: assigns FrameVer `0x09` and fixes the object frame
   plus the submission/delivery record grammars (open-port `0xBEEF` tag
   detection)
-- [BRC-223 Topic Interest](brc-223-topic-interest.md) (proposed upstream,
-  under review; wire version 0): soft-state interest in whole overlay
-  topics, sent hop by hop over UDP 8729 from hosts through optional relays to
-  the delivery edge, which applies it to the consumer's delivery filter
+- [BRC-223 Topic Interest](brc-223-topic-interest.md) (merged upstream at
+  wire version 0; wire version 1 in BRCs pull request 405): soft-state
+  interest in whole overlay topics, sent hop by hop over UDP 8729 from hosts
+  through optional relays to the delivery edge, which applies it to the
+  consumer's delivery filter. Version 1 adds signed mode and admission by
+  proof (Internet Postage)
 - [Block Header Service Interface](brc-tbd-block-header-service.md) (draft,
   not yet proposed; no number assigned): five read-only HTTP routes by which
   a verifier asks a header service for the Merkle root at a height, the tip
