@@ -6,7 +6,7 @@ Jeff Harris (jeff@lightweb.net)
 > [bsv-blockchain/BRCs](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0223.md),
 > merged at wire version 0 in
 > [pull request 391](https://github.com/bsv-blockchain/BRCs/pull/391). Wire
-> version 1 is the amendment in
+> version 1, signed mode, is the amendment in
 > [pull request 405](https://github.com/bsv-blockchain/BRCs/pull/405). This
 > copy carries the amended text, with links to the sibling documents in this
 > directory.
@@ -28,11 +28,9 @@ number of topics.
 
 This BRC specifies wire versions 0 and 1. Version 1 adds signed mode, in which
 every message carries a [BRC-77](https://github.com/bsv-blockchain/BRCs/blob/master/peer-to-peer/0077.md) signature by the
-sender's key, and admission by proof: a hop may hold a topic beyond what it
-grants a principal freely when the record carries a proof. The first kind of
-proof is Internet Postage, a stamp of mined coin that its minter keeps. A fifth
-message, PROOF, hands a hop the object a proof rests on. A version 1 hop that
-asks for no signature serves a version 0 sender unchanged.
+sender's key, so a hop knows who asks beyond the source address. A version 1
+hop that asks for no signature serves a version 0 sender unchanged. Version 1
+also reserves code points for admission by proof, to be specified separately.
 
 ## Copyright
 
@@ -57,9 +55,7 @@ MLDv2 at the edges and mBGP in the core, applied at the service edge.
 Version 0 identifies a sender by its source address alone, so any host inside
 a consumer's prefixes can ask in the consumer's name, and a party on the path
 can forge. BRC-82 names the measure this needs: to "authenticate and authorize
-multicast subscriptions". Version 1 binds each message to a key, and lets a
-hop ask for a proof before it holds a topic the principal's bound does not
-cover. A proof admits a topic; it pays no one.
+multicast subscriptions". Version 1 binds each message to a key.
 
 ## Specification
 
@@ -80,8 +76,9 @@ Out of scope:
   carries interest, and nothing upstream of a delivery edge grows with the
   number of topics.
 - **Payment.** An interest carries no payment and changes nothing about how
-  delivery is paid for. A proof (version 1) admits a topic and pays no one: a
-  stamp's coin stays with its minter.
+  delivery is paid for.
+- **Admission by proof.** Version 1 reserves code points for it (Reserved Code
+  Points); it is to be specified separately.
 - **Parts of topics.** Interest names whole topics; overlays have no sub-topics.
 - **Delivery guarantees.** A delivery lane ([BRC-149](brc-149-beef-object-frame.md)) stays
   at-most-once ([Lane Numbering][lanes]); interest adds no repair or replay.
@@ -110,8 +107,6 @@ the structure described. Examples use `2001:db8::/32` and `192.0.2.0/24`.
 | SenderID | the sender identity: a nonzero 64-bit value naming one sender at its source address |
 | Delivered scope | the groups one path delivers on one plane ([BRC-148](brc-148-shard-domain-beef-plane.md)) |
 | Interest key | the key a sender signs with in version 1; a compressed secp256k1 public key |
-| Proof | what admits a topic at a hop beyond the principal's bound: a value on the record, resting on an object the hop holds |
-| Door | a hop that admits topics by proof, and its key, D |
 
 ### Roles and Topology
 
@@ -133,7 +128,7 @@ the structure described. Examples use `2001:db8::/32` and `192.0.2.0/24`.
    address of each datagram: a terminus from the consumer's own addresses, a
    relay from the prefixes it is configured to accept. Version 0 carries no
    signature. In version 1 a hop may also require that every message be signed
-   by a key it accepts (Signed Mode). A credential is good at one hop only and
+   by a key it accepts (Signed Mode). A signature is good at one hop only and
    never travels past it (Relay Behavior).
 
 ### Transport
@@ -168,8 +163,8 @@ Every message starts with the same 40-byte header.
 Offset  Size  Field
      0     4  NetworkMagic  0xE3E1F3E8
      4     2  ProtoVer      0x02BF
-     6     1  MsgType       0x50 ANNOUNCE, 0x51 DIGEST, 0x52 ACK, 0x53 RESYNC,
-                            0x54 PROOF (version 1)
+     6     1  MsgType       0x50 ANNOUNCE, 0x51 DIGEST, 0x52 ACK, 0x53 RESYNC;
+                            0x54 reserved (version 1)
      7     1  Flags         per message type, below
      8     1  Version       wire version: 0 or 1
      9     1  Hops          relays between the farthest announcer and the sender;
@@ -186,25 +181,23 @@ Offset  Size  Field
 Reserved bytes, and flag bits not defined for a message type, MUST be zero on
 send and MUST be ignored on receipt. A receiver MUST discard, without an answer,
 a datagram shorter than 40 bytes, one that does not start with the magic and
-ProtoVer above, and one whose MsgType is not 0x50 to 0x53 (a version 0
-receiver) or 0x50 to 0x54 (a version 1 receiver).
+ProtoVer above, and one whose MsgType is not 0x50 to 0x53.
 
 | Flag | Bit | Messages | Meaning |
 |---|---|---|---|
 | ScopeWanted | 0x01 | ANNOUNCE, DIGEST | include the delivered scope in the answer |
 | Sync | 0x02 | ANNOUNCE | part of a full replay; informational |
 | Probe | 0x02 | DIGEST | answer only: compare, refresh and remove nothing |
-| TermsWanted | 0x04 | ANNOUNCE, DIGEST, PROOF (version 1) | include the hop's terms in the answer |
 | NoticesTruncated | 0x01 | ACK | more notices exist than the ACK holds |
 
 **Version.** The header layout is the same in every version, so a receiver can
 always answer a version it does not implement. A receiver MUST answer an
-ANNOUNCE, DIGEST or PROOF from an identified source whose Version it does not
-implement, and a PROOF whose Version is 0, with an ACK of result 5 (version):
-the header alone, carrying the highest Version the receiver implements, Token
-0, and the SenderID and Seq of the request. It MUST apply nothing. A version 1
-receiver implements version 0 as well, and answers every other message in the
-Version of the message it answers.
+ANNOUNCE or DIGEST from an identified source whose Version it does not
+implement with an ACK of result 5 (version): the header alone, carrying the
+highest Version the receiver implements, Token 0, and the SenderID and Seq of
+the request. It MUST apply nothing. A version 1 receiver implements version 0
+as well, and answers every other message in the Version of the message it
+answers.
 
 **Hops.** An announcer sends 0; a relay sends one more than the largest Hops
 below it (see Relay Behavior). A receiver MUST refuse a message whose Hops
@@ -218,20 +211,21 @@ source address. A receiver MUST discard an ANNOUNCE or DIGEST with SenderID 0.
 
 | | Version 0 | Version 1 adds |
 |---|---|---|
-| Messages | ANNOUNCE, DIGEST, ACK, RESYNC | PROOF (0x54) |
-| Extensions | delivery, scope, notice, assign | terms (0x06), signature (0x87), proof (0x88); a DIGEST and a PROOF have a message extension area |
-| Flags | ScopeWanted, Sync, Probe, NoticesTruncated | TermsWanted |
+| Messages | ANNOUNCE, DIGEST, ACK, RESYNC | none |
+| Extensions | delivery, scope, notice, assign | signature (0x87); a DIGEST has a message extension area |
+| Flags | ScopeWanted, Sync, Probe, NoticesTruncated | none |
 | Results | 0 to 6 | 7 (signature) |
-| Statuses | 0x00 to 0x06, 0x80 to 0x82 | 0x07, 0x08, 0x09, 0x83 |
+| Statuses | 0x00 to 0x06, 0x80 to 0x82 | none |
+| Reserved | | message 0x54, flag 0x04, extensions 0x06 and 0x88, statuses 0x07 to 0x09 and 0x83 (Reserved Code Points) |
 
 A sender speaks version 1 when it signs, and version 0 when it does not. A
-version 1 hop in open mode (Signed Mode) serves a version 0 sender exactly as a
-version 0 hop does: it answers in version 0, sends no terms, and refuses a
-version 1 extension in a version 0 message as it refuses any critical type it
-does not implement (0x05). A version 0 hop answers a version 1 message with
-result 5; a sender that signs treats that as any result 5 and does not fall
-back to unsigned messages, which would make it a different sender at a hop
-that takes both.
+version 1 hop in open mode (Signed Mode) serves a version 0 sender as a
+version 0 hop does (but see Reserved Code Points): it answers in version 0,
+and refuses a version 1 extension in a version 0 message as it refuses any
+critical type it does not implement (0x05). A version 0 hop answers a
+version 1 message with result 5; a sender that signs treats that as any
+result 5 and does not fall back to unsigned messages, which would make it a
+different sender at a hop that takes both.
 
 ### Messages
 
@@ -287,8 +281,8 @@ adversary.
 
 #### ACK (0x52)
 
-Sent downward: the interest acknowledgment. It answers one ANNOUNCE, DIGEST or
-PROOF and echoes its SenderID and Seq. It is not the ACK of
+Sent downward: the interest acknowledgment. It answers one ANNOUNCE or DIGEST
+and echoes its SenderID and Seq. It is not the ACK of
 [BRC-126](brc-126-retransmission-protocol.md) (0x12); here ACK means 0x52.
 
 ```text
@@ -314,9 +308,7 @@ zero. The lifetimes MUST satisfy 0 < Min <= Default <= Max.
 
 A status names a record of the ANNOUNCE answered by its position, from 0. Only
 records whose status is not 0 are listed, in record order; an ACK to a DIGEST
-lists none. An ACK to a PROOF lists one status, at index 0, for the whole
-proof object, and only when it answers the piece that finished the object or
-refuses the object; that status is listed even when it is 0 (PROOF).
+lists none.
 
 ```text
 Offset  Size  Field
@@ -347,41 +339,6 @@ and Count 0. SenderID names the sender poked; 0 pokes every sender at the
 address. It carries no authority: the answer to the DIGEST it prompts decides
 what happens.
 
-#### PROOF (0x54)
-
-Version 1. Sent upward: one piece of a proof object, an object a proof rests
-on that is too large for a record, such as a sheet of stamps (Internet
-Postage). It is answered with an ACK.
-
-```text
-Offset  Size  Field
-     0    40  Header      Count 0
-    40     1  Kind        the object's kind
-    41     3  Reserved
-    44     4  Total       the object's length in bytes, at least 1
-    48     4  Offset      where this piece starts in the object
-    52    32  Hash        SHA-256 of the whole object
-    84     2  PieceLen
-    86     *  Piece
-     *     *  Extensions  the message extension area: the signature
-```
-
-A PROOF is malformed when it is shorter than 86 bytes, when PieceLen runs past
-the end of the datagram, or when Offset + PieceLen exceeds Total.
-
-| Kind | Object |
-|---|---|
-| 1 | sheet: a sheet of stamps as Atomic BEEF ([BRC-95](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0095.md)) holding the sheet alone with its own Merkle path ([BRC-74](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0074.md)): one transaction and one BUMP (Internet Postage) |
-| 2 | address certificate: reserved |
-| 3 | signed contract: reserved |
-| 4 | identity evidence: reserved |
-
-A sender splits an object into pieces that fit a signed datagram: at most
-969 bytes each (1,232 less the header, the 46 bytes before the piece and the
-room a signature takes, below). Pieces may be sent in any order, several at a
-time, and the same piece more than once; each goes under a new Seq, like
-anything said again.
-
 ### Extensions
 
 ```text
@@ -394,9 +351,8 @@ Offset  Size  Field
 An extension area is a run of extensions that MUST end exactly at the end of
 the area. A record's area (inside its ExtLen) applies to that record; the
 message area of an ANNOUNCE applies to every record in it; the area after the
-statuses of an ACK applies to the answer. In version 1 a DIGEST and a PROOF
-have a message area too, which carries the signature; a receiver reads nothing
-else from it.
+statuses of an ACK applies to the answer. In version 1 a DIGEST has a message
+area too, which carries the signature; a receiver reads nothing else from it.
 
 **The critical bit.** Types are compared as whole bytes. A receiver that finds
 in an ANNOUNCE an extension area that does not parse, or a type with the
@@ -408,9 +364,9 @@ are always applied. An area is read in order and
 the first failure decides the status. A sender MUST skip ACK extension types
 it does not implement, ignores an ACK extension area that does not parse, and
 uses the first extension of a type. Version 0 defines no critical type.
-Version 1 defines two, signature (0x87) and proof (0x88), so that a hop that
-does not implement them refuses the records they apply to instead of skipping
-them.
+Version 1 defines one, signature (0x87), and reserves another, 0x88, so that
+a hop that does not implement them refuses the records they apply to instead
+of skipping them.
 
 | Type | Name | Carried in | Value |
 |---|---|---|---|
@@ -419,10 +375,10 @@ them.
 | 0x03 | notice | ACK | 33-byte entries, each a TopicID and a status: notes on topics held for the sender |
 | 0x04 | assign | ACK | a TopicID, then a delivery address: where the topic will be found |
 | 0x05 | reach | | reserved: interest that travels beyond the edge |
-| 0x06 | terms | ACK (version 1) | the hop's terms (Terms) |
+| 0x06 | | | reserved (version 1): admission by proof; not critical |
 | 0x07 | | | reserved; never sent. The signature is 0x87 |
-| 0x87 | signature | the message area of an ANNOUNCE, DIGEST or PROOF, last (version 1) | a BRC-77 signature (Signed Mode) |
-| 0x88 | proof | ANNOUNCE: a record's area, or the message area as the default for every record (version 1) | a kind, then a value (Proof) |
+| 0x87 | signature | the message area of an ANNOUNCE or DIGEST, last (version 1) | a BRC-77 signature (Signed Mode) |
+| 0x88 | | | reserved (version 1): admission by proof; critical |
 
 A sender MUST NOT send reserved types, and MUST NOT send a version 1 type in a
 version 0 message. An assignment is the
@@ -468,27 +424,17 @@ receiver holds the topic, with a caveat.
 | 0x02 | outside bound | refused | the principal's bound does not allow the topic, or would draw it from a quota of 0 |
 | 0x03 | over cap | refused | a cap on topics per sender, or the principal's quota, is reached |
 | 0x04 | rate limited | refused | the sender adds topics faster than the hop allows; refused for now |
-| 0x05 | unsupported | refused | an extension area that does not parse, or a critical type the hop does not implement; for a PROOF, an object the hop does not take (no proof objects at all, or not of this kind) |
+| 0x05 | unsupported | refused | an extension area that does not parse, or a critical type the hop does not implement |
 | 0x06 | bad address | refused | the delivery address does not parse, or is not one this hop may deliver to for this sender |
-| 0x07 | proof required | refused | version 1: the hop admits the topic only with a proof, and the record carried none it still holds |
-| 0x08 | proof unknown | refused for now | version 1: the proof rests on an object the hop does not hold (hand it over in PROOF messages, then ask again), or the hop cannot check it now |
-| 0x09 | proof refused | refused | version 1: the proof does not admit the topic; for a PROOF, the object is refused |
 | 0x80 | address not honored | held | the delivery address is ignored; delivery is as provisioned |
 | 0x81 | unserved | held | held at a relay, but no upstream path delivers the topic's group |
 | 0x82 | upstream refused | held | held at a relay, but refused upstream |
-| 0x83 | proof ending | held | version 1: held and served, but the proof that admits it ends soon; present a fresh one |
 
-Only 0x00, 0x80 and 0x83 mean a stream can be expected. Values 0x0A to 0x7E
-and 0x84 to 0xFF are reserved; a sender treats an unknown value below 0x80 as a
-refusal and one from 0x80 as held. 0x7F is never sent; implementations use it
-locally for an outcome not yet known. A refusal of a topic the sender held
-removes it. A note on the topic itself (0x81, 0x82) outranks 0x83, and 0x83
-outranks 0x80.
-
-**Unsupported is not "not for sale".** 0x05 means only what the table says. A
-hop that admits nothing by proof, or no proof of the kind a record carries,
-answers a topic past the principal's quota with the quota's own refusal, 0x02
-or 0x03, as a version 0 hop does.
+Only 0x00 and 0x80 mean a stream can be expected. Values 0x07 to 0x7E and 0x83
+to 0xFF are reserved (0x07 to 0x09 and 0x83 for admission by proof, Reserved
+Code Points); a sender treats an unknown value below 0x80 as a refusal and one
+from 0x80 as held. 0x7F is never sent; implementations use it locally for an
+outcome not yet known. A refusal of a topic the sender held removes it.
 
 ### Receiver Processing
 
@@ -496,17 +442,17 @@ A receiver checks each datagram in this order and stops at the first failure.
 
 | Step | Check | On failure |
 |---|---|---|
-| 1 | 40 to 1,232 bytes, the magic and ProtoVer, a MsgType the receiver implements | discarded, no answer |
-| 2 | an ANNOUNCE, a DIGEST or (version 1) a PROOF, with a nonzero SenderID | discarded, no answer |
+| 1 | 40 to 1,232 bytes, the magic and ProtoVer, MsgType 0x50 to 0x53 | discarded, no answer |
+| 2 | an ANNOUNCE or a DIGEST, with a nonzero SenderID | discarded, no answer |
 | 3 | identification: the source address belongs to a principal | discarded, no answer |
-| 4 | the Version is one the receiver implements, and is not 0 for a PROOF | result 5, header only |
+| 4 | the Version is one the receiver implements | result 5, header only |
 | 5 | the Token is the one issued for this source address, port and SenderID | result 1, header only, with that token |
 | 6 | the message decodes in full | discarded, no answer; no state changes, no Seq is consumed |
-| 7 | version 1, at a hop with a credential policy: the signature (Signed Mode). A message whose Seq is not newer than the last applied for a known sender is answered with result 2 first, without being verified | result 7 |
+| 7 | version 1, at a hop with a signature policy: the signature (Signed Mode). A message whose Seq is not newer than the last applied for a known sender is answered with result 2 first, without being verified | result 7 |
 | 8 | a sender not yet known fits the caps on senders, in all and per principal | result 4 |
 | 9 | Hops does not exceed the limit | result 6 |
 | 10 | Seq is newer than the last Seq applied for the sender, if any | result 2 |
-| 11 | apply: Seq becomes the last applied; the records, the digest or the piece are processed | result 0, or 3 for a DIGEST that does not match |
+| 11 | apply: Seq becomes the last applied; the records or the digest are processed | result 0, or 3 for a DIGEST that does not match |
 
 A receiver keeps a sender's state under its source address and SenderID. When
 the principal of that address changes, or (version 1) the sender signs with a
@@ -522,19 +468,17 @@ each record is processed in order:
 | 1 | Lifetime 0: the topic is withdrawn if held, even under a message-area refusal | 0x00 |
 | 2 | extensions: the message area's refusal, then the record's own area | 0x05 or 0x06 |
 | 3 | scope: the topic's group is inside the principal's delivered scope | 0x01 |
-| 4 | bound and quota; at a hop that admits by proof, a topic past the quota goes on to step 8 | 0x02 or 0x03 |
+| 4 | bound and quota | 0x02 or 0x03 |
 | 5 | delivery address, if any: the hop decides whether it honors it | honored: kept; not honored: 0x80, held without it; refused: 0x06 |
 | 6 | the cap on topics per sender, for a topic not yet held | 0x03 |
 | 7 | the change rate, for a topic not yet held | 0x04 |
-| 8 | version 1, a topic past the quota: admission, by the record's proof or one the hop admitted earlier for this principal, topic and key (Proof) | admitted: 0x00 or 0x83; otherwise 0x07, 0x08 or 0x09; a hop that admits nothing past the quota: the quota's refusal, 0x02 or 0x03 |
-| 9 | held: the lifetime is granted; a note on the topic (0x81, 0x82) replaces the status, then 0x83 | 0x00, 0x80, 0x81, 0x82 or 0x83 |
+| 8 | held: the lifetime is granted; a note on the topic (0x81, 0x82) replaces the status | 0x00, 0x80, 0x81 or 0x82 |
 
-A refusal at steps 2 to 5 and 8 removes the topic if the sender held it. Scope
-comes before the bound, the caps and the rate, so a topic the path does not
-deliver is charged against none of them; the address is decided before the
-caps and the rate, so a refused address costs nothing; admission comes last,
-so a proof is never used up on a record a cap or the rate refuses. An ANNOUNCE
-that passed step 10 is answered with result 0, whatever its records' statuses.
+A refusal at steps 2 to 5 removes the topic if the sender held it. Scope comes
+before the bound, the caps and the rate, so a topic the path does not deliver is
+charged against none of them; the address is decided before the caps and the
+rate, so a refused address costs nothing. An ANNOUNCE that passed step 10 is
+answered with result 0, whatever its records' statuses.
 
 **Lifetimes.** A receiver grants the lifetime asked for within its bounds:
 0xFFFFFFFF gets the default, less than the minimum the minimum, more than the
@@ -550,23 +494,6 @@ match every other topic held for the sender is removed. A match refreshes every
 topic still held and is answered with result 0; a mismatch is answered with
 result 3 and changes nothing.
 
-**Proof objects.** A PROOF that passed step 10 is processed in this order:
-
-| Step | Check | Answer |
-|---|---|---|
-| 1 | the hop takes proof objects | status 0x05 |
-| 2 | Total is not 0 and not over the hop's largest object | status 0x09 |
-| 3 | a piece of the object last finished for this sender (same Hash), sent again because its answer was lost | that object's status again; no answer while it is still being decided |
-| 4 | a new object (Kind, Hash or Total differ from the one being assembled) replaces an unfinished one, if the hop has room for it in its budget for unfinished objects | result 4 |
-| 5 | the piece is placed; the object is not yet whole | result 0, no status |
-| 6 | the object is whole: its SHA-256 equals Hash | status 0x09 |
-| 7 | the hop decides the object | its status, listed even when it is 0x00 |
-
-Every status is at index 0 under result 0. The piece that finishes an object
-always carries the object's status, 0x00 included, so a sender knows that the
-whole arrived and was decided. An object answered 0x08 is not remembered: sent
-again, it is assembled and decided again.
-
 **Expiry.** A held topic lapses when its granted lifetime has passed since the
 later of the ANNOUNCE that last set it and the last matching DIGEST. A receiver
 SHOULD check for expiry about once a second, and SHOULD remember a sender that
@@ -575,9 +502,7 @@ datagram of that sender cannot be applied again.
 
 **Answers.** An answer carries the scope when the request set ScopeWanted, the
 receiver has a scope to advertise, and the extension fits the room the statuses
-leave. In version 1 an answer carries the terms, after the scope, when the
-request set TermsWanted, the hop has terms for the principal, and they fit. A
-receiver that notes topics (0x81, 0x82) MUST list, in its answer to a
+leave. A receiver that notes topics (0x81, 0x82) MUST list, in its answer to a
 matching DIGEST that is not a probe, every topic held for the sender that
 carries a note, with the note, as far as the datagram has room, and MUST set
 NoticesTruncated when some do not fit. No other answer carries notices. A
@@ -669,35 +594,10 @@ is known and none contains a topic, the topic is not served (0x01) and is not
 sent. The outcome a sender reports for a topic is the best among the upstreams
 that answer.
 
-**Signing (version 1).** A sender that signs signs every ANNOUNCE, DIGEST and
-PROOF to that upstream (Signed Mode), and lays each message out leaving room
-for the signature. A message it cannot sign is not sent unsigned: it is treated
+**Signing (version 1).** A sender that signs signs every ANNOUNCE and DIGEST
+to that upstream (Signed Mode), and lays each message out leaving room for the
+signature. A message it cannot sign is not sent unsigned: it is treated
 as lost and said again.
-
-**Terms and proofs (version 1).** A sender that signs sets TermsWanted on the
-first message after a token is adopted, and on the next message after a record
-is newly refused with 0x07 or 0x09, since the hop's terms may have changed; it
-keeps the terms of the last answer to a message that asked. It then acts on a
-record's status:
-
-| Status | The sender |
-|---|---|
-| 0x07 | presents a proof with the record, if it has one the terms allow, under a new Seq |
-| 0x08 | hands over the object the proof rests on in PROOF messages, then presents the proof again |
-| 0x09 | needs another proof; the same one is refused again |
-| 0x83 | presents a fresh proof before the period ends |
-
-An answer to a datagram sent before the record's extensions last changed (a
-proof attached since, for example) judged the old record: the sender MUST NOT
-take it as the outcome for the topic as it stands now.
-
-**Handing over an object (version 1).** A sender sends every piece of the
-object and says again any piece answered with a result other than 0, under a
-new Seq. The status on the answer to the finishing piece is the hop's answer
-for the whole object. When every piece is answered and none carried a status,
-the hop lost what it was assembling: the sender sends the object again, once.
-A new token from the upstream (it restarted) means the object is handed over
-again.
 
 **Withdraw on exit.** A sender that leaves for good SHOULD send each upstream
 one DIGEST with Since equal to that DIGEST's own Seq, SetCount 0 and a zero
@@ -727,11 +627,10 @@ A relay is a receiver whose live set feeds a sender.
 - **Notes.** A held topic is noted 0x81 when no upstream path delivers its
   group and 0x82 when it was refused upstream. The relay keeps holding it and
   keeps asking, and pokes the senders that hold it when the note changes.
-- **Credentials (version 1).** A relay MUST NOT forward a signature or a proof
-  it received. It checks those of the senders below under its own policy, and
-  signs what it announces upward with its own interest key; any proof it
-  presents upward is its own, one for each topic it holds however many senders
-  below asked for it. The hop above sees one sender with one key.
+- **Signatures (version 1).** A relay MUST NOT forward a signature it
+  received. It checks those of the senders below under its own policy, and
+  signs what it announces upward with its own interest key. The hop above sees
+  one sender with one key.
 - **Restart.** A relay starts empty and learns its set again from below. It
   SHOULD delay the DIGEST that ends its first replay to each upstream until
   the senders below have had one refresh interval to announce again, and MUST
@@ -812,8 +711,8 @@ take its address with them.
 
 ### Signed Mode
 
-Version 1. In signed mode every ANNOUNCE, DIGEST and PROOF carries the
-signature extension (0x87) as the last extension of its message area. Its value
+Version 1. In signed mode every ANNOUNCE and DIGEST carries the signature
+extension (0x87) as the last extension of its message area. Its value
 is a signature over every byte of the datagram from offset 0 to the first byte
 of the extension itself (its type byte). A signature extension that is not the
 last of the area, or is empty, leaves the message unsigned: a hop that
@@ -850,134 +749,42 @@ from one address, once, and cannot be taken for a signature over another kind
 of message. A hop that keeps a signed datagram keeps evidence of who asked
 for what.
 
-**Modes.** Which keys a hop accepts is its policy, and its terms state it:
+**Modes.** Which keys a hop accepts is its policy:
 
 | Mode | The hop |
 |---|---|
 | open | serves unsigned messages, as in version 0 |
 | signed | requires a signature by a key it accepts, such as one on a list the principal registered |
-| postage | admits topics past the quota by stamps deriving from the signing key (Internet Postage) |
 
-A hop with a credential policy MUST answer result 7, and apply nothing, to a
+A hop with a signature policy MUST answer result 7, and apply nothing, to a
 message it requires to be signed that is unsigned, whose signature does not
 verify, or whose key it does not accept. It checks the token (step 5) and the
 Seq of a known sender before the signature, so an unproven or old datagram
-costs it no verification. A hop with no credential policy skips any
+costs it no verification. A hop with no signature policy skips any
 signature it is sent.
 
-### Proof
+### Reserved Code Points
 
-Version 1. The proof extension (0x88) admits one topic past the principal's
-quota at this hop. Its value is a kind byte, then the proof:
+Version 1 reserves these code points for admission by proof, in which a hop
+holds a topic past the principal's bound when the record carries a proof.
+Admission by proof is to be specified separately. A sender MUST NOT send them.
+A peer that does not implement them treats them as it treats any unknown
+value, so it works with a hop that does:
 
-| Kind | Value |
-|---|---|
-| 1 | carrier: a raw transaction using one stamp of a sheet the hop holds (Internet Postage) |
-| 2 | channel: the 32-byte id of a funded payment channel with this hop; reserved |
-| 3 | contract: the SHA-256 of a signed contract the hop holds; reserved |
-
-An empty value refuses the record with 0x05. A record's own proof overrides
-one in the message area. A hop asks for a proof only for a topic past the
-principal's quota (Receiver Processing, step 8). A topic it admits does not
-fill the quota. An admission lasts for the period the proof buys and belongs
-to the principal, the topic and the key that signed; a refresh, by ANNOUNCE
-without a proof or by DIGEST, keeps it while it stands. A proof object, such
-as the sheet a carrier draws on, is handed over once in PROOF messages and
-held by the hop for every proof that rests on it.
-
-### Terms
-
-Version 1. The terms extension (0x06), in an ACK, is what a hop offers and asks
-of this principal. Version 1 of the value is 59 bytes:
-
-```text
-Offset  Size  Field
-     0     1  Version    1
-     1    33  Door       the door key D: stamps are made out to it
-    34     1  Accepts    modes the hop accepts
-    35     1  Requires   modes the hop requires
-    36     1  Flags      bit 0: stamps must be made out to the door
-    37     8  Floor      a stamp's least face value, satoshis
-    45     4  Period     seconds one stamp holds a topic
-    49     4  MaxAge     blocks a sheet may lie below the tip; 0: no limit
-    53     4  MaxObject  the largest proof object the hop takes, bytes
-    57     2  LanePort   the port of the hop's payment channel lane; 0: none
-```
-
-Modes are bits: 0x01 open, 0x02 signed, 0x04 postage, 0x08 channel
-(reserved). A value shorter than 59 bytes, or of version 0, does not parse; a
-reader ignores bytes past these fields, so a later version may append fields.
-Terms are sent only in answer to a message that asked (TermsWanted), and so
-only to a source that has proven its address.
-
-### Internet Postage
-
-Version 1. Internet Postage admits a topic at a hop with mined coin that its
-minter keeps. One stamp buys one topic at one door for one period. The door
-learns from the stamp that the asker holds coin committed to this door, and
-the coin never leaves the minter: the minter can spend it back to itself at
-any time.
-
-| Term | Meaning |
-|---|---|
-| Sheet | a mined transaction whose outputs are stamps |
-| Stamp | one output of a sheet, locked to a key derived from the minter's interest key K toward the door key D, and tagged as a stamp |
-| Made out to the door | the stamp's key is derived by BRC-42 with D as counterparty, so only the door recognizes it, and it is worth nothing at any other door. The coin does not move to the door |
-| Carrier | a transaction that spends one stamp and can never be mined. Its one output is the record: the payload, signed under K |
-
-**Derivations** ([BRC-43](https://github.com/bsv-blockchain/BRCs/blob/master/key-derivation/0043.md)): protocol
-`[2, "topic interest"]` for both the stamp and the record. A stamp's key ID is
-the sheet key ID in lowercase hex, with the door as counterparty. The record's
-key ID is `record`, counterparty anyone, so anyone can check its signature
-from K. A stamp output carries the tag `ti` `0x02`.
-
-**The carrier** has one input, the stamp, with sequence 0, and a lock time of
-4102444800 (2100-01-01), so it cannot be mined; its one output keeps the
-stamp's whole value, so it pays no fee. It is the proof of kind 1, sent raw,
-about 370 bytes. Its payload is 122 bytes:
-
-```text
-Offset  Size  Field
-     0     4  Magic       "tir" and version 0x01
-     4    32  TopicID     the topic the stamp buys
-    36    33  Identity    K, the key that signs the interest
-    69    33  Door        D
-   102    16  SheetKeyID  what the stamp's key ID is derived from, one per sheet
-   118     4  NotAfter    unix seconds; 0: the door's period
-```
-
-**The sheet** is handed to the door once, as a PROOF object of kind 1: Atomic
-BEEF ([BRC-95](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0095.md), [BRC-62](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0062.md)) holding the sheet alone with
-its own Merkle path ([BRC-74](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0074.md)). The door checks it once, by
-[BRC-67](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0067.md) against the block headers it trusts, and holds it.
-
-**The check at the door**, for a carrier on a held sheet, stops at the first
-failure:
-
-| Step | Check | Status |
+| Code point | Reserved for | A peer that does not implement it |
 |---|---|---|
-| 1 | the message is signed: a stamp buys a topic for the key that signed | 0x09 |
-| 2 | the payload names this topic, this door and the signing key, and NotAfter has not passed | 0x09 |
-| 3 | the door holds the sheet the carrier spends | 0x08 |
-| 4 | the carrier cannot be mined, its input is unlocked by one canonical signature, the record's key is K's and its signature verifies | 0x09 |
-| 5 | the stamp carries the tag and its key is K's, made out to this door | 0x09 |
-| 6 | the stamp's face value is at least the floor | 0x09 |
-| 7 | the carrier's input satisfies the stamp's script, the stamp was not used here before, and the sheet is no older than MaxAge | 0x09; 0x08 when the door cannot check now |
+| MsgType 0x54 | a message that hands a hop what a proof rests on | a receiver discards it without an answer (Receiver Processing, step 1) |
+| Flag 0x04 in ANNOUNCE and DIGEST | a request for the hop's offer | a receiver ignores it |
+| Extension 0x06 | an ACK extension carrying the hop's offer | not critical: a sender skips it |
+| Extension 0x88 | a record or message-area extension carrying a proof | critical: a receiver refuses the records it applies to with 0x05 |
+| Statuses 0x07, 0x08, 0x09 | refusals: a proof is needed, unknown, or refused | below 0x80: a sender treats it as a refusal |
+| Status 0x83 | a note: held, but the proof that admits it ends soon | from 0x80: a sender treats it as held |
 
-The payload is checked before the stamp, so a carrier that names anything
-else does not use its stamp up. A stamp is used once: a second carrier on the
-same stamp is refused. A withdrawal frees the topic, not the stamp. Near the
-end of the period the door answers 0x83, and the sender presents a fresh
-stamp; when the period ends the admission ends.
-
-What a stamp shows, and what it does not:
-
-- It shows that K controls coin of at least the floor, committed to this door
-  in a block the door's headers hold.
-- It does not pay the door. Payment for delivery is a separate matter.
-- It does not show that the coin is still there: headers cannot show a spend.
-  A door bounds that with the period and MaxAge, or with a view of spends
-  where it has one.
+A hop that implements admission by proof serves a peer that does not exactly
+as this text describes, except that a topic past the principal's bound may be
+refused with 0x07 instead of 0x02 or 0x03. A sender that does not implement
+admission by proof sends none of these code points, so it is never answered
+0x83, 0x08 or 0x09.
 
 ### Delivery Edge Policy (informative)
 
@@ -989,12 +796,8 @@ admits the topics of the consumer's standing election freely and draws any
 other topic from a quota of live topics, answering 0x02 for a quota of 0 and
 0x03 for a full one. The consumer's delivery filter becomes its standing
 election joined with its live set, and nothing about the live set is sent
-upstream of the edge. An edge that admits by proof holds a topic past the
-quota for as long as its proof stands, so the quota in effect is the slots
-granted plus the topics admitted by proof; a topic so admitted takes a free
-slot of the quota when one opens. An edge that takes a consumer over, or
-restarts, sends a RESYNC with SenderID 0 to the consumer's own address on the
-interest port.
+upstream of the edge. An edge that takes a consumer over, or restarts, sends a
+RESYNC with SenderID 0 to the consumer's own address on the interest port.
 
 ### Security Considerations
 
@@ -1029,18 +832,8 @@ interest port.
 - **A key change is a new sender.** A sender that signs with another key loses
   what was held for the old one, so an old datagram of one key cannot end the
   session of another.
-- **What a stamp proves (version 1).** That the signing key controls coin of at
-  least the floor committed to this door in a mined block. It does not pay the
-  door, and it does not show the coin is unspent; the period and MaxAge bound
-  that. The real cost of a flood of topics is the fees to mint, the block
-  waited for, and the coin held for the period.
-- **Proof budgets (version 1).** A hop takes proof objects only up to its
-  largest object, holds unfinished objects within a budget over all senders,
-  checks a sheet's Merkle path once and each carrier against the held sheet,
-  checks what a carrier claims before it uses the stamp up, and asks
-  for a proof only for a topic past the quota, after the caps and the rate.
-- **Credentials stay at one hop.** A relay never forwards a signature or a
-  proof, and a stamp is made out to one door. A credential seen at one hop is
+- **Signatures stay at one hop.** A relay never forwards a signature, and a
+  signature covers the token one hop issued. A signature seen at one hop is
   worth nothing at another.
 - **Replay.** A receiver applies only a Seq newer than the last it applied,
   and remembers an idle sender for the maximum lifetime.
@@ -1054,8 +847,7 @@ interest port.
   many hosts stand behind it. A TopicID conceals nothing from a party that
   knows the topic's name. An interest key is pseudonymous; a party on the path
   sees it too. A sender that wants not to be linked across hops uses a
-  different key at each. A carrier names the key, the topic and the door, and
-  is never mined, so it stays between the sender and the door.
+  different key at each.
 
 ## Interactions With Other BRCs
 
@@ -1063,8 +855,8 @@ interest port.
   preamble of the BRC-126 and BRC-139 control messages: magic, ProtoVer and the
   type at offset 6. That offset already carries frame versions 0x01 to 0x09 and
   control types 0x10 to 0x13, 0x20, 0x30 and 0x40. Interest takes 0x50 to
-  0x53, on its own port. BRC-126's ACK is 0x12; the interest acknowledgment is
-  0x52.
+  0x53, and reserves 0x54, on its own port. BRC-126's ACK is 0x12; the
+  interest acknowledgment is 0x52.
 - **BRC-139 and BRC-148 (groups, planes).** A scope names its plane by domain
   and width, carries the plane's GenerationID, and lists group indexes in a
   shard manifest's two forms. Its indexes include the plane's base, so they
@@ -1076,21 +868,19 @@ interest port.
 - **BRC-88 (SHIP).** SHIP is the supply side: hosts advertise the topics they
   host. Topic interest is the delivery side: what a consumer wants delivered.
   They share nothing on the wire.
-- **BRC-77, BRC-42, BRC-43 (signatures, keys).** Version 1 signs with BRC-77 to
-  anyone, and makes a stamp out to a door with a BRC-42 derivation under a
-  BRC-43 protocol, so only that door recognizes it.
-- **BRC-62, BRC-74, BRC-95, BRC-67 (proofs).** A sheet travels as Atomic BEEF
-  with its own Merkle path and is checked by SPV against the door's headers.
+- **BRC-77, BRC-42, BRC-43 (signatures).** Version 1 signs with BRC-77 to
+  anyone: the signing key is derived by BRC-42 toward the anyone counterparty
+  of BRC-43, so any hop verifies with public keys alone.
 
 ## Implementations
 
 The reference implementation of the wire is the Go package
 [`github.com/lightwebinc/shard-common/interest`](https://github.com/lightwebinc/shard-common/tree/v0.31.2/interest),
-version 0 from v0.29.0 and version 1 at v0.31.2. The signature check, the
-terms value and the door are in
+version 0 from v0.29.0 and version 1 at v0.31.2; it also implements the code
+points this text reserves, and serves a peer that uses none of them as this
+text describes. The signature check is in
 [`github.com/lightwebinc/bcommon`](https://github.com/lightwebinc/bcommon/tree/v0.58.1)
-v0.58.1 (`interestsig`, `door`), and so is the reference check for Internet
-Postage (`postage`). A relay built on them is
+v0.58.1 (`interestsig`). A relay built on them is
 [`github.com/lightwebinc/interest-relay`](https://github.com/lightwebinc/interest-relay).
 The detailed design, with the reference's timers, its token derivation and the
 policy of a delivery edge, is in the
@@ -1099,13 +889,12 @@ policy of a delivery edge, is in the
 ## Test Vectors
 
 Vectors 1 and 2 were produced with the reference implementation at v0.29.0,
-and vectors 3 and 4 at v0.31.2; the reference gives vectors 1 and 2 unchanged
-at v0.31.2. Hex is grouped by field. Two conformance corpora carry many more,
+and vector 3 at v0.31.2; the reference gives vectors 1 and 2 unchanged at
+v0.31.2. Hex is grouped by field. Two conformance corpora carry many more,
 each checked by the reference and by an independent decoder written from this
 text: [wire version 0](https://github.com/lightwebinc/multicast-test/blob/main/tpnil/vectors/multicast-interest-v1.json)
-and [wire version 1](https://github.com/lightwebinc/multicast-test/blob/main/tpnil/vectors/multicast-interest-v2.json),
-the latter with a sheet and a carrier taken from the
-[Internet Postage vectors](https://github.com/lightwebinc/bcommon/blob/v0.58.1/testdata/vectors/postage-v1.json).
+and [wire version 1](https://github.com/lightwebinc/multicast-test/blob/main/tpnil/vectors/multicast-interest-v2.json)
+(its `brc223.v1` vectors).
 
 **1. One record.** Sender `0x0123456789ABCDEF` at `[2001:db8::10]:40000`,
 topic `tm_example`, a receiver with no scope, no bound and the default
@@ -1158,69 +947,39 @@ Its ScopeGen is `0x89B344FC`, the CRC-32C of those 26 bytes. The topic
 `tm_example` (TopicID[0] = 0xA3) is in group 0x10A3 at 8 bits, outside this
 scope: a receiver with it answers that record 0x01.
 
-**3. A signed probe asking for terms (version 1).** The sender of vector 1,
-holding nothing, signs with the test key whose private key is 32 bytes of 0x42
-(this key is for testing only and MUST NOT hold value). The KeyID, here
-SHA-256 of `brc223 v2 corpus key id probe`, is random in use, so a sender's
-signature bytes differ each time (231 bytes):
+**3. A signed probe (version 1).** The sender of vector 1, holding nothing,
+signs with the test key whose private key is 32 bytes of 0x42 (this key is
+for testing only and MUST NOT hold value). The KeyID, here SHA-256 of
+`brc223 v2 corpus key id signed probe`, is random in use, so a sender's
+signature bytes differ each time (232 bytes):
 
 ```text
-e3e1f3e8 02bf 51 07 01 00 00 00 0000 0000   DIGEST, ScopeWanted, Probe and TermsWanted, Version 1
+e3e1f3e8 02bf 51 03 01 00 00 00 0000 0000   DIGEST, ScopeWanted and Probe, Version 1
 0123456789abcdef                            SenderID
 ffc6762020336b01                            Token
-0000000000002001                            Seq
+0000000000002000                            Seq
 0000000000000000 00000000 00000000          Since 0, SetCount 0, reserved
 0000000000000000000000000000000000000000000000000000000000000000
                                             SetDigest: the empty set
-87 008c                                     type 0x87 (signature), length 140
+87 008d                                     type 0x87 (signature), length 141
 42423301                                    BRC-77 version
 0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c
                                             Signer
 00                                          Verifier: anyone
-6412215726245c2f82b2d2465e102445e3ea7d7c0d47dab01f1b3f11c70278bf
+c5737ce8d7575a0373201b6748d18746ef5d9aa9e869908958f32a9e66212365
                                             KeyID
-304402202877f7fbd4db572ffa0af772a1b45886e01591b7240986e980d72b9f2bb5cfe0
-02205437918410c97c1cf26f5383ee320596d0da64beb5d31a0621b242ba26f90605
+3045022100963039c4da78bfa91e2d033ef779dcf2d0a9d37b9de3e4e06ff7c193f1732728
+0220248807fdef48b46d719a371975db44214f0019f3428a0f68a778c539efec1ff4
                                             DER signature over the first 88 bytes
-```
-
-**4. Terms (version 1).** The hop answers with its terms (162 bytes). Its door
-key is the public key of the private key of 32 bytes of 0x43:
-
-```text
-e3e1f3e8 02bf 52 00 01 00 00 00 0000 0000   ACK, Result 0, Count 0, Version 1
-0123456789abcdef                            SenderID, echoed
-ffc6762020336b01                            Token
-0000000000002001                            Seq, echoed
-0000000000002001                            LastSeq
-00000000                                    SetCount 0
-00000000                                    ScopeGen 0
-0000000000000000000000000000000000000000000000000000000000000000
-                                            SetDigest: the empty set
-0000001e 0000012c 00000e10                  lifetimes 30, 300, 3600 s
-06 003b                                     type 0x06 (terms), length 59
-01                                          terms version 1
-027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007
-                                            Door
-07 02 01                                    accepts open, signed, postage; requires signed; made out to the door
-00000000000003e8                            Floor 1,000 sat
-00000e10                                    Period 3,600 s
-000003f0                                    MaxAge 1,008 blocks
-00010000                                    MaxObject 65,536 bytes
-0000                                        LanePort: none
 ```
 
 ## References
 
 - [BRC-42: BSV Key Derivation Scheme (BKDS)](https://github.com/bsv-blockchain/BRCs/blob/master/key-derivation/0042.md)
 - [BRC-43: Security Levels, Protocol IDs, Key IDs and Counterparties](https://github.com/bsv-blockchain/BRCs/blob/master/key-derivation/0043.md)
-- [BRC-62: Background Evaluation Extended Format (BEEF) Transactions](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0062.md)
-- [BRC-67: Simplified Payment Verification](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0067.md)
-- [BRC-74: BSV Unified Merkle Path (BUMP) Format](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0074.md)
 - [BRC-77: Message Signature Creation and Verification](https://github.com/bsv-blockchain/BRCs/blob/master/peer-to-peer/0077.md)
 - [BRC-82: Defining a Scalable IPv6 Multicast Protocol for Blockchain Transaction Broadcast and Update Delivery](https://github.com/bsv-blockchain/BRCs/blob/master/peer-to-peer/0082.md)
 - [BRC-88: Overlay Services Synchronization Architecture](https://github.com/bsv-blockchain/BRCs/blob/master/overlays/0088.md)
-- [BRC-95: Atomic BEEF Transactions](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0095.md)
 - [BRC-124: Multicast Transaction Frame Format](brc-124-frame-format.md)
 - [BRC-126: Multicast Transaction NACK Retransmission Protocol](brc-126-retransmission-protocol.md)
 - [BRC-127: Multicast Subtree Group Announcement Frame Format](brc-127-subtree-announce.md)
@@ -1241,14 +1000,8 @@ ffc6762020336b01                            Token
 | UDP port | 8729 | default |
 | Largest message | 1,232 bytes | fixed |
 | Header, ANNOUNCE record, DIGEST, ACK with body, status | 40, 38, 88, 100, 4 bytes | fixed |
-| PROOF before its piece; largest signed piece | 86; 969 bytes | fixed |
 | Room reserved for the signature extension | 177 bytes | fixed |
 | Signature to anyone (BRC-77) | 78 to 142 bytes | fixed |
-| Terms value, version 1 | 59 bytes | fixed |
-| Carrier payload | 122 bytes | fixed |
-| Carrier lock time, input sequence | 4102444800, 0 | fixed |
-| Largest proof object | 65,536 bytes | default |
-| Stamp period; 0x83 sent from | 1 h; the last tenth of the period | default |
 | Records in an ANNOUNCE without extensions | 31 at most | fixed |
 | Hop limit | 16 | default |
 | Lifetime minimum, default, maximum | 30, 300, 3,600 s | default |
