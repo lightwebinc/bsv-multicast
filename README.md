@@ -11,6 +11,8 @@ architecture from which this software draws inspiration was articulated by Dr.
 Craig S. Wright in
 [Multicast Within Multicast: Anycast, Sharded Resends, and Hierarchical Distribution for Transaction and Block Propagation](https://singulargrit.substack.com/p/multicast-within-multicast-anycast).
 
+![The path of a transaction through BSV Layered Multicast, from senders through ingress proxies and the multicast fabric to listeners, consumers and bridges, with retry endpoints resending lost frames](docs/figures/system.svg)
+
 ## Position
 
 The reference architecture treats IPv6 multicast as the only medium that can

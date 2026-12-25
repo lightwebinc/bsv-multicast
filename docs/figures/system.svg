@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">BSV Layered Multicast: the system as a whole</title>
+  <desc id="d">Senders hand transactions to stateless ingress proxies, which pick a multicast group for each one from its TxID. The IPv6 multicast fabric carries each shard to the listeners that joined it, and listeners forward to consumers and to bridges. A listener that misses a frame sends a NACK to a retry endpoint, which resends the frame from its cache.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa3b5"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b93f5"/>
+    </marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .wb { font-size: 12px; font-weight: 500; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#000000"/>
+
+  <!-- senders -->
+  <rect class="box" x="24" y="97" width="126" height="86" rx="12"/>
+  <text class="h" x="38" y="127">Senders</text>
+  <text class="s" x="38" y="147">miners and</text>
+  <text class="s" x="38" y="164">services</text>
+  <path class="line" d="M150 140H182" marker-end="url(#a)"/>
+
+  <!-- ingress proxies -->
+  <rect class="box" x="186" y="97" width="174" height="86" rx="12"/>
+  <text class="h" x="200" y="127">Ingress proxies</text>
+  <text class="s" x="200" y="147">stateless; the TxID</text>
+  <text class="s" x="200" y="164">picks the shard group</text>
+  <path class="plane" d="M360 140H400" marker-end="url(#b)"/>
+
+  <!-- fabric -->
+  <rect class="key" x="404" y="80" width="166" height="120" rx="12"/>
+  <text class="w" x="420" y="122">Multicast fabric</text>
+  <text class="wb" x="420" y="146">IPv6 multicast,</text>
+  <text class="wb" x="420" y="163">one group per shard</text>
+  <path class="plane" d="M570 140H602" marker-end="url(#b)"/>
+
+  <!-- listeners -->
+  <rect class="box" x="606" y="97" width="166" height="86" rx="12"/>
+  <text class="h" x="620" y="127">Listeners</text>
+  <text class="s" x="620" y="147">join the shards they</text>
+  <text class="s" x="620" y="164">want, filter, forward</text>
+
+  <!-- to consumers and bridges -->
+  <path class="line" d="M772 140H784V84H796" marker-end="url(#a)"/>
+  <path class="line" d="M784 140V248H796" marker-end="url(#a)"/>
+
+  <rect class="box" x="800" y="34" width="140" height="100" rx="12"/>
+  <text class="h" x="814" y="62">Consumers</text>
+  <text class="s" x="814" y="82">miners,</text>
+  <text class="s" x="814" y="99">exchanges,</text>
+  <text class="s" x="814" y="116">service providers</text>
+
+  <rect class="box" x="800" y="198" width="140" height="100" rx="12"/>
+  <text class="h" x="814" y="226">Bridges</text>
+  <text class="s" x="814" y="246">hand objects to</text>
+  <text class="s" x="814" y="263">Teranode, Arcade,</text>
+  <text class="s" x="814" y="280">an overlay engine</text>
+
+  <!-- retry endpoints -->
+  <rect class="box" x="404" y="270" width="180" height="86" rx="12"/>
+  <text class="h" x="418" y="300">Retry endpoints</text>
+  <text class="s" x="418" y="320">cache frames, resend</text>
+  <text class="s" x="418" y="337">what a listener missed</text>
+
+  <path class="plane" d="M470 204V266" marker-start="url(#b)" marker-end="url(#b)"/>
+  <text class="lab" x="482" y="232">cached, then</text>
+  <text class="lab" x="482" y="248">resent on the group</text>
+
+  <path class="line" d="M670 183V313H588" marker-end="url(#a)"/>
+  <text class="lab" x="682" y="244">NACK for a</text>
+  <text class="lab" x="682" y="260">missing frame</text>
+
+  <text class="lab" x="24" y="384">The same TxID always maps to the same group. Proxies carry no state, so capacity grows by adding nodes.</text>
+</svg>
