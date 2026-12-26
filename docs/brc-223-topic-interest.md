@@ -30,7 +30,8 @@ This BRC specifies wire versions 0 and 1. Version 1 adds signed mode, in which
 every message carries a [BRC-77](https://github.com/bsv-blockchain/BRCs/blob/master/peer-to-peer/0077.md) signature by the
 sender's key, so a hop knows who asks beyond the source address. A version 1
 hop that asks for no signature serves a version 0 sender unchanged. Version 1
-also reserves code points for admission by proof, to be specified separately.
+also reserves code points for admission by proof and for evidence about who
+asked, to be specified separately.
 
 ## Copyright
 
@@ -216,7 +217,7 @@ source address. A receiver MUST discard an ANNOUNCE or DIGEST with SenderID 0.
 | Flags | ScopeWanted, Sync, Probe, NoticesTruncated | none |
 | Results | 0 to 6 | 7 (signature) |
 | Statuses | 0x00 to 0x06, 0x80 to 0x82 | none |
-| Reserved | | message 0x54, flag 0x04, extensions 0x06 and 0x88, statuses 0x07 to 0x09 and 0x83 (Reserved Code Points) |
+| Reserved | | message 0x54, flag 0x04, extensions 0x06, 0x08 and 0x88, statuses 0x07 to 0x09 and 0x83 (Reserved Code Points) |
 
 A sender speaks version 1 when it signs, and version 0 when it does not. A
 version 1 hop in open mode (Signed Mode) serves a version 0 sender as a
@@ -377,6 +378,7 @@ of skipping them.
 | 0x05 | reach | | reserved: interest that travels beyond the edge |
 | 0x06 | | | reserved (version 1): admission by proof; not critical |
 | 0x07 | | | reserved; never sent. The signature is 0x87 |
+| 0x08 | | | reserved (version 1): evidence about who asked; not critical |
 | 0x87 | signature | the message area of an ANNOUNCE or DIGEST, last (version 1) | a BRC-77 signature (Signed Mode) |
 | 0x88 | | | reserved (version 1): admission by proof; critical |
 
@@ -766,8 +768,9 @@ signature it is sent.
 ### Reserved Code Points
 
 Version 1 reserves these code points for admission by proof, in which a hop
-holds a topic past the principal's bound when the record carries a proof.
-Admission by proof is to be specified separately. A sender MUST NOT send them.
+holds a topic past the principal's bound when the record carries a proof, and
+for evidence about who asked for a topic, which admits and refuses nothing.
+Both are to be specified separately. A sender MUST NOT send them.
 A peer that does not implement them treats them as it treats any unknown
 value, so it works with a hop that does:
 
@@ -776,6 +779,7 @@ value, so it works with a hop that does:
 | MsgType 0x54 | a message that hands a hop what a proof rests on | a receiver discards it without an answer (Receiver Processing, step 1) |
 | Flag 0x04 in ANNOUNCE and DIGEST | a request for the hop's offer | a receiver ignores it |
 | Extension 0x06 | an ACK extension carrying the hop's offer | not critical: a sender skips it |
+| Extension 0x08 | a record extension carrying evidence about who asked for the topic, which a hop may check, record or ignore | not critical: a receiver skips it |
 | Extension 0x88 | a record or message-area extension carrying a proof | critical: a receiver refuses the records it applies to with 0x05 |
 | Statuses 0x07, 0x08, 0x09 | refusals: a proof is needed, unknown, or refused | below 0x80: a sender treats it as a refusal |
 | Status 0x83 | a note: held, but the proof that admits it ends soon | from 0x80: a sender treats it as held |
@@ -877,8 +881,8 @@ RESYNC with SenderID 0 to the consumer's own address on the interest port.
 The reference implementation of the wire is the Go package
 [`github.com/lightwebinc/shard-common/interest`](https://github.com/lightwebinc/shard-common/tree/v0.31.2/interest),
 version 0 from v0.29.0 and version 1 at v0.31.2; it also implements the code
-points this text reserves, and serves a peer that uses none of them as this
-text describes. The signature check is in
+points this text reserves (extension 0x08 from v0.32.0), and serves a peer
+that uses none of them as this text describes. The signature check is in
 [`github.com/lightwebinc/bcommon`](https://github.com/lightwebinc/bcommon/tree/v0.58.1)
 v0.58.1 (`interestsig`). A relay built on them is
 [`github.com/lightwebinc/interest-relay`](https://github.com/lightwebinc/interest-relay).
