@@ -78,8 +78,8 @@ Craig S. Wright in
 
 The multicast pipeline consists of three tiers. (Most diagrams in this
 document show ASM site-local addressing, `FF05::B:<shard>`, for brevity;
-[SSM](#source-specific-multicast-ssm), `FF35::`/`FF3E::`, is the deployment
-default and is what the production topology below shows.)
+[SSM](#source-specific-multicast-ssm), `(S,G)` joins on the same `FF0X::B`
+groups, is the deployment default and is what the production topology below shows.)
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -223,7 +223,7 @@ arcade-bridge charts install standalone:
                  │   reframe to BRC-124/128 · BRC-132 · BRC-131 · BRC-149     │
                  └──────────────────────────────┬─────────────────────────────┘
                      IPv6 SSM multicast, port 9001
-                     FF3E::B:<shard> (tx/subtree planes; BEEF plane = domain 0x1)
+                     FF0E::B:<shard> (tx/subtree planes; BEEF plane = domain 0x1)
                      ...::B:FFFE control group (blocks, all subscribers)
                                                 │
                                 ┌───────────────┴───────────────┐
@@ -247,7 +247,7 @@ arcade-bridge charts install standalone:
 ```
 
 The diagram shows the production posture: SSM addressing (`-source-mode ssm`,
-global scope `FF3E`), TCP submission on the per-class ingress lanes, and TCP
+global scope `FF0E`, (S,G) joins), TCP submission on the per-class ingress lanes, and TCP
 stream delivery (SDA) to consumers. SSM is the default posture in the charts
 and infra repos. The bare binary flag still defaults to ASM site scope
 (`FF05`) because SSM cannot start without per-deployment sources; set
@@ -1424,7 +1424,7 @@ computation, and shard derivation are unchanged. Under SSM, receivers
 lab/bootstrap path; above 16 publishers production must use manifest
 discovery) instead of `(*,G)`, each emitter binds a routable per-node source
 (`-bind-source` / Helm `config.bindSource`), and the fabric
-uses the RFC 4607 SSM address range.
+routers put the `FF0X::B` block in their PIM SSM range (RFC 4604 §2).
 
 ### Addressing
 
@@ -1434,10 +1434,11 @@ inter-domain ASM, so global scope is SSM-only.
 | Mode | Site scope (intra-domain) | Global scope (inter-domain) |
 | ---- | ------------------------- | --------------------------- |
 | ASM  | `FF05::B:idx`             | Not supported (RFC 8815)    |
-| SSM  | `FF35::B:idx`             | `FF3E::B:idx`               |
+| SSM  | `FF05::B:idx`, (S,G)      | `FF0E::B:idx`, (S,G)        |
 
-`FF3x::/32` is the RFC 4607 IPv6 SSM range. Group-ID (`0x000B`) and the
-shard-index field are preserved; only the high 32 bits change. A single
+Both modes use the registered `FF0X::B` block. `FF3x::B` is never used: RFC
+3307 §4.1 requires IANA-assigned group IDs to use P=0, T=0, and RFC 4607 §1
+calls `FF3x::0000:0000` to `FF3x::3FFF:FFFF` invalid. A single
 `engine.Addr(groupIdx, port)` helper centralizes derivation; mode and scope
 are resolved once at engine construction via `shard.Prefix(mode, scope)`.
 

@@ -19,19 +19,19 @@ This bottom-32-bit split (group-id + shard index) is identical under both source
 
 ## Source Mode and Address Range
 
-The fabric runs in one of two source modes. **Source-Specific Multicast (SSM)** is the deployment default (charts and infra repositories) and the only mode for inter-domain distribution (see [Source-Specific Multicast (SSM)](#source-specific-multicast-ssm)); **Any-Source Multicast (ASM)** is the bare-binary default (`-source-mode asm`) and the single-site lab posture. The mode selects the address range via the multicast prefix byte `[1]`, which encodes `flags(4) | scope(4)`:
+The fabric runs in one of two source modes. **Source-Specific Multicast (SSM)** is the deployment default (charts and infra repositories) and the only mode for inter-domain distribution (see [Source-Specific Multicast (SSM)](#source-specific-multicast-ssm)); **Any-Source Multicast (ASM)** is the bare-binary default (`-source-mode asm`) and the single-site lab posture. Both modes use the same IANA-registered block, `FF0X::B` (flags nibble `0`); the mode selects how receivers join, not the address:
 
-- **ASM** uses the well-known permanent prefix (`flags = 0`) → `FF0x`.
-- **SSM** uses the RFC 4607 SSM range `FF3x::/32` (`flags = 3`) → `FF3x`.
+- **ASM**: receivers join `(*,G)` on `FF0X::B:idx`.
+- **SSM**: receivers join `(S,G)` on the same `FF0X::B:idx`. RFC 3307 §4.1 requires IANA-assigned group IDs to use P=0, T=0, and RFC 4607 §1 calls `FF3x::0000:0000` to `FF3x::3FFF:FFFF` invalid, so the `FF3x::B` form is never used. RFC 4604 §2 lets routers apply SSM semantics to addresses outside the IANA SSM range, so an SSM fabric adds the `FF0X::B` block to its routers' SSM range.
 
-The scope nibble (`5` site, `8` org, `E` global) keeps its meaning across modes, but SSM is implemented at site and global scope only; there is no SSM org-scope prefix. RFC 8815 deprecates inter-domain ASM, so global scope SHOULD be SSM (the ASM configuration path does not reject `-scope global`; running ASM at global scope is out of spec, not out of reach).
+The scope nibble (`5` site, `8` org, `E` global) has the same meaning in both modes. SSM is implemented at site and global scope only. RFC 8815 deprecates inter-domain ASM, so global scope SHOULD be SSM (the shared helper `shard.Prefix` refuses ASM at global scope, but a binary's ASM path maps `-scope global` to `FF0E` from its own scope table without that check; running ASM at global scope is out of spec, not out of reach).
 
 | Mode | Site scope (intra-domain) | Global scope (inter-domain)              |
 | ---- | ------------------------- | ---------------------------------------- |
 | ASM  | `FF05::B:idx`             | discouraged (RFC 8815; not rejected)     |
-| SSM  | `FF35::B:idx`             | `FF3E::B:idx`                            |
+| SSM  | `FF05::B:idx`, `(S,G)`    | `FF0E::B:idx`, `(S,G)`                   |
 
-The group-id (`0x000B`) and the shard-index field are preserved across modes; only the high 32 bits change. Addresses elsewhere in this doc are written in ASM (`FF0x`) form; under SSM, substitute the corresponding `FF3x` prefix.
+The address is identical in both modes; addresses elsewhere in this doc apply to both.
 
 ---
 
@@ -39,7 +39,7 @@ The group-id (`0x000B`) and the shard-index field are preserved across modes; on
 
 All IPv6 multicast group addresses are derived from three components:
 
-1. **Multicast prefix** (`MCPrefix`, 2 bytes): the first two bytes of the IPv6 address, encoding `flags(4) | scope(4)`. ASM: `FF02` (link, lab use), `FF05` (site), `FF08` (org), `FF0E` (global); SSM: `FF35` (site), `FF3E` (global); SSM has no link- or org-scope prefix (see [Source Mode and Address Range](#source-mode-and-address-range)).
+1. **Multicast prefix** (`MCPrefix`, 2 bytes): the first two bytes of the IPv6 address, encoding `flags(4) | scope(4)`. `FF02` (link, lab use), `FF05` (site), `FF08` (org), `FF0E` (global), in both source modes (see [Source Mode and Address Range](#source-mode-and-address-range)).
 2. **IANA group-id** (`MCGroupID`, 2 bytes): occupies bytes `[12:14]`, default `0x000B` (IANA Bitcoin).
 3. **Shard group index** (2 bytes): occupies bytes `[14:16]` (16-bit index space).
 
@@ -49,7 +49,7 @@ Byte:  0  1    2  3  4  5  6  7  8  9 10 11   12 13   14 15
        FF 05    00 00 00 00 00 00 00 00 00 00         00 0B  XX XX
 ```
 
-The `shard.Engine.Addr(groupIndex, port)` function assembles these components into a `net.UDPAddr` from the Engine's configured `mcPrefix` (which carries the ASM/SSM flags nibble and scope).
+The `shard.Engine.Addr(groupIndex, port)` function assembles these components into a `net.UDPAddr` from the Engine's configured `mcPrefix` (which carries the scope; the flags nibble is always `0`).
 
 ---
 
@@ -90,7 +90,7 @@ Network service groups occupy `0xF800`–`0xFFFF` (2,048 indices). Current proto
 | `0xFFFE` | Block Broadcast channel              | `FF0E`* | `FF0E:0000:0000:0000:0000:0000:000B:FFFE` | `FF0E::B:FFFE` |
 | `0xFFFF` | _(reserved)_                         | -      | reserved                                  | do not use     |
 
-\* Scope values are the normative deployment posture. The implementation derives every control-plane address from the deployment's configured scope (`-scope`), so a site-scoped deployment emits `FF05::B:FFFE`; global (`FF0E`/`FF3E`) is the posture for inter-domain reach.
+\* Scope values are the normative deployment posture. The implementation derives every control-plane address from the deployment's configured scope (`-scope`), so a site-scoped deployment emits `FF05::B:FFFE`; global (`FF0E`, SSM) is the posture for inter-domain reach.
 
 ---
 
@@ -109,7 +109,10 @@ All group addresses, both shard and network-service, inherit the same group-id. 
 
 ## Source-Specific Multicast (SSM)
 
-SSM is a transport mode only: the frame format (BRC-124), the NACK protocol (BRC-126), the `HashKey` computation, and the shard derivation are all unchanged. SSM affects only the address range (the high 32 bits, per [Source Mode and Address Range](#source-mode-and-address-range)) and how receivers join a group.
+SSM is a transport mode only: the frame format (BRC-124), the NACK protocol (BRC-126), the `HashKey` computation, and the shard derivation are all unchanged. SSM does not change the address: groups stay in the registered `FF0X::B` block (see [Source Mode and Address Range](#source-mode-and-address-range)). SSM changes only how receivers join a group and how routers treat it.
+
+- **Addressing.** RFC 3307 §4.1 requires IANA-assigned group IDs to use P=0, T=0, and RFC 4607 §1 calls `FF3x::0000:0000` to `FF3x::3FFF:FFFF` invalid, so the `FF3x::B` form is never used. The `FF3x::/32` range is reserved for dynamically allocated group IDs (RFC 3306, RFC 4607), not for an IANA-assigned ID such as `0x000B`.
+- **Router SSM range.** RFC 4604 §2 lets routers apply SSM semantics outside the IANA SSM range. An SSM fabric configures its PIM SSM range to cover the `FF0X::B` block in use (for example `FF05::B:0/112` and `FF0E::B:0/112`); MLDv2 source-specific joins then build source trees with no Rendezvous Point.
 
 - **Joins.** Under ASM, receivers perform an any-source `(*,G)` join. Under SSM, receivers perform a source-specific `(S,G)` join per RFC 3678 (`MCAST_JOIN_SOURCE_GROUP`), one join per `(source, group)` pair.
 - **Distinct source per publisher.** Each publisher emits from a distinct, stable unicast source address (`bindSource`). Required by PIM-SSM reverse-path forwarding; preserves the per-publisher `HashKey` flow identity. Anycast/shared-source emission is not supported under SSM; a single stable identity uses VRRP active-standby (failover, not load distribution).
@@ -123,7 +126,7 @@ Deployment postures combining ASM/SSM data and control planes (and their PIM/fab
 
 ## Block Broadcast Channel
 
-Index `0xFFFE` is the mandatory global-scope channel distributing block headers, block templates, coinbase transactions, and chained-transaction anchors, as well as other producer data useful to all network participants. All network participants join this group. The concrete address depends on the source mode: under ASM it is `FF0E::B:FFFE` (intra-domain only, since RFC 8815 deprecates inter-domain ASM); inter-domain distribution uses the SSM address `FF3E::B:FFFE`.
+Index `0xFFFE` is the mandatory global-scope channel distributing block headers, block templates, coinbase transactions, and chained-transaction anchors, as well as other producer data useful to all network participants. All network participants join this group. The concrete address depends on the source mode: under ASM it is `FF0E::B:FFFE` (intra-domain only, since RFC 8815 deprecates inter-domain ASM); inter-domain distribution uses the same address `FF0E::B:FFFE` with `(S,G)` joins.
 
 ### Virtual HashKey Ingredient Indices
 
@@ -170,7 +173,7 @@ Like beacon groups, subtree data announcements support multiple scopes (site-loc
 
 ## Implementation
 
-- **Group derivation:** `shard-common/shard/shard.go`: `New(mcPrefix, groupID, shardBits)` builds the Engine; `mcPrefix` is the full upper 16 bits carrying flags+scope (`0xFF05` ASM site, `0xFF35` SSM site, `0xFF3E` SSM global). `Engine.Addr(groupIndex uint32, port int)` assembles the address from that prefix (only the low 16 bits of `groupIndex` are used), unchanged across modes.
+- **Group derivation:** `shard-common/shard/shard.go`: `New(mcPrefix, groupID, shardBits)` builds the Engine; `mcPrefix` is the full upper 16 bits carrying flags+scope (`0xFF05` site, `0xFF0E` global, in both modes; `shard.Prefix` rejects ASM at global scope, while a binary's ASM path builds the prefix from its own scope table and does not). `Engine.Addr(groupIndex uint32, port int)` assembles the address from that prefix (only the low 16 bits of `groupIndex` are used), unchanged across modes.
 - **Source mode:** `shard-common/shard/mode.go`: `SourceMode` (`SourceModeASM`/`SourceModeSSM`, `ParseSourceMode`) selects which `mcPrefix` is built.
 - **Group joins:** `shard-common/netjoin/netjoin.go`: `Join(fd, ifaceIdx, group, sources)` issues `MCAST_JOIN_SOURCE_GROUP` `(S,G)` joins (RFC 3678) when `sources` is non-empty (SSM), or a plain `(*,G)` join otherwise. Join-set diffing lives in the listener's manifest applier; the `netjoin.Limiter` is not wired at the call sites, so join/leave churn is unbounded.
 - **Network-service group helper:** `shard-common/shard/control.go`: `GroupAddr(scopePrefix uint16, groupID uint16, idx GroupIdx)` (standalone; not bound to Engine scope).
@@ -186,6 +189,8 @@ Like beacon groups, subtree data announcements support multiple scopes (site-loc
 - [BRC-129: IPv6 Multicast Group Address Assignments](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0129.md): canonical spec
 - [BRC-139: Shard Manifest Announcement](brc-139-shard-manifest.md): distributes the publisher source set for SSM data-plane source discovery
 - [Source-Specific Multicast (SSM)](../DESIGN.md#source-specific-multicast-ssm): deployment postures and fabric prerequisites
-- [RFC 4607](https://www.rfc-editor.org/rfc/rfc4607): Source-Specific Multicast (`FF3x::/32` range)
+- [RFC 4607](https://www.rfc-editor.org/rfc/rfc4607): Source-Specific Multicast; §1 marks `FF3x::0000:0000` to `FF3x::3FFF:FFFF` invalid
+- [RFC 3307](https://www.rfc-editor.org/rfc/rfc3307): IPv6 multicast group ID allocation; §4.1 requires P=0, T=0 for IANA-assigned IDs
+- [RFC 4604](https://www.rfc-editor.org/rfc/rfc4604): IGMPv3/MLDv2 for SSM; §2 allows SSM semantics outside the IANA SSM range
 - [RFC 3678](https://www.rfc-editor.org/rfc/rfc3678): `MCAST_JOIN_SOURCE_GROUP` `(S,G)` join API
 - [RFC 8815](https://www.rfc-editor.org/rfc/rfc8815): deprecating ASM for inter-domain multicast

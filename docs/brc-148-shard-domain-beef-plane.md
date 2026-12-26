@@ -155,7 +155,7 @@ This BRC supersedes the
 section *"Free Space and Specialty Transmission Domains"* and refines the
 *"Data-Plane Shard Groups"* derivation. All other BRC-129 provisions (the IANA
 allocation, the group-id field (bytes `[12:14]`, default `0x000B`), the
-source-mode / address-range rules (ASM `FF0x` vs SSM `FF3x`), the group-id
+source-mode rules (`(*,G)` ASM vs `(S,G)` SSM on the same `FF0X::B` block), the group-id
 override, and the control-plane assignments `0xF800`–`0xFFFF`) remain in force
 unchanged. Domain `0x0` under this BRC is bit-for-bit identical to a BRC-129
 deployment; a participant that implements only BRC-129 interoperates fully with
@@ -572,7 +572,7 @@ block:
 
 | Bit    | Name             | Meaning |
 | ------ | ---------------- | ------- |
-| `1<<0` | `SourceModeSSM`  | This plane's data plane uses SSM (`FF3x`). |
+| `1<<0` | `SourceModeSSM`  | This plane's data plane uses SSM (`(S,G)` joins on `FF0X::B`). |
 | `1<<1` | `SuccessorValid` | A 24-byte Successor block follows this descriptor's core. |
 | `1<<2` | `Active`         | The announcer publishes and/or serves this plane (authoritative per-domain participation signal). |
 
@@ -644,8 +644,8 @@ Under SSM, a subscriber must learn each plane's publisher sources before issuing
 transaction plane, the plane inherits the BRC-139 global Sources payload: a
 subscriber unions the announced sources and issues `(S,G)` joins for the plane's
 domain-tagged groups using the same source set. A plane whose
-`DomainFlags.SourceModeSSM` differs from domain `0x0` selects the corresponding
-`FF3x`/`FF0x` prefix for that plane's addresses only.
+`DomainFlags.SourceModeSSM` differs from domain `0x0` selects `(S,G)` or `(*,G)`
+joins for that plane's groups only; the `FF0X::B` addresses do not change.
 
 If a future deployment publishes an object plane from a **disjoint** source set,
 per-domain source advertisement is required; this is reserved for a future
@@ -722,6 +722,6 @@ planes MUST be published from the announced global source set.
 - [BRC-149: Multicast BEEF Object Frame Format](brc-149-beef-object-frame.md):
   companion: the concrete frame and submission/delivery record formats
 - [RFC 4607: Source-Specific Multicast for IP](https://www.rfc-editor.org/rfc/rfc4607):
-  SSM address range
+  Source-Specific Multicast
 - [RFC 8815: Deprecating Any-Source Multicast (ASM) for Interdomain Multicast](https://www.rfc-editor.org/rfc/rfc8815):
   rationale for SSM-only global scope

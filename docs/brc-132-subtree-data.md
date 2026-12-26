@@ -26,7 +26,7 @@ Subtree data frames are sent to the **GroupSubtreeDataAnnounce** group:
 | Index  | Scope      | Compressed Address | Constant                      |
 | ------ | ---------- | ------------------ | ----------------------------- |
 | 0xFFFB | site       | `FF05::B:FFFB`     | `GroupSubtreeDataAnnounce`    |
-| 0xFFFB | org (ASM only; no SSM org prefix) | `FF08::B:FFFB`     | `GroupSubtreeDataAnnounce`    |
+| 0xFFFB | org (ASM only)                    | `FF08::B:FFFB`     | `GroupSubtreeDataAnnounce`    |
 | 0xFFFB | global     | `FF0E::B:FFFB`     | `GroupSubtreeDataAnnounce`    |
 
 Scope selection mirrors the `GroupBeacon` pattern; operators choose one or more scopes via `-announce-scope` on listening components.
