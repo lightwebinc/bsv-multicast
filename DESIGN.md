@@ -1424,21 +1424,21 @@ computation, and shard derivation are unchanged. Under SSM, receivers
 lab/bootstrap path; above 16 publishers production must use manifest
 discovery) instead of `(*,G)`, each emitter binds a routable per-node source
 (`-bind-source` / Helm `config.bindSource`), and the fabric
-routers put the `FF0X::B` block in their PIM SSM range (RFC 4604 §2).
+routers apply SSM semantics to every `FF0X` group range in use (RFC 4604 §2).
 
 ### Addressing
 
-The address space is selected by `(sourceMode, scope)`. RFC 8815 deprecates
-inter-domain ASM, so global scope is SSM-only.
+The address space is selected by `(sourceMode, scope)`. Inter-domain delivery
+uses SSM (RFC 8815); ASM at global scope is limited to a single domain.
 
 | Mode | Site scope (intra-domain) | Global scope (inter-domain) |
 | ---- | ------------------------- | --------------------------- |
-| ASM  | `FF05::B:idx`             | Not supported (RFC 8815)    |
+| ASM  | `FF05::B:idx`             | Single domain (RFC 8815)    |
 | SSM  | `FF05::B:idx`, (S,G)      | `FF0E::B:idx`, (S,G)        |
 
-Both modes use the registered `FF0X::B` block. `FF3x::B` is never used: RFC
-3307 §4.1 requires IANA-assigned group IDs to use P=0, T=0, and RFC 4607 §1
-calls `FF3x::0000:0000` to `FF3x::3FFF:FFFF` invalid. A single
+Both modes use the registered `FF0X::B` block: RFC 3307 §4.1 requires
+multicast addresses assigned by IANA (here `FF0X::B:0` to `FF0X::B:FFFF`) to
+use P=0, T=0. A single
 `engine.Addr(groupIdx, port)` helper centralizes derivation; mode and scope
 are resolved once at engine construction via `shard.Prefix(mode, scope)`.
 

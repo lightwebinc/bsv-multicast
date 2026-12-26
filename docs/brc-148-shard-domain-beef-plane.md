@@ -724,4 +724,4 @@ planes MUST be published from the announced global source set.
 - [RFC 4607: Source-Specific Multicast for IP](https://www.rfc-editor.org/rfc/rfc4607):
   Source-Specific Multicast
 - [RFC 8815: Deprecating Any-Source Multicast (ASM) for Interdomain Multicast](https://www.rfc-editor.org/rfc/rfc8815):
-  rationale for SSM-only global scope
+  inter-domain delivery uses SSM
