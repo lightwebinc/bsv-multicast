@@ -5,8 +5,8 @@ sources (rendered natively by GitHub). [DESIGN.md](../DESIGN.md) and the
 [`docs/`](../docs/) BRC specifications are authoritative; these diagrams are
 orientation aids.
 
-Addressing is shown as SSM (`FF3E::B:<shard>`, the deployment default);
-ASM (`FF05::`/`FF0E::`) remains supported; see DESIGN.md § Source-Specific
+Addressing is shown as SSM (`FF0E::B:<shard>` with (S,G) joins, the deployment
+default); ASM uses the same addresses with (*,G) joins; see DESIGN.md § Source-Specific
 Multicast.
 
 ## shard-proxy (ingress)
@@ -34,10 +34,10 @@ flowchart LR
     end
 
     subgraph fabric["IPv6 multicast fabric (UDP 9001)"]
-        SHARDS["FF3E::B:&lt;shard&gt;<br/>sharded tx groups"]
-        CTRL["FF3E::B:FFFE block control<br/>(announce, anchor)"]
-        SUBD["FF3E::B:FFFB subtree data<br/>(BRC-132)"]
-        BEEFG["FF3E::B:1xxx BEEF plane<br/>(BRC-148/149)"]
+        SHARDS["FF0E::B:&lt;shard&gt;<br/>sharded tx groups"]
+        CTRL["FF0E::B:FFFE block control<br/>(announce, anchor)"]
+        SUBD["FF0E::B:FFFB subtree data<br/>(BRC-132)"]
+        BEEFG["FF0E::B:1xxx BEEF plane<br/>(BRC-148/149)"]
     end
 
     UDPTX --> PARSE
@@ -71,7 +71,7 @@ fan-out, no join/gap/NACK).
 ```mermaid
 flowchart LR
     subgraph fabric["IPv6 multicast fabric"]
-        GRP["FF3E::B:&lt;shard&gt; +<br/>control groups"]
+        GRP["FF0E::B:&lt;shard&gt; +<br/>control groups"]
     end
 
     subgraph listener["shard-listener"]
