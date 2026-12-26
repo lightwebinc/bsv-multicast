@@ -22,7 +22,7 @@ This bottom-32-bit split (group-id + shard index) is identical under both source
 The fabric runs in one of two source modes. **Source-Specific Multicast (SSM)** is the deployment default (charts and infra repositories) and the only mode for inter-domain distribution (see [Source-Specific Multicast (SSM)](#source-specific-multicast-ssm)); **Any-Source Multicast (ASM)** is the bare-binary default (`-source-mode asm`) and the single-site lab posture. Both modes use the same IANA-registered block, `FF0X::B` (flags nibble `0`); the mode selects how receivers join, not the address:
 
 - **ASM**: receivers join `(*,G)` on `FF0X::B:idx`.
-- **SSM**: receivers join `(S,G)` on the same `FF0X::B:idx`. RFC 3307 §4.1 requires IANA-assigned group IDs to use P=0, T=0, and RFC 4607 §1 calls `FF3x::0000:0000` to `FF3x::3FFF:FFFF` invalid, so the `FF3x::B` form is never used. RFC 4604 §2 lets routers apply SSM semantics to addresses outside the IANA SSM range, so an SSM fabric adds the `FF0X::B` block to its routers' SSM range.
+- **SSM**: receivers join `(S,G)` on the same `FF0X::B:idx`. RFC 3307 §4.1 requires IANA-assigned group IDs to use P=0, T=0, so both modes use `FF0X::B`. RFC 4604 §2 lets routers apply SSM semantics to addresses outside the IANA SSM range, so an SSM fabric adds the `FF0X::B` block to its routers' SSM range.
 
 The scope nibble (`5` site, `8` org, `E` global) has the same meaning in both modes. SSM is implemented at site and global scope only. RFC 8815 deprecates inter-domain ASM, so global scope SHOULD be SSM (the shared helper `shard.Prefix` refuses ASM at global scope, but a binary's ASM path maps `-scope global` to `FF0E` from its own scope table without that check; running ASM at global scope is out of spec, not out of reach).
 
@@ -111,7 +111,7 @@ All group addresses, both shard and network-service, inherit the same group-id. 
 
 SSM is a transport mode only: the frame format (BRC-124), the NACK protocol (BRC-126), the `HashKey` computation, and the shard derivation are all unchanged. SSM does not change the address: groups stay in the registered `FF0X::B` block (see [Source Mode and Address Range](#source-mode-and-address-range)). SSM changes only how receivers join a group and how routers treat it.
 
-- **Addressing.** RFC 3307 §4.1 requires IANA-assigned group IDs to use P=0, T=0, and RFC 4607 §1 calls `FF3x::0000:0000` to `FF3x::3FFF:FFFF` invalid, so the `FF3x::B` form is never used. The `FF3x::/32` range is reserved for dynamically allocated group IDs (RFC 3306, RFC 4607), not for an IANA-assigned ID such as `0x000B`.
+- **Addressing.** RFC 3307 §4.1 requires IANA-assigned group IDs such as `0x000B` to use P=0, T=0, so SSM groups use `FF0X::B`.
 - **Router SSM range.** RFC 4604 §2 lets routers apply SSM semantics outside the IANA SSM range. An SSM fabric configures its PIM SSM range to cover the `FF0X::B` block in use (for example `FF05::B:0/112` and `FF0E::B:0/112`); MLDv2 source-specific joins then build source trees with no Rendezvous Point.
 
 - **Joins.** Under ASM, receivers perform an any-source `(*,G)` join. Under SSM, receivers perform a source-specific `(S,G)` join per RFC 3678 (`MCAST_JOIN_SOURCE_GROUP`), one join per `(source, group)` pair.
@@ -189,7 +189,7 @@ Like beacon groups, subtree data announcements support multiple scopes (site-loc
 - [BRC-129: IPv6 Multicast Group Address Assignments](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0129.md): canonical spec
 - [BRC-139: Shard Manifest Announcement](brc-139-shard-manifest.md): distributes the publisher source set for SSM data-plane source discovery
 - [Source-Specific Multicast (SSM)](../DESIGN.md#source-specific-multicast-ssm): deployment postures and fabric prerequisites
-- [RFC 4607](https://www.rfc-editor.org/rfc/rfc4607): Source-Specific Multicast; §1 marks `FF3x::0000:0000` to `FF3x::3FFF:FFFF` invalid
+- [RFC 4607](https://www.rfc-editor.org/rfc/rfc4607): Source-Specific Multicast
 - [RFC 3307](https://www.rfc-editor.org/rfc/rfc3307): IPv6 multicast group ID allocation; §4.1 requires P=0, T=0 for IANA-assigned IDs
 - [RFC 4604](https://www.rfc-editor.org/rfc/rfc4604): IGMPv3/MLDv2 for SSM; §2 allows SSM semantics outside the IANA SSM range
 - [RFC 3678](https://www.rfc-editor.org/rfc/rfc3678): `MCAST_JOIN_SOURCE_GROUP` `(S,G)` join API
