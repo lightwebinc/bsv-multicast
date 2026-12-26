@@ -24,7 +24,7 @@ The fabric runs in one of two source modes. **Source-Specific Multicast (SSM)** 
 - **ASM**: receivers join `(*,G)` on `FF0X::B:idx`.
 - **SSM**: receivers join `(S,G)` on the same `FF0X::B:idx`. RFC 3307 §4.1 requires IANA-assigned group IDs to use P=0, T=0, and RFC 4607 §1 calls `FF3x::0000:0000` to `FF3x::3FFF:FFFF` invalid, so the `FF3x::B` form is never used. RFC 4604 §2 lets routers apply SSM semantics to addresses outside the IANA SSM range, so an SSM fabric adds the `FF0X::B` block to its routers' SSM range.
 
-The scope nibble (`5` site, `8` org, `E` global) has the same meaning in both modes. SSM is implemented at site and global scope only. RFC 8815 deprecates inter-domain ASM, so global scope SHOULD be SSM (the ASM configuration path does not reject `-scope global`; running ASM at global scope is out of spec, not out of reach).
+The scope nibble (`5` site, `8` org, `E` global) has the same meaning in both modes. SSM is implemented at site and global scope only. RFC 8815 deprecates inter-domain ASM, so global scope SHOULD be SSM (the shared helper `shard.Prefix` refuses ASM at global scope, but a binary's ASM path maps `-scope global` to `FF0E` from its own scope table without that check; running ASM at global scope is out of spec, not out of reach).
 
 | Mode | Site scope (intra-domain) | Global scope (inter-domain)              |
 | ---- | ------------------------- | ---------------------------------------- |
@@ -173,7 +173,7 @@ Like beacon groups, subtree data announcements support multiple scopes (site-loc
 
 ## Implementation
 
-- **Group derivation:** `shard-common/shard/shard.go`: `New(mcPrefix, groupID, shardBits)` builds the Engine; `mcPrefix` is the full upper 16 bits carrying flags+scope (`0xFF05` site, `0xFF0E` global, in both modes; `shard.Prefix` rejects ASM at global scope). `Engine.Addr(groupIndex uint32, port int)` assembles the address from that prefix (only the low 16 bits of `groupIndex` are used), unchanged across modes.
+- **Group derivation:** `shard-common/shard/shard.go`: `New(mcPrefix, groupID, shardBits)` builds the Engine; `mcPrefix` is the full upper 16 bits carrying flags+scope (`0xFF05` site, `0xFF0E` global, in both modes; `shard.Prefix` rejects ASM at global scope, while a binary's ASM path builds the prefix from its own scope table and does not). `Engine.Addr(groupIndex uint32, port int)` assembles the address from that prefix (only the low 16 bits of `groupIndex` are used), unchanged across modes.
 - **Source mode:** `shard-common/shard/mode.go`: `SourceMode` (`SourceModeASM`/`SourceModeSSM`, `ParseSourceMode`) selects which `mcPrefix` is built.
 - **Group joins:** `shard-common/netjoin/netjoin.go`: `Join(fd, ifaceIdx, group, sources)` issues `MCAST_JOIN_SOURCE_GROUP` `(S,G)` joins (RFC 3678) when `sources` is non-empty (SSM), or a plain `(*,G)` join otherwise. Join-set diffing lives in the listener's manifest applier; the `netjoin.Limiter` is not wired at the call sites, so join/leave churn is unbounded.
 - **Network-service group helper:** `shard-common/shard/control.go`: `GroupAddr(scopePrefix uint16, groupID uint16, idx GroupIdx)` (standalone; not bound to Engine scope).
