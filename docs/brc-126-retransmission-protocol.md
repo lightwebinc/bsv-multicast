@@ -19,6 +19,8 @@ Retry endpoints cache BRC-124 frames received via multicast and respond to NACK 
 
 ---
 
+Every message below starts with the magic and `ProtoVer` (`0x02BF`). A receiver drops a message whose magic or `ProtoVer` differs, as it drops any datagram it cannot decode.
+
 ## ADVERT Wire Format (`MsgType 0x20`): 56 bytes
 
 Sent periodically (default **60 s**, configurable via `-beacon-interval`) to the beacon group determined by `-beacon-scope`. Valid values: `site` → `FF05::B:FFFD`; `org` → `FF08::B:FFFD`; `global` → `FF0E::B:FFFD`; `both` / `all` → sends to all three groups (site + org + global). Listeners derive TTL as `3 × BeaconInterval`.
