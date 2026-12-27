@@ -881,7 +881,7 @@ RESYNC with SenderID 0 to the consumer's own address on the interest port.
 The reference implementation of the wire is the Go package
 [`github.com/lightwebinc/shard-common/interest`](https://github.com/lightwebinc/shard-common/tree/v0.31.2/interest),
 version 0 from v0.29.0 and version 1 at v0.31.2; it also implements the code
-points this text reserves (extension 0x08 from v0.32.0), and serves a peer
+points this text reserves (extension 0x08 from v0.33.0), and serves a peer
 that uses none of them as this text describes. The signature check is in
 [`github.com/lightwebinc/bcommon`](https://github.com/lightwebinc/bcommon/tree/v0.58.1)
 v0.58.1 (`interestsig`). A relay built on them is
