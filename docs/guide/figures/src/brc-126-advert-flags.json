@@ -1,0 +1,45 @@
+{
+ "title": "ADVERT flags, bytes 30 and 31",
+ "spec": "BRC-126",
+ "unit": "bits",
+ "per": 16,
+ "total": 16,
+ "desc": "The sixteen flag bits of an ADVERT, most significant first: eleven reserved bits, then MulticastRetransmit, UnicastRetransmit, Draining, HasParent and one reserved bit.",
+ "fields": [
+  {
+   "name": "Reserved",
+   "size": 11,
+   "kind": "fixed"
+  },
+  {
+   "name": "Mcast",
+   "size": 1,
+   "kind": "route",
+   "short": "Multicast"
+  },
+  {
+   "name": "Ucast",
+   "size": 1,
+   "kind": "route",
+   "short": "Unicast"
+  },
+  {
+   "name": "Drain",
+   "size": 1,
+   "kind": "route",
+   "short": "Draining"
+  },
+  {
+   "name": "Parent",
+   "size": 1,
+   "kind": "route",
+   "short": "Parent"
+  },
+  {
+   "name": "Rsv",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Rsv"
+  }
+ ]
+}

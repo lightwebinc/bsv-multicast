@@ -1,0 +1,68 @@
+{
+ "title": "BEEF object frame",
+ "spec": "BRC-149",
+ "total": 92,
+ "desc": "The 92-byte header of a BEEF object frame: network magic, protocol version, frame version 0x09, the deliver count, the content ID, the per-flow hash key and sequence number, the topic ID and the payload length, followed by a submission record or a bare BEEF object.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Ver",
+   "size": 1,
+   "kind": "route",
+   "short": "0x09"
+  },
+  {
+   "name": "DeliverCount",
+   "size": 1,
+   "kind": "route",
+   "short": "Dlv"
+  },
+  {
+   "name": "ContentID",
+   "size": 32,
+   "kind": "id",
+   "note": "SHA-256d of the payload"
+  },
+  {
+   "name": "HashKey",
+   "size": 8,
+   "kind": "route",
+   "note": "flow"
+  },
+  {
+   "name": "SeqNum",
+   "size": 8,
+   "kind": "route",
+   "note": "gap detection"
+  },
+  {
+   "name": "TopicID",
+   "size": 32,
+   "kind": "id",
+   "note": "SHA-256 of the first topic name; picks the group"
+  },
+  {
+   "name": "Payload length",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "Payload",
+   "size": 0,
+   "kind": "data",
+   "span": "payload length bytes",
+   "note": "a submission record, or a bare BEEF object"
+  }
+ ]
+}

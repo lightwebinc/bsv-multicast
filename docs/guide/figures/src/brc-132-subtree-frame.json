@@ -1,0 +1,67 @@
+{
+ "title": "Subtree data frame",
+ "spec": "BRC-132",
+ "total": 92,
+ "desc": "The 92-byte header of a subtree data frame: frame version 0x05, a message type at byte 7, the subtree's Merkle root in the ID slot, flow fields, 32 bytes of padding and the payload length.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Ver 0x05",
+   "size": 1,
+   "kind": "fixed",
+   "short": "0x05"
+  },
+  {
+   "name": "Msg",
+   "size": 1,
+   "kind": "route",
+   "short": "Msg"
+  },
+  {
+   "name": "SubtreeID",
+   "size": 32,
+   "kind": "id",
+   "note": "the subtree's Merkle root"
+  },
+  {
+   "name": "HashKey",
+   "size": 8,
+   "kind": "route",
+   "note": "one flow per subtree"
+  },
+  {
+   "name": "SeqNum",
+   "size": 8,
+   "kind": "route",
+   "note": "gap detection"
+  },
+  {
+   "name": "LayoutPad32",
+   "size": 32,
+   "kind": "fixed",
+   "note": "all zeros"
+  },
+  {
+   "name": "Payload length",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "Subtree data payload",
+   "size": 0,
+   "kind": "data",
+   "span": "payload length bytes"
+  }
+ ]
+}

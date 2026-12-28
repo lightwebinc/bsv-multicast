@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Who writes which field of a transaction frame</title>
+  <desc id="d">The sender writes the transaction ID, subtree ID and payload and leaves HashKey and SeqNum at zero. The ingress proxy reads the transaction ID to pick the group and writes HashKey and SeqNum. The network carries the frame unchanged. The listener uses HashKey and SeqNum to find gaps.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .pay { fill: #101216; stroke: #6b7280; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .len { fill: #1b1b24; stroke: #8f7fd6; stroke-width: 1.5; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .mono { font-size: 12px; fill: #b4bccb; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#000000"/>
+  <text class="hd" x="32" y="34">Who writes which field</text>
+  <rect class="box" x="32" y="60" width="176" height="64" rx="12"/>
+  <text class="h" x="48" y="87">Sender</text>
+  <text class="s" x="48" y="107">builds the frame</text>
+  <rect class="node" x="272" y="60" width="176" height="64" rx="12"/>
+  <text class="h" x="288" y="87">Ingress proxy</text>
+  <text class="s" x="288" y="107">stamps and forwards</text>
+  <rect class="box" x="512" y="60" width="176" height="64" rx="12"/>
+  <text class="h" x="528" y="87">Multicast network</text>
+  <text class="s" x="528" y="107">carries, does not change</text>
+  <rect class="node" x="752" y="60" width="176" height="64" rx="12"/>
+  <text class="h" x="768" y="87">Listener</text>
+  <text class="s" x="768" y="107">checks and delivers</text>
+  <path class="plane" d="M208 92 H270" marker-end="url(#b)"/>
+  <path class="plane" d="M448 92 H510" marker-end="url(#b)"/>
+  <path class="plane" d="M688 92 H750" marker-end="url(#b)"/>
+  <path class="line" d="M32 138 H928" stroke-opacity="0.35"/>
+  <text class="h" x="32" y="160">Transaction ID, payload</text>
+  <text class="s" x="32" y="180">writes</text>
+  <text class="s" x="272" y="180">reads to pick the group</text>
+  <text class="s" x="752" y="180">may check the hash</text>
+  <path class="line" d="M32 194 H928" stroke-opacity="0.35"/>
+  <text class="h" x="32" y="216">HashKey</text>
+  <text class="s" x="32" y="236">leaves 0</text>
+  <text class="s" x="272" y="236">writes: sender, group, subtree</text>
+  <text class="s" x="752" y="236">groups frames into a flow</text>
+  <path class="line" d="M32 250 H928" stroke-opacity="0.35"/>
+  <text class="h" x="32" y="272">SeqNum</text>
+  <text class="s" x="32" y="292">leaves 0</text>
+  <text class="s" x="272" y="292">writes: next number in the flow</text>
+  <text class="s" x="752" y="292">finds gaps, asks for repair</text>
+  <path class="line" d="M32 306 H928" stroke-opacity="0.35"/>
+  <text class="h" x="32" y="328">Subtree ID</text>
+  <text class="s" x="32" y="348">writes, or zeros</text>
+  <text class="s" x="272" y="348">reads for the flow</text>
+  <text class="s" x="752" y="348">filters on it</text>
+  <text class="lab" x="32" y="376">A frame leaves the proxy byte for byte as the sender built it, except the 16 bytes of HashKey and SeqNum.</text>
+</svg>

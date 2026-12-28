@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">A cloud site joined as an island by a tunnel</title>
+  <desc id="d">A site with native multicast and a cloud virtual network. Two router instances in the cloud hold tunnels to the site's routers and run PIM and MLD on a segment they make themselves. Listeners in the cloud join through that segment. The cloud's own network carries only unicast between fixed addresses.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.3; stroke-dasharray: 6 5; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.8; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="430" fill="#000000"/>
+  <text class="hd" x="24" y="34">A cloud site as an island: the cloud carries the tunnel, not the groups</text>
+  <rect class="zone" x="24" y="60" width="300" height="330" rx="12"/>
+  <text class="lab" x="36" y="78">Site with native multicast</text>
+  <rect class="node" x="44" y="96" width="120" height="62" rx="10"/>
+  <text class="h" x="58" y="120">Proxies</text>
+  <text class="s" x="58" y="139">sources ::10, ::11</text>
+  <rect class="node" x="184" y="96" width="120" height="62" rx="10"/>
+  <text class="h" x="198" y="120">Repair</text>
+  <text class="s" x="198" y="139">tier 0</text>
+  <rect class="node" x="44" y="210" width="260" height="62" rx="10"/>
+  <text class="h" x="58" y="234">Routers r1, r2</text>
+  <text class="s" x="58" y="253">PIM source-specific, MLDv2</text>
+  <path class="plane" d="M104 158 L104 210"/>
+  <path class="plane" d="M244 158 L244 210"/>
+  <text class="lab" x="44" y="300">FF05::B:idx inside. Packet size</text>
+  <text class="lab" x="44" y="316">set for the smallest link: the tunnel.</text>
+  <rect class="box" x="350" y="196" width="150" height="90" rx="10"/>
+  <text class="h" x="364" y="220">The Internet</text>
+  <text class="s" x="364" y="239">or a private</text>
+  <text class="s" x="364" y="256">circuit: unicast</text>
+  <rect class="zone" x="526" y="60" width="410" height="330" rx="12"/>
+  <text class="lab" x="538" y="78">Cloud virtual network (unicast only)</text>
+  <rect class="node" x="546" y="106" width="170" height="74" rx="10"/>
+  <text class="h" x="560" y="130">Router instance 1</text>
+  <text class="s" x="560" y="149">tunnel end, PIM</text>
+  <text class="s" x="560" y="166">zone a</text>
+  <rect class="node" x="746" y="106" width="170" height="74" rx="10"/>
+  <text class="h" x="760" y="130">Router instance 2</text>
+  <text class="s" x="760" y="149">tunnel end, PIM</text>
+  <text class="s" x="760" y="166">zone b</text>
+  <rect class="node" x="546" y="222" width="370" height="50" rx="10"/>
+  <text class="h" x="560" y="246">A segment the routers make</text>
+  <text class="s" x="560" y="265">an overlay or a second interface that passes MLDv2 reports</text>
+  <rect class="node" x="546" y="306" width="110" height="62" rx="10"/>
+  <text class="h" x="560" y="330">Listener</text>
+  <text class="s" x="560" y="349">joins (S,G)</text>
+  <rect class="node" x="676" y="306" width="110" height="62" rx="10"/>
+  <text class="h" x="690" y="330">Repair</text>
+  <text class="s" x="690" y="349">tier 1</text>
+  <rect class="box" x="806" y="306" width="110" height="62" rx="10"/>
+  <text class="h" x="820" y="330">Consumers</text>
+  <text class="s" x="820" y="349">unicast</text>
+  <path class="plane" d="M304 232 L350 232"/>
+  <path class="plane" d="M500 226 L534 226 L534 143 L546 143"/>
+  <path class="plane" d="M500 246 L514 246 L514 92 L831 92 L831 106"/>
+  <path class="plane" d="M631 180 L631 222"/>
+  <path class="plane" d="M831 180 L831 222"/>
+  <path class="plane" d="M601 272 L601 306"/>
+  <path class="plane" d="M731 272 L731 306"/>
+  <path class="line" d="M656 337 L676 337" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path class="line" d="M786 337 L806 337" marker-end="url(#a)"/>
+  <text class="lab" x="350" y="316">two tunnels, two zones:</text>
+  <text class="lab" x="350" y="332">one tree per tunnel</text>
+  <text class="lab" x="24" y="414">Blue: multicast trees, native or inside a tunnel. Gray: unicast.</text>
+</svg>

@@ -1,0 +1,42 @@
+{
+ "title": "Block header",
+ "spec": "BSV consensus layout",
+ "total": 80,
+ "desc": "The 80-byte block header: version, previous block hash, Merkle root, time, difficulty bits and nonce. Integers are little-endian.",
+ "fields": [
+  {
+   "name": "Version",
+   "size": 4,
+   "kind": "fixed"
+  },
+  {
+   "name": "Previous block hash",
+   "size": 32,
+   "kind": "id",
+   "note": "links the chain"
+  },
+  {
+   "name": "Merkle root",
+   "size": 32,
+   "kind": "proof",
+   "note": "commits to every transaction"
+  },
+  {
+   "name": "Time",
+   "size": 4,
+   "kind": "fixed"
+  },
+  {
+   "name": "Bits",
+   "size": 4,
+   "kind": "fixed",
+   "note": "target"
+  },
+  {
+   "name": "Nonce",
+   "size": 4,
+   "kind": "proof",
+   "note": "work"
+  }
+ ]
+}

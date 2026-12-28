@@ -1,0 +1,86 @@
+{
+ "title": "Bundle frame",
+ "spec": "BRC-142",
+ "total": 66,
+ "desc": "The 66-byte header of a bundle frame: magic, protocol version, frame version 0x08, flags, the shared subtree ID, flow fields, the group index and shard bits the bundle was built for, a member count and the length of the member section.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Ver 0x08",
+   "size": 1,
+   "kind": "fixed",
+   "short": "0x08"
+  },
+  {
+   "name": "Flg",
+   "size": 1,
+   "kind": "route",
+   "short": "Flg"
+  },
+  {
+   "name": "Subtree ID",
+   "size": 32,
+   "kind": "id",
+   "note": "shared by every member"
+  },
+  {
+   "name": "HashKey",
+   "size": 8,
+   "kind": "route",
+   "note": "flow"
+  },
+  {
+   "name": "SeqNum",
+   "size": 8,
+   "kind": "route",
+   "note": "one per bundle"
+  },
+  {
+   "name": "GroupIdx",
+   "size": 2,
+   "kind": "route",
+   "short": "GroupIdx"
+  },
+  {
+   "name": "SB",
+   "size": 1,
+   "kind": "route",
+   "short": "Bits"
+  },
+  {
+   "name": "Rsv",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Rsv"
+  },
+  {
+   "name": "TxCount",
+   "size": 2,
+   "kind": "len",
+   "short": "TxCount"
+  },
+  {
+   "name": "Payload length",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "Member section",
+   "size": 0,
+   "kind": "data",
+   "note": "TxCount members",
+   "span": "payload length bytes"
+  }
+ ]
+}

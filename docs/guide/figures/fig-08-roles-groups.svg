@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Logical roles and the groups between them</title>
+  <desc id="d">Senders submit to ingress proxies. Proxies send to shard groups, the subtree groups and the block broadcast group. A manifest sender and retry endpoints send to the beacon group. Listeners join those groups for named sources, send NACKs to retry endpoints by unicast, and deliver to consumers. An edge terminates topic interest from consumers and relays.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="450" fill="#000000"/>
+  <text class="hd" x="24" y="34">Who sends to which group, and who joins it</text>
+  <rect class="box" x="24" y="70" width="130" height="70" rx="10"/>
+  <text class="h" x="34" y="94">Senders</text>
+  <text class="s" x="34" y="113">submit by</text>
+  <text class="s" x="34" y="130">unicast</text>
+  <rect class="node" x="190" y="60" width="150" height="90" rx="10"/>
+  <text class="h" x="200" y="84">Ingress proxies</text>
+  <text class="s" x="200" y="103">stamp, pick group</text>
+  <text class="s" x="200" y="120">one source each</text>
+  <rect class="node" x="190" y="190" width="150" height="70" rx="10"/>
+  <text class="h" x="200" y="214">Manifest sender</text>
+  <text class="s" x="200" y="233">layout, sources</text>
+  <rect class="node" x="190" y="300" width="150" height="80" rx="10"/>
+  <text class="h" x="200" y="324">Retry endpoints</text>
+  <text class="s" x="200" y="343">cache frames,</text>
+  <text class="s" x="200" y="360">answer NACKs</text>
+  <rect class="ring" x="400" y="56" width="230" height="330" rx="10"/>
+  <text class="h" x="414" y="78">Groups on FF05::B</text>
+  <rect class="box" x="414" y="92" width="202" height="50" rx="10"/>
+  <text class="mono" x="424" y="112">0000 to 000F</text>
+  <text class="lab" x="424" y="130">transaction shards</text>
+  <rect class="box" x="414" y="150" width="202" height="50" rx="10"/>
+  <text class="mono" x="424" y="170">1000 to 100F</text>
+  <text class="lab" x="424" y="188">BEEF shards</text>
+  <rect class="box" x="414" y="208" width="202" height="50" rx="10"/>
+  <text class="mono" x="424" y="228">FFFB, FFFC</text>
+  <text class="lab" x="424" y="246">subtree data, announce</text>
+  <rect class="box" x="414" y="266" width="202" height="50" rx="10"/>
+  <text class="mono" x="424" y="286">FFFE</text>
+  <text class="lab" x="424" y="304">block broadcast</text>
+  <rect class="box" x="414" y="324" width="202" height="50" rx="10"/>
+  <text class="mono" x="424" y="344">FFFD</text>
+  <text class="lab" x="424" y="362">beacon: manifests, ADVERTs</text>
+  <rect class="node" x="690" y="60" width="150" height="110" rx="10"/>
+  <text class="h" x="700" y="84">Listeners</text>
+  <text class="s" x="700" y="103">join (S,G),</text>
+  <text class="s" x="700" y="120">find gaps,</text>
+  <text class="s" x="700" y="137">reassemble</text>
+  <rect class="node" x="690" y="220" width="150" height="80" rx="10"/>
+  <text class="h" x="700" y="244">Edge</text>
+  <text class="s" x="700" y="263">listener plus</text>
+  <text class="s" x="700" y="280">topic interest</text>
+  <rect class="box" x="852" y="120" width="96" height="70" rx="10"/>
+  <text class="lab" x="862" y="144">Consumers</text>
+  <path class="line" d="M154 105 L190 105" marker-end="url(#a)"/>
+  <path class="plane" d="M340 90 L414 117" marker-end="url(#b)"/>
+  <path class="plane" d="M340 105 L414 175" marker-end="url(#b)"/>
+  <path class="plane" d="M340 120 L414 233" marker-end="url(#b)"/>
+  <path class="plane" d="M340 135 L414 291" marker-end="url(#b)"/>
+  <path class="plane" d="M340 225 L380 225 L380 349 L414 349" marker-end="url(#b)"/>
+  <path class="plane" d="M340 340 L414 349" marker-end="url(#b)"/>
+  <path class="plane" d="M616 117 L690 100" marker-end="url(#b)"/>
+  <path class="plane" d="M616 233 L690 120" marker-end="url(#b)"/>
+  <path class="plane" d="M616 349 L690 140" marker-end="url(#b)"/>
+  <path class="plane" d="M616 175 L690 250" marker-end="url(#b)"/>
+  <path class="line" d="M765 170 L765 200 L660 200 L660 410 L265 410 L265 380" marker-end="url(#a)"/>
+  <text class="lab" x="462" y="404" text-anchor="middle">NACK: unicast to the endpoint that advertised itself</text>
+  <path class="line" d="M840 115 L860 140" marker-end="url(#a)"/>
+  <path class="line" d="M860 170 L840 250" marker-end="url(#a)"/>
+  <text class="lab" x="868" y="232">interest</text>
+  <text class="lab" x="850" y="100">lanes</text>
+  <text class="s" x="24" y="436">Blue: multicast, one way. Gray: unicast. Nothing on the fabric needs a rendezvous point or a shared tree.</text>
+</svg>

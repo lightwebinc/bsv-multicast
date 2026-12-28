@@ -36,6 +36,11 @@
 - **[DESIGN.md](../DESIGN.md)**: comprehensive design overview (architecture, data
   flow, sharding, frame format, components, retransmission, subtree filtering,
   deployment)
+- **[The network engineering guide](guide/README.md)**: the formats and
+  designs taught chapter by chapter for network engineers and cloud
+  architects, with packet anatomy figures, LAN and WAN design,
+  configuration, a field reference, a register of ports and codes, and a
+  glossary
 - [BRC-124 Frame Format](brc-124-frame-format.md): 92-byte wire format
   with HashKey/SeqNum per-flow sequencing
 - [BRC-126 Retransmission Protocol](brc-126-retransmission-protocol.md):

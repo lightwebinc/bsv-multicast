@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">One overlay host and its sockets</title>
+  <desc id="d">An overlay host is three processes. The engine serves submit and lookup on port 8280. The bridge listens for the object lane on 9171 and the header lane on 9172, which a listener or edge dials; it serves a submit facade on 9175 and a header API on 9178; it dials an ingress proxy on TCP 8725 to publish and sends topic interest by UDP to port 8729. The header daemon serves block roots on loopback port 8090 and reads headers from several sources.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .ws { font-size: 12.5px; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .plk { font-size: 12px; fill: #e0a53a; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .glk { font-size: 12px; fill: #3fbf7f; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .blk { font-size: 12px; fill: #5b93f5; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .dash { stroke: #9aa3b5; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+    </style>
+  </defs>
+  <rect width="960" height="450" fill="#000000"/>
+  <text class="hd" x="24" y="32" text-anchor="start">One overlay host and its sockets</text>
+  <rect class="zone" x="250" y="50" width="470" height="380" rx="12"/>
+  <text class="lab" x="262" y="68" text-anchor="start">overlay host</text>
+  <rect class="box" x="24" y="76" width="180" height="74" rx="10"/>
+  <text class="h" x="38" y="100">Clients</text>
+  <text class="s" x="38" y="119">publishers, readers,</text>
+  <text class="s" x="38" y="135">other hosts</text>
+  <rect class="node" x="24" y="196" width="180" height="74" rx="10"/>
+  <text class="h" x="38" y="220">Listener or edge</text>
+  <text class="s" x="38" y="239">on the fabric: joins</text>
+  <text class="s" x="38" y="255">the topics' groups</text>
+  <rect class="node" x="24" y="330" width="180" height="74" rx="10"/>
+  <text class="h" x="38" y="354">Ingress proxy</text>
+  <text class="s" x="38" y="373">sends to the</text>
+  <text class="s" x="38" y="389">topic's group</text>
+  <rect class="node" x="276" y="76" width="200" height="80" rx="10"/>
+  <text class="h" x="290" y="100">overlay-engine</text>
+  <text class="mono" x="290" y="119">:8280  submit, lookup</text>
+  <text class="s" x="290" y="135">modules, store</text>
+  <rect class="key" x="276" y="196" width="200" height="208" rx="10"/>
+  <text class="w" x="290" y="220">overlay-bridge</text>
+  <text class="ws" x="290" y="239"></text>
+  <text class="ws" x="290" y="255"></text>
+  <text class="ws" x="290" y="271"></text>
+  <text class="ws" x="290" y="287"></text>
+  <text class="ws" x="290" y="303"></text>
+  <text class="ws" x="290" y="319"></text>
+  <text class="ws" x="290" y="335"></text>
+  <text class="ws" x="290" y="351"></text>
+  <text class="mono" x="290" y="244" text-anchor="start">:9171  object lane (in)</text>
+  <text class="mono" x="290" y="262" text-anchor="start">:9172  header lane (in)</text>
+  <text class="mono" x="290" y="290" text-anchor="start">:9175  submit facade</text>
+  <text class="mono" x="290" y="308" text-anchor="start">:9178  header API</text>
+  <text class="mono" x="290" y="326" text-anchor="start">:9179  metrics, health</text>
+  <text class="mono" x="290" y="354" text-anchor="start">dials :8725 to publish</text>
+  <text class="mono" x="290" y="372" text-anchor="start">sends UDP :8729 interest</text>
+  <rect class="node" x="520" y="76" width="180" height="80" rx="10"/>
+  <text class="h" x="534" y="100">bheaderd</text>
+  <text class="mono" x="534" y="119">127.0.0.1:8090</text>
+  <text class="s" x="534" y="135">block roots</text>
+  <rect class="proof" x="760" y="76" width="176" height="80" rx="10"/>
+  <text class="h" x="774" y="100">Header sources</text>
+  <text class="s" x="774" y="119">two or more,</text>
+  <text class="s" x="774" y="135">of different kinds</text>
+  <rect class="box" x="760" y="300" width="176" height="74" rx="10"/>
+  <text class="h" x="774" y="324">Relay or edge</text>
+  <text class="s" x="774" y="343">holds what this</text>
+  <text class="s" x="774" y="359">host asked for</text>
+  <polyline class="line" points="204,100 274,100" marker-end="url(#a)"/>
+  <text class="labk" x="210" y="92" text-anchor="start">HTTP</text>
+  <polyline class="line" points="204,132 240,132 240,288 274,288" marker-end="url(#a)"/>
+  <text class="labk" x="212" y="150" text-anchor="start">publish</text>
+  <polyline class="plane" points="204,236 274,236" marker-end="url(#b)"/>
+  <text class="blk" x="208" y="228" text-anchor="start">dials</text>
+  <polyline class="plane" points="274,352 206,352" marker-end="url(#b)"/>
+  <text class="blk" x="210" y="344" text-anchor="start">TCP</text>
+  <polyline class="line" points="376,196 376,158" marker-end="url(#a)"/>
+  <text class="labk" x="384" y="182" text-anchor="start">submit (loopback)</text>
+  <polyline class="pline" points="476,116 518,116" marker-end="url(#p)"/>
+  <text class="plk" x="480" y="108" text-anchor="start">roots</text>
+  <polyline class="pline" points="758,116 702,116" marker-end="url(#p)"/>
+  <text class="plk" x="706" y="108" text-anchor="start">headers</text>
+  <polyline class="line" points="476,368 600,368 600,336 758,336" marker-end="url(#a)"/>
+  <text class="labk" x="610" y="328" text-anchor="start">UDP, answers return</text>
+  <text class="lab" x="520" y="200" text-anchor="start">The engine may read roots from</text>
+  <text class="lab" x="520" y="216" text-anchor="start">bheaderd or from the bridge:</text>
+  <text class="lab" x="520" y="232" text-anchor="start">both speak the same routes.</text>
+</svg>

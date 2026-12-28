@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 402" width="960" height="402" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Objects sorted to groups by topic, and one object fragmented</title>
+  <desc id="d">Three topics hash to three multicast groups. On the group of the first topic a small object travels as one frame with sequence number 41 and a large object travels as three fragments with sequence numbers 42, 43 and 44, all carrying the same content ID and topic ID. The other two groups carry other objects in flows of their own.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .pay { fill: #101216; stroke: #6b7280; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .len { fill: #1b1b24; stroke: #8f7fd6; stroke-width: 1.5; }
+      .proofbox { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .lost { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .ws { font-size: 12.5px; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .mono { font-size: 12px; fill: #b4bccb; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .proof { stroke: #e0a53a; stroke-width: 1.8; fill: none; }
+      .bad { stroke: #c26b6b; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="402" fill="#000000"/>
+  <text class="hd" x="32" y="34">Topics sort objects into groups; a large object is cut inside its group</text>
+  <rect class="box" x="24" y="64" width="190" height="64" rx="12"/>
+  <text class="h" x="38" y="88">tm_guide_files</text>
+  <text class="mono" x="38" y="110">TopicID 0x45...</text>
+  <path class="line" d="M214 96 H250" marker-end="url(#a)"/>
+  <rect class="key" x="258" y="64" width="170" height="64" rx="12"/>
+  <text class="w" x="272" y="88">FF05::B:1004</text>
+  <text class="ws" x="272" y="110">one flow per sender</text>
+  <path class="plane" d="M428 96 H464" marker-end="url(#b)"/>
+  <rect class="box" x="24" y="200" width="190" height="64" rx="12"/>
+  <text class="h" x="38" y="224">tm_guide_notes</text>
+  <text class="mono" x="38" y="246">TopicID 0x67...</text>
+  <path class="line" d="M214 232 H250" marker-end="url(#a)"/>
+  <rect class="node" x="258" y="200" width="170" height="64" rx="12"/>
+  <text class="h" x="272" y="224">FF05::B:1006</text>
+  <text class="s" x="272" y="246">one flow per sender</text>
+  <path class="plane" d="M428 232 H464" marker-end="url(#b)"/>
+  <rect class="box" x="24" y="318" width="190" height="64" rx="12"/>
+  <text class="h" x="38" y="342">tm_guide_index</text>
+  <text class="mono" x="38" y="364">TopicID 0xF0...</text>
+  <path class="line" d="M214 350 H250" marker-end="url(#a)"/>
+  <rect class="node" x="258" y="318" width="170" height="64" rx="12"/>
+  <text class="h" x="272" y="342">FF05::B:100F</text>
+  <text class="s" x="272" y="364">one flow per sender</text>
+  <path class="plane" d="M428 350 H464" marker-end="url(#b)"/>
+  <rect class="node" x="472" y="64" width="96" height="64" rx="0"/>
+  <text class="h" x="520.0" y="90" text-anchor="middle">object A</text>
+  <text class="s" x="520.0" y="110" text-anchor="middle">Seq 41</text>
+  <rect class="len" x="580" y="64" width="104" height="64" rx="0"/>
+  <text class="h" x="632.0" y="90" text-anchor="middle">B frag 0/3</text>
+  <text class="s" x="632.0" y="110" text-anchor="middle">Seq 42</text>
+  <rect class="len" x="690" y="64" width="104" height="64" rx="0"/>
+  <text class="h" x="742.0" y="90" text-anchor="middle">B frag 1/3</text>
+  <text class="s" x="742.0" y="110" text-anchor="middle">Seq 43</text>
+  <rect class="len" x="800" y="64" width="104" height="64" rx="0"/>
+  <text class="h" x="852.0" y="90" text-anchor="middle">B frag 2/3</text>
+  <text class="s" x="852.0" y="110" text-anchor="middle">Seq 44</text>
+  <text class="lab" x="472" y="146">Object B (3,481 bytes) does not fit one packet. Its three fragments carry</text>
+  <text class="lab" x="472" y="162">the same ContentID and TopicID, stay on the topic's group, and take the</text>
+  <text class="lab" x="472" y="178">next three sequence numbers of the same flow.</text>
+  <rect class="node" x="472" y="200" width="96" height="64" rx="0"/>
+  <text class="h" x="520.0" y="226" text-anchor="middle">object C</text>
+  <text class="s" x="520.0" y="246" text-anchor="middle">Seq 7</text>
+  <rect class="node" x="580" y="200" width="96" height="64" rx="0"/>
+  <text class="h" x="628.0" y="226" text-anchor="middle">object D</text>
+  <text class="s" x="628.0" y="246" text-anchor="middle">Seq 8</text>
+  <text class="lab" x="690" y="228">another group, another flow,</text>
+  <text class="lab" x="690" y="246">its own sequence numbers</text>
+  <rect class="node" x="472" y="318" width="96" height="64" rx="0"/>
+  <text class="h" x="520.0" y="344" text-anchor="middle">object E</text>
+  <text class="s" x="520.0" y="364" text-anchor="middle">Seq 19</text>
+  <text class="lab" x="580" y="346">a subscriber of tm_guide_files never joins</text>
+  <text class="lab" x="580" y="364">this group and never sees object E</text>
+</svg>

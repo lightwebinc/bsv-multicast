@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 396" width="960" height="396" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">A frame inside UDP, IPv6 and Ethernet</title>
+  <desc id="d">A transaction frame rides in a UDP datagram in an IPv6 packet in an Ethernet frame. On a 1500-byte path, 40 bytes of IPv6, 8 of UDP and 92 of frame header leave 1360 bytes for a transaction. A fragment has a 104-byte header, leaving 1348 bytes of data.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .pay { fill: #101216; stroke: #6b7280; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .len { fill: #1b1b24; stroke: #8f7fd6; stroke-width: 1.5; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .mono { font-size: 12px; fill: #b4bccb; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="396" fill="#000000"/>
+  <text class="hd" x="32" y="34">One frame on the wire, and the room a 1500-byte path leaves</text>
+  <text class="lab" x="32" y="66">A whole transaction frame</text>
+  <rect class="box" x="32" y="76" width="110" height="56" rx="0"/>
+  <text class="h" x="87.0" y="100" text-anchor="middle">Ethernet</text>
+  <text class="s" x="87.0" y="119" text-anchor="middle">14 B</text>
+  <rect class="box" x="142" y="76" width="150" height="56" rx="0"/>
+  <text class="h" x="217.0" y="100" text-anchor="middle">IPv6</text>
+  <text class="s" x="217.0" y="119" text-anchor="middle">40 B</text>
+  <rect class="box" x="292" y="76" width="90" height="56" rx="0"/>
+  <text class="h" x="337.0" y="100" text-anchor="middle">UDP</text>
+  <text class="s" x="337.0" y="119" text-anchor="middle">8 B</text>
+  <rect class="node" x="382" y="76" width="220" height="56" rx="0"/>
+  <text class="h" x="492.0" y="100" text-anchor="middle">Frame header</text>
+  <text class="s" x="492.0" y="119" text-anchor="middle">92 B</text>
+  <rect class="pay" x="602" y="76" width="326" height="56" rx="0"/>
+  <text class="h" x="765.0" y="100" text-anchor="middle">Transaction</text>
+  <text class="s" x="765.0" y="119" text-anchor="middle">up to 1360 B</text>
+  <path class="line" d="M142 146 V160 H928 V146"/>
+  <text class="s" x="535" y="178" text-anchor="middle">IPv6 packet: 40 + 8 + 92 + payload. On a 1500-byte path the payload may be 1500 - 140 = 1360 bytes.</text>
+  <text class="lab" x="32" y="222">A fragment of a larger object</text>
+  <rect class="box" x="32" y="232" width="110" height="56" rx="0"/>
+  <text class="h" x="87.0" y="256" text-anchor="middle">Ethernet</text>
+  <text class="s" x="87.0" y="275" text-anchor="middle">14 B</text>
+  <rect class="box" x="142" y="232" width="150" height="56" rx="0"/>
+  <text class="h" x="217.0" y="256" text-anchor="middle">IPv6</text>
+  <text class="s" x="217.0" y="275" text-anchor="middle">40 B</text>
+  <rect class="box" x="292" y="232" width="90" height="56" rx="0"/>
+  <text class="h" x="337.0" y="256" text-anchor="middle">UDP</text>
+  <text class="s" x="337.0" y="275" text-anchor="middle">8 B</text>
+  <rect class="node" x="382" y="232" width="250" height="56" rx="0"/>
+  <text class="h" x="507.0" y="256" text-anchor="middle">Fragment header</text>
+  <text class="s" x="507.0" y="275" text-anchor="middle">104 B</text>
+  <rect class="pay" x="632" y="232" width="296" height="56" rx="0"/>
+  <text class="h" x="780.0" y="256" text-anchor="middle">Fragment data</text>
+  <text class="s" x="780.0" y="275" text-anchor="middle">1348 B</text>
+  <path class="line" d="M142 302 V316 H928 V302"/>
+  <text class="s" x="535" y="334" text-anchor="middle">IPv6 packet: 40 + 8 + 104 + 1348 = 1500 bytes. Fragment data = path MTU - 152.</text>
+  <text class="lab" x="32" y="372">The Ethernet header (and any VLAN tag) is outside the IP MTU. A tunnel adds its own headers, so size to the smallest MTU on the path.</text>
+</svg>

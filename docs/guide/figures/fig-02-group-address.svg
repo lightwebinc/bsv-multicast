@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Anatomy of a multicast group address</title>
+  <desc id="d">The 16 bytes of a group address. Byte 0 is FF. Byte 1 holds the flags nibble, always 0, and the scope nibble. Bytes 2 to 11 are zero. Bytes 12 and 13 are the group ID, 0x000B. Bytes 14 and 15 are the index: a 4-bit plane number and a 12-bit shard index. The example FF05::B:1A9F is site scope, plane 1 (BEEF objects), shard 0xA9F.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12.5px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#000000"/>
+  <text class="hd" x="48" y="36">A multicast group address: 16 bytes</text>
+  <text class="lab" x="75.0" y="62" text-anchor="middle">0</text>
+  <text class="lab" x="129.0" y="62" text-anchor="middle">1</text>
+  <text class="lab" x="183.0" y="62" text-anchor="middle">2</text>
+  <text class="lab" x="237.0" y="62" text-anchor="middle">3</text>
+  <text class="lab" x="291.0" y="62" text-anchor="middle">4</text>
+  <text class="lab" x="345.0" y="62" text-anchor="middle">5</text>
+  <text class="lab" x="399.0" y="62" text-anchor="middle">6</text>
+  <text class="lab" x="453.0" y="62" text-anchor="middle">7</text>
+  <text class="lab" x="507.0" y="62" text-anchor="middle">8</text>
+  <text class="lab" x="561.0" y="62" text-anchor="middle">9</text>
+  <text class="lab" x="615.0" y="62" text-anchor="middle">10</text>
+  <text class="lab" x="669.0" y="62" text-anchor="middle">11</text>
+  <text class="lab" x="723.0" y="62" text-anchor="middle">12</text>
+  <text class="lab" x="777.0" y="62" text-anchor="middle">13</text>
+  <text class="lab" x="831.0" y="62" text-anchor="middle">14</text>
+  <text class="lab" x="885.0" y="62" text-anchor="middle">15</text>
+  <rect class="box" x="48" y="70" width="54" height="56" rx="0"/>
+  <text class="h" x="75.0" y="103" text-anchor="middle">FF</text>
+  <rect class="node" x="102" y="70" width="54" height="56" rx="0"/>
+  <text class="h" x="129.0" y="103" text-anchor="middle">0 | S</text>
+  <rect class="box" x="156" y="70" width="540" height="56" rx="0"/>
+  <text class="h" x="426.0" y="95" text-anchor="middle">zero</text>
+  <text class="lab" x="426.0" y="114" text-anchor="middle">80 bits, always zero</text>
+  <rect class="node" x="696" y="70" width="108" height="56" rx="0"/>
+  <text class="h" x="750.0" y="95" text-anchor="middle">group ID</text>
+  <text class="lab" x="750.0" y="114" text-anchor="middle">0x000B</text>
+  <rect class="node" x="804" y="70" width="108" height="56" rx="0"/>
+  <text class="h" x="858.0" y="95" text-anchor="middle">index</text>
+  <text class="lab" x="858.0" y="114" text-anchor="middle">16 bits</text>
+  <path class="dash" d="M102 126 L48 170 M156 126 L378 170"/>
+  <rect class="box" x="48" y="170" width="110" height="60" rx="0"/>
+  <text class="h" x="103" y="195" text-anchor="middle">flags</text>
+  <text class="lab" x="103" y="214" text-anchor="middle">4 bits: 0</text>
+  <rect class="node" x="158" y="170" width="220" height="60" rx="0"/>
+  <text class="h" x="268" y="195" text-anchor="middle">scope</text>
+  <text class="lab" x="268" y="214" text-anchor="middle">2 link · 5 site · 8 org · E global</text>
+  <path class="dash" d="M804 126 L468 170 M912 126 L912 170"/>
+  <rect class="node" x="468" y="170" width="130" height="60" rx="0"/>
+  <text class="h" x="533" y="195" text-anchor="middle">plane</text>
+  <text class="lab" x="533" y="214" text-anchor="middle">4 bits</text>
+  <rect class="node" x="598" y="170" width="314" height="60" rx="0"/>
+  <text class="h" x="755" y="195" text-anchor="middle">shard index</text>
+  <text class="lab" x="755" y="214" text-anchor="middle">top bits of a TxID or a TopicID</text>
+  <text class="hd" x="48" y="272">Worked example</text>
+  <text class="mono" x="48" y="300">FF05::B:1A9F</text>
+  <text class="mono" x="198" y="300">FF05</text>
+  <text class="s" x="258" y="300">multicast, flags 0, scope 5: stays inside one site</text>
+  <text class="mono" x="198" y="322">000B</text>
+  <text class="s" x="258" y="322">the group ID registered for Bitcoin</text>
+  <text class="mono" x="198" y="344">1</text>
+  <text class="s" x="258" y="344">plane 1: BEEF objects (plane 0 is transactions)</text>
+  <text class="mono" x="198" y="366">A9F</text>
+  <text class="s" x="258" y="366">shard: the first 12 bits of the TopicID a9f1 3453 ...</text>
+</svg>

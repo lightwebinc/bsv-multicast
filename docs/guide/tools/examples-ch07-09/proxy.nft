@@ -1,0 +1,47 @@
+# Host firewall for an ingress proxy. eth0 faces senders, eth1 the fabric.
+table inet fabric_proxy {
+    set senders {
+        type ipv6_addr
+        flags interval
+        elements = { 2001:db8:0:4::/64 }
+    }
+
+    chain input {
+        type filter hook input priority 0; policy drop;
+
+        ct state established,related accept
+        ct state invalid drop
+        iifname "lo" accept
+        icmpv6 type {
+            nd-neighbor-solicit, nd-neighbor-advert,
+            nd-router-solicit, nd-router-advert,
+            mld-listener-query, mld-listener-report,
+            mld-listener-done, mld2-listener-report,
+            echo-request, echo-reply,
+            packet-too-big, parameter-problem, time-exceeded
+        } accept
+
+        # Submissions: transactions by UDP or TCP, BEEF objects by TCP.
+        iifname "eth0" ip6 saddr @senders udp dport 8725 accept
+        iifname "eth0" ip6 saddr @senders tcp dport { 8725, 8728 } accept
+
+        counter drop
+    }
+
+    chain output {
+        type filter hook output priority 0; policy drop;
+
+        ct state established,related accept
+        oifname "lo" accept
+        icmpv6 type {
+            nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit,
+            mld-listener-report, mld-listener-done, mld2-listener-report,
+            echo-request, echo-reply, packet-too-big
+        } accept
+
+        # Frames to the fabric: from the one bound source, to the fabric's groups.
+        oifname "eth1" ip6 saddr 2001:db8:0:1::10 ip6 daddr ff05::b:0/112 udp dport 9001 accept
+        oifname "eth1" counter drop
+        oifname != "eth1" accept
+    }
+}

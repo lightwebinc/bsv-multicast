@@ -1,0 +1,26 @@
+{
+ "title": "Subtree object",
+ "spec": "BRC-143",
+ "total": 40,
+ "desc": "The subtree object used on push links: the subtree's Merkle root, an 8-byte node count and the ordered node hashes.",
+ "fields": [
+  {
+   "name": "SubtreeMerkleRoot",
+   "size": 32,
+   "kind": "id",
+   "note": "identity, and what the receiver checks against"
+  },
+  {
+   "name": "NodeCount (N)",
+   "size": 8,
+   "kind": "len"
+  },
+  {
+   "name": "NodeHashes",
+   "size": 0,
+   "kind": "id",
+   "note": "in order; 32 bytes of 0xFF stand for the coinbase",
+   "span": "32 x N bytes"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "title": "Signature value",
+ "spec": "BRC-223, BRC-77",
+ "total": 70,
+ "desc": "The value of the signature extension 0x87: a 4-byte version 0x42423301, the signer's 33-byte compressed public key, a verifier byte of zero meaning anyone, a 32-byte key ID chosen at random, and the DER-encoded ECDSA signature of 8 to 72 bytes.",
+ "fields": [
+  {
+   "name": "Version",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0x42423301"
+  },
+  {
+   "name": "Signer",
+   "size": 33,
+   "kind": "proof",
+   "note": "the interest key, compressed"
+  },
+  {
+   "name": "Verifier",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Any"
+  },
+  {
+   "name": "KeyID",
+   "size": 32,
+   "kind": "proof",
+   "note": "random, per signature"
+  },
+  {
+   "name": "DER signature",
+   "size": 0,
+   "kind": "proof",
+   "span": "8 to 72 bytes",
+   "note": "ECDSA over SHA-256 of every byte before the extension"
+  }
+ ]
+}

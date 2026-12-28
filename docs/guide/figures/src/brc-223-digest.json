@@ -1,0 +1,38 @@
+{
+ "title": "DIGEST body",
+ "spec": "BRC-223",
+ "base": 40,
+ "total": 48,
+ "desc": "The 48 bytes after the header of a DIGEST: an 8-byte Since sequence number, a 4-byte set count, 4 reserved bytes and the 32-byte set digest, followed in version 1 by the message extension area.",
+ "fields": [
+  {
+   "name": "Since",
+   "size": 8,
+   "kind": "route",
+   "note": "0: the whole set"
+  },
+  {
+   "name": "SetCount",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "Reserved",
+   "size": 4,
+   "kind": "fixed"
+  },
+  {
+   "name": "SetDigest",
+   "size": 32,
+   "kind": "check",
+   "note": "XOR of the TopicIDs"
+  },
+  {
+   "name": "Extensions",
+   "size": 0,
+   "kind": "data",
+   "span": "to the end of the datagram",
+   "note": "version 1: the signature"
+  }
+ ]
+}

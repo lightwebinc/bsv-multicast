@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Fragmentation and reassembly</title>
+  <desc id="d">A 3111-byte transaction is cut on a 1348-byte grid into three fragment datagrams with indexes 0, 1 and 2 and sequence numbers 20, 21 and 22. The listener places each fragment by its index in a slot keyed by the transaction ID and delivers the whole transaction when all three have arrived.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .pay { fill: #101216; stroke: #6b7280; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .len { fill: #1b1b24; stroke: #8f7fd6; stroke-width: 1.5; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .mono { font-size: 12px; fill: #b4bccb; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="420" fill="#000000"/>
+  <text class="hd" x="32" y="34">One payload, three datagrams, one payload again</text>
+  <rect class="pay" x="32" y="58" width="896" height="48" rx="0"/>
+  <text class="h" x="48" y="80">Transaction, 3111 bytes</text>
+  <text class="s" x="48" y="98">too large for one 1500-byte packet (limit 1360)</text>
+  <path class="line" d="M32 106 V122" stroke-dasharray="3 3"/>
+  <path class="line" d="M420 106 V122" stroke-dasharray="3 3"/>
+  <path class="line" d="M808 106 V122" stroke-dasharray="3 3"/>
+  <path class="line" d="M928 106 V122" stroke-dasharray="3 3"/>
+  <rect class="node" x="32" y="150" width="120" height="56" rx="0"/>
+  <text class="h" x="92" y="173" text-anchor="middle">Header 104</text>
+  <text class="s" x="92" y="192" text-anchor="middle">index 0 of 3</text>
+  <rect class="pay" x="152" y="150" width="168" height="56" rx="0"/>
+  <text class="h" x="236" y="173" text-anchor="middle">1348 B</text>
+  <text class="s" x="236" y="192" text-anchor="middle">SeqNum 20</text>
+  <rect class="node" x="336" y="150" width="120" height="56" rx="0"/>
+  <text class="h" x="396" y="173" text-anchor="middle">Header 104</text>
+  <text class="s" x="396" y="192" text-anchor="middle">index 1 of 3</text>
+  <rect class="pay" x="456" y="150" width="168" height="56" rx="0"/>
+  <text class="h" x="540" y="173" text-anchor="middle">1348 B</text>
+  <text class="s" x="540" y="192" text-anchor="middle">SeqNum 21</text>
+  <rect class="node" x="640" y="150" width="120" height="56" rx="0"/>
+  <text class="h" x="700" y="173" text-anchor="middle">Header 104</text>
+  <text class="s" x="700" y="192" text-anchor="middle">index 2 of 3</text>
+  <rect class="pay" x="760" y="150" width="168" height="56" rx="0"/>
+  <text class="h" x="844" y="173" text-anchor="middle">415 B</text>
+  <text class="s" x="844" y="192" text-anchor="middle">SeqNum 22</text>
+  <text class="lab" x="32" y="138">The proxy cuts on a fixed grid of 1348 bytes. Every fragment carries the same transaction ID and its own SeqNum.</text>
+  <path class="plane" d="M480 206 V248" marker-end="url(#b)"/>
+  <text class="lab" x="496" y="232">multicast group for this transaction ID; a lost fragment is repaired by its SeqNum</text>
+  <rect class="node" x="32" y="256" width="896" height="64" rx="12"/>
+  <text class="h" x="48" y="282">Listener: reassembly slot keyed by the transaction ID</text>
+  <text class="s" x="48" y="302">places each fragment at index x 1348, marks it in a bitmap of 3, and when all are in may check that the hash of the payload equals the transaction ID</text>
+  <path class="plane" d="M480 320 V350" marker-end="url(#b)"/>
+  <rect class="pay" x="32" y="358" width="896" height="40" rx="0"/>
+  <text class="h" x="48" y="383">Transaction, 3111 bytes, delivered as one frame</text>
+</svg>

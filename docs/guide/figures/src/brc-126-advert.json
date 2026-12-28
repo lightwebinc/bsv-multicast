@@ -1,0 +1,83 @@
+{
+ "title": "ADVERT, the repair beacon",
+ "spec": "BRC-126",
+ "total": 56,
+ "desc": "The 56-byte ADVERT beacon: magic, protocol version, message type 0x20, scope, the 16-byte address and 2-byte port that take NACKs, tier, preference, beacon interval, flags, instance ID and 20 reserved bytes.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Type",
+   "size": 1,
+   "kind": "route",
+   "short": "0x20"
+  },
+  {
+   "name": "Scope",
+   "size": 1,
+   "kind": "route",
+   "short": "Scope"
+  },
+  {
+   "name": "NACKAddr",
+   "size": 16,
+   "kind": "id",
+   "note": "where to send a NACK"
+  },
+  {
+   "name": "Port",
+   "size": 2,
+   "kind": "id",
+   "short": "Port"
+  },
+  {
+   "name": "Tier",
+   "size": 1,
+   "kind": "route",
+   "short": "Tier"
+  },
+  {
+   "name": "Pref",
+   "size": 1,
+   "kind": "route",
+   "short": "Pref"
+  },
+  {
+   "name": "Interval",
+   "size": 2,
+   "kind": "len",
+   "short": "Intvl"
+  },
+  {
+   "name": "Flags",
+   "size": 2,
+   "kind": "route",
+   "short": "Flags"
+  },
+  {
+   "name": "InstanceID",
+   "size": 4,
+   "kind": "id"
+  },
+  {
+   "name": "Reserved",
+   "size": 4,
+   "kind": "fixed"
+  },
+  {
+   "name": "Reserved",
+   "size": 16,
+   "kind": "fixed"
+  }
+ ]
+}

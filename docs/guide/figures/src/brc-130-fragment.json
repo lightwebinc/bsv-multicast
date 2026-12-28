@@ -1,0 +1,98 @@
+{
+ "title": "Fragment frame",
+ "spec": "BRC-130",
+ "total": 104,
+ "desc": "The 104-byte header of a fragment frame. Bytes 0 to 91 keep the transaction frame layout with frame version 0x03; a 12-byte extension adds the original payload length, the fragment index, the fragment total and the original frame version.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Ver 0x03",
+   "size": 1,
+   "kind": "fixed",
+   "short": "0x03"
+  },
+  {
+   "name": "Msg",
+   "size": 1,
+   "kind": "route",
+   "short": "Msg"
+  },
+  {
+   "name": "Transaction ID",
+   "size": 32,
+   "kind": "id",
+   "note": "the same on every fragment"
+  },
+  {
+   "name": "HashKey",
+   "size": 8,
+   "kind": "route",
+   "note": "flow"
+  },
+  {
+   "name": "SeqNum",
+   "size": 8,
+   "kind": "route",
+   "note": "one per fragment"
+  },
+  {
+   "name": "Subtree ID",
+   "size": 32,
+   "kind": "id",
+   "note": "from the original frame"
+  },
+  {
+   "name": "Payload length",
+   "size": 4,
+   "kind": "len",
+   "note": "this fragment"
+  },
+  {
+   "name": "Orig payload length",
+   "size": 4,
+   "kind": "len",
+   "note": "whole object"
+  },
+  {
+   "name": "FragIndex",
+   "size": 2,
+   "kind": "len",
+   "short": "FragIndex"
+  },
+  {
+   "name": "FragTotal",
+   "size": 2,
+   "kind": "len",
+   "short": "FragTotal"
+  },
+  {
+   "name": "OVer",
+   "size": 1,
+   "kind": "route",
+   "short": "OVer"
+  },
+  {
+   "name": "Reserved",
+   "size": 3,
+   "kind": "fixed"
+  },
+  {
+   "name": "Fragment data",
+   "size": 0,
+   "kind": "data",
+   "note": "a slice of the original payload",
+   "span": "payload length bytes"
+  }
+ ]
+}

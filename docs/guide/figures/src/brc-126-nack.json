@@ -1,0 +1,56 @@
+{
+ "title": "NACK, the repair request",
+ "spec": "BRC-126",
+ "total": 64,
+ "desc": "The 64-byte NACK: magic, protocol version, message type 0x10, flags, the flow's hash key, the first and last missing sequence numbers and a 32-byte subtree ID that is zero on the object plane.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Type",
+   "size": 1,
+   "kind": "route",
+   "short": "0x10"
+  },
+  {
+   "name": "Flags",
+   "size": 1,
+   "kind": "route",
+   "short": "Flags"
+  },
+  {
+   "name": "HashKey",
+   "size": 8,
+   "kind": "route",
+   "note": "the flow"
+  },
+  {
+   "name": "StartSeq",
+   "size": 8,
+   "kind": "route",
+   "note": "first missing"
+  },
+  {
+   "name": "EndSeq",
+   "size": 8,
+   "kind": "route",
+   "note": "last missing"
+  },
+  {
+   "name": "SubtreeID",
+   "size": 32,
+   "kind": "id",
+   "note": "informational; zeros on the object plane"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">What a network in the middle can see and prove</title>
+  <desc id="d">Three crossings compared: a clear tunnel, an encrypted tunnel, and unicast delivery in the consumer's tunnel. For each, what a transit network can read and what it can prove about the traffic.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.3; stroke-dasharray: 6 5; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.8; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="384" fill="#000000"/>
+  <text class="hd" x="24" y="34">What a network in the middle can see, and what it can prove</text>
+  <text class="lab" x="250" y="62">it can read</text>
+  <text class="lab" x="600" y="62">it can prove</text>
+  <text class="h" x="24" y="104">Clear tunnel</text>
+  <text class="h" x="24" y="122">(GRE, AMT)</text>
+  <rect class="box" x="250" y="74" width="320" height="76" rx="10"/>
+  <text class="s" x="264" y="104">tunnel endpoints, groups, sources,</text>
+  <text class="s" x="264" y="122">every frame and its transaction</text>
+  <rect class="proof" x="600" y="74" width="336" height="76" rx="10"/>
+  <text class="s" x="614" y="104">each object proves itself: a transaction</text>
+  <text class="s" x="614" y="122">hashes to its ID, a BEEF carries its paths</text>
+  <text class="h" x="24" y="194">Encrypted tunnel</text>
+  <rect class="seal" x="250" y="164" width="320" height="76" rx="10"/>
+  <text class="s" x="264" y="194">the two tunnel endpoints, packet</text>
+  <text class="s" x="264" y="212">sizes and timing; nothing inside</text>
+  <rect class="box" x="600" y="164" width="336" height="76" rx="10"/>
+  <text class="s" x="614" y="194">nothing about the traffic; only that two</text>
+  <text class="s" x="614" y="212">addresses exchanged packets</text>
+  <text class="h" x="24" y="284">Unicast delivery</text>
+  <text class="h" x="24" y="302">to a consumer</text>
+  <rect class="seal" x="250" y="254" width="320" height="76" rx="10"/>
+  <text class="s" x="264" y="284">as an encrypted tunnel when the</text>
+  <text class="s" x="264" y="302">lanes run inside the consumer's tunnel</text>
+  <rect class="box" x="600" y="254" width="336" height="76" rx="10"/>
+  <text class="s" x="614" y="284">nothing about the traffic</text>
+  <text class="gl" x="24" y="354">Green: cannot read the inside.</text>
+  <text class="pl" x="250" y="354">Amber: can check without asking anyone.</text>
+  <text class="lab" x="560" y="354">Gray: readable, or nothing to prove.</text>
+  <text class="lab" x="24" y="374">In every row the middle still sees the outer addresses, sizes and timing.</text>
+</svg>

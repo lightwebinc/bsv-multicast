@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">How a block arrives as three kinds of frame</title>
+  <desc id="d">A block frame carries the header, coinbase and the ordered subtree roots to every receiver. Subtree data frames carry the ordered transaction hashes of each subtree. Transaction frames carry the transactions on shard groups. The receiver checks each level against the hash named by the level above.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .pay { fill: #101216; stroke: #6b7280; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .len { fill: #1b1b24; stroke: #8f7fd6; stroke-width: 1.5; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .mono { font-size: 12px; fill: #b4bccb; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="320" fill="#000000"/>
+  <text class="hd" x="32" y="34">How a block arrives: three kinds of frame that name each other</text>
+  <rect class="proof" x="32" y="64" width="264" height="112" rx="12"/>
+  <text class="h" x="48" y="90">Block frame (0x04)</text>
+  <text class="s" x="48" y="110">group 0xFFFE, to everyone</text>
+  <text class="s" x="48" y="134">header with proof of work</text>
+  <text class="s" x="48" y="152">coinbase, height</text>
+  <text class="s" x="48" y="170">subtree roots, in order</text>
+  <rect class="node" x="348" y="64" width="264" height="112" rx="12"/>
+  <text class="h" x="364" y="90">Subtree data frames (0x05)</text>
+  <text class="s" x="364" y="110">group 0xFFFB</text>
+  <text class="s" x="364" y="134">ID = one subtree root</text>
+  <text class="s" x="364" y="152">transaction hashes, in order</text>
+  <text class="s" x="364" y="170">fragmented: they are large</text>
+  <rect class="node" x="664" y="64" width="264" height="112" rx="12"/>
+  <text class="h" x="680" y="90">Transaction frames (0x02)</text>
+  <text class="s" x="680" y="110">shard groups, by transaction ID</text>
+  <text class="s" x="680" y="134">ID = one transaction hash</text>
+  <text class="s" x="680" y="152">the transaction itself</text>
+  <text class="s" x="680" y="170">sent as each one is made</text>
+  <path class="plane" d="M296 120 H340" marker-end="url(#b)"/>
+  <path class="plane" d="M612 120 H656" marker-end="url(#b)"/>
+  <text class="lab" x="318" y="196" text-anchor="middle">names</text>
+  <text class="lab" x="634" y="196" text-anchor="middle">names</text>
+  <rect class="box" x="32" y="224" width="896" height="76" rx="12"/>
+  <text class="h" x="48" y="249">Receiver</text>
+  <text class="s" x="48" y="269">can check the proof of work, rebuild each subtree root from its hashes, and rebuild the block root from the subtree roots:</text>
+  <text class="s" x="48" y="287">every level is checked against the hash named by the level above</text>
+  <path class="line" d="M164 176 V216" marker-end="url(#a)"/>
+  <path class="line" d="M480 176 V216" marker-end="url(#a)"/>
+  <path class="line" d="M796 176 V216" marker-end="url(#a)"/>
+</svg>

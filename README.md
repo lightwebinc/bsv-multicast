@@ -31,6 +31,8 @@ and anchor transactions over reserved control groups.
   retransmission, deployment
 - [docs/README.md](docs/README.md): repository map and full document index
   (BRC specifications, lane numbering, deliver-once)
+- [docs/guide/README.md](docs/guide/README.md): the network engineering
+  guide, chapter by chapter
 - [1BSV User Guide](https://1bsv.net/guide.html): the commercial delivery
   network built on this stack
 

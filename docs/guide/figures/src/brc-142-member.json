@@ -1,0 +1,26 @@
+{
+ "title": "Bundle member",
+ "spec": "BRC-142",
+ "total": 34,
+ "desc": "One member of a bundle: a 2-byte transaction length, a 32-byte transaction ID that is present only when the bundle's TxIDsPresent flag is set, and the transaction.",
+ "fields": [
+  {
+   "name": "TxLen",
+   "size": 2,
+   "kind": "len",
+   "short": "TxLen"
+  },
+  {
+   "name": "TxID (only when the TxIDsPresent flag is set)",
+   "size": 32,
+   "kind": "id"
+  },
+  {
+   "name": "Transaction",
+   "size": 0,
+   "kind": "data",
+   "note": "raw or Extended Format",
+   "span": "TxLen bytes"
+  }
+ ]
+}

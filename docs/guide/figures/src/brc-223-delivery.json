@@ -1,0 +1,50 @@
+{
+ "title": "Delivery address value, IPv6",
+ "spec": "BRC-223",
+ "total": 38,
+ "desc": "The value of a delivery extension for IPv6: kind, encoding, family, a reserved byte, a 2-byte port, the 16-byte address of the host or group, and for kind 3 only the 16-byte source of the group.",
+ "fields": [
+  {
+   "name": "Kind",
+   "size": 1,
+   "kind": "route",
+   "short": "Kind"
+  },
+  {
+   "name": "Enc",
+   "size": 1,
+   "kind": "route",
+   "short": "Enc"
+  },
+  {
+   "name": "Fam",
+   "size": 1,
+   "kind": "route",
+   "short": "Fam"
+  },
+  {
+   "name": "Rsv",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Rsv"
+  },
+  {
+   "name": "Port",
+   "size": 2,
+   "kind": "id",
+   "short": "Port"
+  },
+  {
+   "name": "Address",
+   "size": 16,
+   "kind": "id",
+   "note": "the host, or the group"
+  },
+  {
+   "name": "Source (kind 3 only)",
+   "size": 16,
+   "kind": "id",
+   "note": "the group's source"
+  }
+ ]
+}

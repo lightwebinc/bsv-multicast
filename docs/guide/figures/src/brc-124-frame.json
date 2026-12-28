@@ -1,0 +1,14 @@
+{"title": "Transaction frame", "spec": "BRC-124", "total": 92,
+ "desc": "The 92-byte header of a multicast transaction frame: network magic, versions, the transaction ID, the per-flow hash key and sequence number, the subtree ID and the payload length, followed by the raw transaction.",
+ "fields": [
+  {"name": "Network magic", "size": 4, "kind": "fixed", "note": "0xE3E1F3E8"},
+  {"name": "Proto", "short": "Proto", "size": 2, "kind": "fixed"},
+  {"name": "Ver", "short": "Ver", "size": 1, "kind": "fixed"},
+  {"name": "Rsv", "short": "Rsv", "size": 1, "kind": "fixed"},
+  {"name": "Transaction ID", "size": 32, "kind": "id", "note": "picks the shard group"},
+  {"name": "HashKey", "size": 8, "kind": "route", "note": "flow"},
+  {"name": "SeqNum", "size": 8, "kind": "route", "note": "gap detection"},
+  {"name": "Subtree ID", "size": 32, "kind": "id", "note": "batch; zeros = unset"},
+  {"name": "Payload length", "size": 4, "kind": "len"},
+  {"name": "Transaction", "size": 0, "kind": "data", "span": "payload length bytes", "note": "raw serialized transaction"}
+ ]}

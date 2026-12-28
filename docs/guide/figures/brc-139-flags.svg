@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 182" width="960" height="182" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Shard manifest flags, byte 7 (BRC-139)</title>
+  <desc id="d">The eight flag bits of a shard manifest, most significant first: DomainsValid, SuccessorValid, PilotOnly, SourcesValid, SourceModeSSM, Shutdown, Authoritative, GroupsValid.</desc>
+  <style>
+    .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+    .h { font-size: 13.5px; font-weight: 650; fill: #eef1f7; }
+    .t { font-size: 11px; font-weight: 650; fill: #eef1f7; }
+    .s { font-size: 11.5px; fill: #b4bccb; }
+    .lab { font-size: 12px; fill: #b4bccb; }
+    .off { font-size: 11px; fill: #7d8799; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  </style>
+  <rect width="960" height="182" fill="#000000"/>
+  <text class="hd" x="64" y="34">Shard manifest flags, byte 7 (BRC-139)</text>
+  <text class="lab" x="928" y="34" text-anchor="end">one row = 8 bits · offsets in bits · 8 b fixed</text>
+  <text class="off" x="118.0" y="68" text-anchor="middle">7</text><text class="off" x="226.0" y="68" text-anchor="middle">6</text><text class="off" x="334.0" y="68" text-anchor="middle">5</text><text class="off" x="442.0" y="68" text-anchor="middle">4</text><text class="off" x="550.0" y="68" text-anchor="middle">3</text><text class="off" x="658.0" y="68" text-anchor="middle">2</text><text class="off" x="766.0" y="68" text-anchor="middle">1</text><text class="off" x="874.0" y="68" text-anchor="middle">0</text>
+    <rect x="64" y="78" width="108" height="46" fill="#1b1b24" stroke="#8f7fd6" stroke-width="1.5"/>
+  <text class="t" x="118.0" y="98" text-anchor="middle">DomainsValid</text>
+  <text class="s" x="118.0" y="114" text-anchor="middle">1</text>
+  <rect x="172" y="78" width="108" height="46" fill="#1b1b24" stroke="#8f7fd6" stroke-width="1.5"/>
+  <text class="t" x="226.0" y="98" text-anchor="middle">SuccessorValid</text>
+  <text class="s" x="226.0" y="114" text-anchor="middle">1</text>
+  <rect x="280" y="78" width="108" height="46" fill="#0b1426" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="t" x="334.0" y="98" text-anchor="middle">PilotOnly</text>
+  <text class="s" x="334.0" y="114" text-anchor="middle">1</text>
+  <rect x="388" y="78" width="108" height="46" fill="#1b1b24" stroke="#8f7fd6" stroke-width="1.5"/>
+  <text class="t" x="442.0" y="98" text-anchor="middle">SourcesValid</text>
+  <text class="s" x="442.0" y="114" text-anchor="middle">1</text>
+  <rect x="496" y="78" width="108" height="46" fill="#0b1426" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="t" x="550.0" y="98" text-anchor="middle">SourceModeSSM</text>
+  <text class="s" x="550.0" y="114" text-anchor="middle">1</text>
+  <rect x="604" y="78" width="108" height="46" fill="#0b1426" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="t" x="658.0" y="98" text-anchor="middle">Shutdown</text>
+  <text class="s" x="658.0" y="114" text-anchor="middle">1</text>
+  <rect x="712" y="78" width="108" height="46" fill="#0b1426" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="t" x="766.0" y="98" text-anchor="middle">Authoritative</text>
+  <text class="s" x="766.0" y="114" text-anchor="middle">1</text>
+  <rect x="820" y="78" width="108" height="46" fill="#1b1b24" stroke="#8f7fd6" stroke-width="1.5"/>
+  <text class="t" x="874.0" y="98" text-anchor="middle">GroupsValid</text>
+  <text class="s" x="874.0" y="114" text-anchor="middle">1</text>
+  <rect x="64" y="142" width="16" height="16" fill="#1b1b24" stroke="#8f7fd6" stroke-width="1.5"/><text class="lab" x="88" y="155">length or count</text><rect x="213" y="142" width="16" height="16" fill="#0b1426" stroke="#5b93f5" stroke-width="1.5"/><text class="lab" x="237" y="155">read to forward</text>
+</svg>

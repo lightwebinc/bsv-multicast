@@ -1,0 +1,16 @@
+# Overlay host 2001:db8:0:3::50. Listeners dial the lanes; clients use HTTP.
+table inet bstack {
+    set listeners { type ipv6_addr; elements = { 2001:db8:0:2::20, 2001:db8:0:2::21 } }
+    set peers     { type ipv6_addr; elements = { 2001:db8:0:3::51 } }
+    chain input {
+        type filter hook input priority 0; policy drop;
+        ct state established,related accept
+        iifname "lo" accept
+        meta l4proto ipv6-icmp accept
+        ip6 saddr @listeners tcp dport { 9171, 9172 } accept
+        ip6 saddr 2001:db8:0:3::/64 tcp dport { 8280, 9175 } accept
+        ip6 saddr 2001:db8:0:4::/64 tcp dport 9175 accept
+        ip6 saddr @peers tcp dport 8280 accept
+        ip6 saddr 2001:db8:0:f::/64 tcp dport 9179 accept
+    }
+}

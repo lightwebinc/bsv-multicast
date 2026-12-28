@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" width="960" height="432" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Which multicast group carries which frame</title>
+  <desc id="d">Shard groups 0x0000 to 0x0FFF carry transaction frames, fragments and bundles. The block broadcast group 0xFFFE carries block and anchor frames. Group 0xFFFB carries subtree data, 0xFFFC subtree group announcements, 0xFFFD shard manifests, and 0xFFFA block header frames re-sent by a listener to its own consumers.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .pay { fill: #101216; stroke: #6b7280; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .len { fill: #1b1b24; stroke: #8f7fd6; stroke-width: 1.5; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .mono { font-size: 12px; fill: #b4bccb; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="432" fill="#000000"/>
+  <text class="hd" x="32" y="34">Which group carries which frame</text>
+  <text class="lab" x="32" y="58">Group addresses are FF0X::B:index. X is the scope: 5 site, 8 organization, E global. Chapter 2 explains the scopes.</text>
+  <rect class="node" x="32" y="76" width="236" height="48" rx="10"/>
+  <text class="h" x="46" y="97">Shard groups</text>
+  <text class="mono" x="46" y="115">0x0000 to 0x0FFF</text>
+  <path class="plane" d="M268 100 H300" marker-end="url(#b)"/>
+  <text class="h" x="312" y="97">Transaction frames (0x02), fragments (0x03), bundles (0x08)</text>
+  <text class="s" x="312" y="115">a receiver joins only the shards it wants</text>
+  <rect class="key" x="32" y="134" width="236" height="48" rx="10"/>
+  <text class="w" x="46" y="155">Block broadcast</text>
+  <text class="mono" x="46" y="173" style="fill:#ffffff">0xFFFE</text>
+  <path class="plane" d="M268 158 H300" marker-end="url(#b)"/>
+  <text class="h" x="312" y="155">Block frames (0x04), anchor frames (0x06)</text>
+  <text class="s" x="312" y="173">every receiver joins: needed whatever the shard</text>
+  <rect class="node" x="32" y="192" width="236" height="48" rx="10"/>
+  <text class="h" x="46" y="213">Subtree data</text>
+  <text class="mono" x="46" y="231">0xFFFB</text>
+  <path class="plane" d="M268 216 H300" marker-end="url(#b)"/>
+  <text class="h" x="312" y="213">Subtree data frames (0x05)</text>
+  <text class="s" x="312" y="231">joined by receivers that assemble or check blocks</text>
+  <rect class="node" x="32" y="250" width="236" height="48" rx="10"/>
+  <text class="h" x="46" y="271">Subtree groups</text>
+  <text class="mono" x="46" y="289">0xFFFC</text>
+  <path class="plane" d="M268 274 H300" marker-end="url(#b)"/>
+  <text class="h" x="312" y="271">Subtree group announcements (0x30)</text>
+  <text class="s" x="312" y="289">joined by receivers that filter by subtree group</text>
+  <rect class="node" x="32" y="308" width="236" height="48" rx="10"/>
+  <text class="h" x="46" y="329">Beacon</text>
+  <text class="mono" x="46" y="347">0xFFFD</text>
+  <path class="plane" d="M268 332 H300" marker-end="url(#b)"/>
+  <text class="h" x="312" y="329">Shard manifests (0x40), service beacons</text>
+  <text class="s" x="312" y="347">joined by every participant: how the network describes itself</text>
+  <rect class="box" x="32" y="366" width="236" height="48" rx="10"/>
+  <text class="h" x="46" y="387">Header egress</text>
+  <text class="mono" x="46" y="405">0xFFFA</text>
+  <path class="plane" d="M268 390 H300" marker-end="url(#b)"/>
+  <text class="h" x="312" y="387">Block header frames (0x07)</text>
+  <text class="s" x="312" y="405">sent by a listener to its own consumers, not on the main network</text>
+</svg>

@@ -1,0 +1,86 @@
+{
+ "title": "Interest message header",
+ "spec": "BRC-223",
+ "total": 40,
+ "desc": "The 40-byte header that starts every topic interest message: magic, protocol version, message type, flags, wire version, hops, result, a reserved byte, count, two reserved bytes, the sender ID, the token and the sequence number.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Type",
+   "size": 1,
+   "kind": "route",
+   "short": "Type"
+  },
+  {
+   "name": "Flags",
+   "size": 1,
+   "kind": "route",
+   "short": "Flags"
+  },
+  {
+   "name": "Version",
+   "size": 1,
+   "kind": "route",
+   "short": "Ver"
+  },
+  {
+   "name": "Hops",
+   "size": 1,
+   "kind": "route",
+   "short": "Hops"
+  },
+  {
+   "name": "Result",
+   "size": 1,
+   "kind": "route",
+   "short": "Result"
+  },
+  {
+   "name": "Rsv",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Rsv"
+  },
+  {
+   "name": "Count",
+   "size": 2,
+   "kind": "len",
+   "short": "Count"
+  },
+  {
+   "name": "Rsv",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Rsv"
+  },
+  {
+   "name": "SenderID",
+   "size": 8,
+   "kind": "id",
+   "note": "one sender at its address"
+  },
+  {
+   "name": "Token",
+   "size": 8,
+   "kind": "route",
+   "note": "issued by the receiver"
+  },
+  {
+   "name": "Seq",
+   "size": 8,
+   "kind": "route",
+   "note": "never 0"
+  }
+ ]
+}
