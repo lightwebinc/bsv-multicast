@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 519" width="960" height="519" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Symptom: a topic went quiet</title>
+  <desc id="d">A decision tree for a topic that stopped delivering: a silent group, interest no longer held, a publisher that stopped, or a broken delivery lane.</desc>
+  <defs><marker id="m-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker><marker id="m-plane" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker><marker id="m-pline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker><marker id="m-gline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker><marker id="m-rline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+  <style>
+    .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+    .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+    .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+    .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+    .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+    .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 6 5; }
+    .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+    .h { font-size: 14px; font-weight: 650; fill: #eef1f7; }
+    .s { font-size: 12px; fill: #b4bccb; }
+    .lab { font-size: 12px; fill: #b4bccb; }
+    .mono { font-size: 12px; fill: #b4bccb; font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .pl { font-size: 12px; fill: #e0a53a; }
+    .gl { font-size: 12px; fill: #3fbf7f; }
+    .rl { font-size: 12px; fill: #c26b6b; }
+    .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+    .plane { stroke: #5b93f5; stroke-width: 2.2; fill: none; }
+    .pline { stroke: #e0a53a; stroke-width: 1.8; fill: none; }
+    .gline { stroke: #3fbf7f; stroke-width: 1.8; fill: none; }
+    .rline { stroke: #c26b6b; stroke-width: 1.8; fill: none; stroke-dasharray: 5 4; }
+    .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 4 5; }
+  </style></defs>
+  <rect width="960" height="519" fill="#000000"/>
+  <text class="hd" x="32" y="36">Symptom: a topic went quiet</text>
+  <rect class="bad" x="32" y="58" width="896" height="34" rx="8"/>
+  <text class="h" x="44" y="80">A consumer stops receiving objects of one topic; no gaps are reported</text>
+  <path class="line" d="M232 92 L232 114" marker-end="url(#m-line)"/>
+  <rect class="node" x="32" y="114" width="400" height="64.5" rx="8"/>
+  <text class="h" x="44" y="135">Is the whole group silent</text>
+  <text class="h" x="44" y="151">(bsl_frames_received_total flat)?</text>
+  <rect class="box" x="488" y="114" width="440" height="64.5" rx="8"/>
+  <text class="s" x="500" y="134">Not a topic fault. Climb the verification ladder of Chapter 9:</text>
+  <text class="s" x="500" y="149.5">join, querier, tree, route to the source. Silence has no gap to</text>
+  <text class="s" x="500" y="165.0">alarm on.</text>
+  <path class="line" d="M432 146.25 L488 146.25" marker-end="url(#m-line)"/>
+  <text class="lab" x="460" y="140.25" text-anchor="middle">yes</text>
+  <text class="lab" x="240" y="193.5">no</text>
+  <path class="line" d="M232 178.5 L232 200.5" marker-end="url(#m-line)"/>
+  <rect class="node" x="32" y="200.5" width="400" height="66" rx="8"/>
+  <text class="h" x="44" y="221.5">Is interest no longer held upstream</text>
+  <text class="h" x="44" y="237.5">(bir_topics_unserved above 0, bir_upstream_synced</text>
+  <text class="h" x="44" y="253.5">0, bir_ready 0)?</text>
+  <rect class="bad" x="488" y="200.5" width="440" height="66" rx="8"/>
+  <text class="s" x="500" y="220.5">The interest lapsed or was refused. Read bir_topics_refused_total</text>
+  <text class="s" x="500" y="236.0">by reason.</text>
+  <path class="line" d="M432 233.5 L488 233.5" marker-end="url(#m-line)"/>
+  <text class="lab" x="460" y="227.5" text-anchor="middle">yes</text>
+  <text class="lab" x="240" y="281.5">no</text>
+  <path class="line" d="M232 266.5 L232 288.5" marker-end="url(#m-line)"/>
+  <rect class="node" x="32" y="288.5" width="400" height="50" rx="8"/>
+  <text class="h" x="44" y="309.5">Has the publisher stopped</text>
+  <text class="h" x="44" y="325.5">(bsp_beef_submissions_total flat at its ingress)?</text>
+  <rect class="box" x="488" y="288.5" width="440" height="50" rx="8"/>
+  <text class="s" x="500" y="308.5">The fault is on the publishing side. Nothing in the network is</text>
+  <text class="s" x="500" y="324.0">wrong.</text>
+  <path class="line" d="M432 313.5 L488 313.5" marker-end="url(#m-line)"/>
+  <text class="lab" x="460" y="307.5" text-anchor="middle">yes</text>
+  <text class="lab" x="240" y="353.5">no</text>
+  <path class="line" d="M232 338.5 L232 360.5" marker-end="url(#m-line)"/>
+  <rect class="node" x="32" y="360.5" width="400" height="66" rx="8"/>
+  <text class="h" x="44" y="381.5">Is the delivery lane down</text>
+  <text class="h" x="44" y="397.5">(bsl_lane_reconnects_total rising,</text>
+  <text class="h" x="44" y="413.5">bir_distributor_host_connected 0)?</text>
+  <rect class="box" x="488" y="360.5" width="440" height="66" rx="8"/>
+  <text class="s" x="500" y="380.5">The lane from the edge to the consumer is broken or slow:</text>
+  <text class="s" x="500" y="396.0">bsl_lane_drops_total, bir_distributor_host_queued_bytes.</text>
+  <path class="line" d="M432 393.5 L488 393.5" marker-end="url(#m-line)"/>
+  <text class="lab" x="460" y="387.5" text-anchor="middle">yes</text>
+  <text class="lab" x="240" y="441.5">no</text>
+  <path class="line" d="M232 426.5 L232 448.5" marker-end="url(#m-line)"/>
+  <rect class="box" x="32" y="448.5" width="896" height="49.0" rx="8"/>
+  <text class="s" x="44" y="468.5">Objects missing with no gaps and everything else healthy: the shard layout differs between a proxy and a listener, so the topic is being</text>
+  <text class="s" x="44" y="484.0">sent to a group this receiver did not join (Chapter 9).</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Every resource a frame crosses in a LAN</title>
+  <desc id="d">A frame leaves a proxy, crosses a sender NIC, a switch ingress port, the switch multicast table and an egress queue, a receiver NIC queue, a socket buffer and a worker. Each is a place to measure utilization, saturation and errors.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="330" fill="#000000"/>
+  <text class="hd" x="24" y="34">One frame, eight resources: measure each</text>
+  <rect class="node" x="24" y="70" width="104" height="84" rx="10"/>
+  <text class="h" x="34" y="94">Proxy</text>
+  <text class="s" x="34" y="113">worker,</text>
+  <text class="s" x="34" y="130">send buffer</text>
+  <path class="plane" d="M128 112 L140 112" marker-end="url(#b)"/>
+  <rect class="box" x="140" y="70" width="104" height="84" rx="10"/>
+  <text class="h" x="150" y="94">NIC out</text>
+  <text class="s" x="150" y="113">transmit</text>
+  <text class="s" x="150" y="130">queue</text>
+  <path class="plane" d="M244 112 L256 112" marker-end="url(#b)"/>
+  <rect class="box" x="256" y="70" width="104" height="84" rx="10"/>
+  <text class="h" x="266" y="94">Ingress</text>
+  <text class="s" x="266" y="113">switch port</text>
+  <text class="s" x="266" y="130">buffer</text>
+  <path class="plane" d="M360 112 L372 112" marker-end="url(#b)"/>
+  <rect class="box" x="372" y="70" width="104" height="84" rx="10"/>
+  <text class="h" x="382" y="94">Group table</text>
+  <text class="s" x="382" y="113">snooping</text>
+  <text class="s" x="382" y="130">entry (S,G)</text>
+  <path class="plane" d="M476 112 L488 112" marker-end="url(#b)"/>
+  <rect class="bad" x="488" y="70" width="104" height="84" rx="10"/>
+  <text class="h" x="498" y="94">Egress</text>
+  <text class="s" x="498" y="113">multicast</text>
+  <text class="s" x="498" y="130">queue</text>
+  <path class="plane" d="M592 112 L604 112" marker-end="url(#b)"/>
+  <rect class="bad" x="604" y="70" width="104" height="84" rx="10"/>
+  <text class="h" x="614" y="94">NIC in</text>
+  <text class="s" x="614" y="113">one receive</text>
+  <text class="s" x="614" y="130">queue</text>
+  <path class="plane" d="M708 112 L720 112" marker-end="url(#b)"/>
+  <rect class="bad" x="720" y="70" width="104" height="84" rx="10"/>
+  <text class="h" x="730" y="94">Socket</text>
+  <text class="s" x="730" y="113">receive</text>
+  <text class="s" x="730" y="130">buffer</text>
+  <path class="plane" d="M824 112 L836 112" marker-end="url(#b)"/>
+  <rect class="node" x="836" y="70" width="104" height="84" rx="10"/>
+  <text class="h" x="846" y="94">Listener</text>
+  <text class="s" x="846" y="113">worker,</text>
+  <text class="s" x="846" y="130">reassembly</text>
+  <text class="lab" x="24" y="186">Host</text>
+  <text class="lab" x="256" y="186">Switch</text>
+  <text class="lab" x="604" y="186">Host</text>
+  <path class="dash" d="M24 196 L244 196"/>
+  <path class="dash" d="M256 196 L592 196"/>
+  <path class="dash" d="M604 196 L940 196"/>
+  <text class="s" x="24" y="228">Utilization: how busy is it?   Saturation: is work waiting or being dropped?   Errors: did it report a fault?</text>
+  <rect class="box" x="24" y="246" width="912" height="62" rx="10"/>
+  <text class="rl" x="38" y="270">Red boxes are where loss usually happens: a full multicast egress queue, one overloaded receive queue, a full socket buffer.</text>
+  <text class="s" x="38" y="287">Loss there is silent to the sender. Every receiver behind that point sees a gap and asks for repair.</text>
+</svg>

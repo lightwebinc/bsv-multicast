@@ -1,0 +1,60 @@
+{
+ "title": "Block object",
+ "spec": "BRC-144",
+ "total": 120,
+ "desc": "The block object: the 80-byte block header, three 8-byte counts, the ordered subtree roots, the full coinbase transaction with no length prefix, the block height, and the length and bytes of the coinbase Merkle path.",
+ "fields": [
+  {
+   "name": "Block header",
+   "size": 80,
+   "kind": "proof",
+   "note": "carries the proof of work"
+  },
+  {
+   "name": "TransactionCount",
+   "size": 8,
+   "kind": "len"
+  },
+  {
+   "name": "SizeInBytes",
+   "size": 8,
+   "kind": "len"
+  },
+  {
+   "name": "SubtreeCount (M)",
+   "size": 8,
+   "kind": "len"
+  },
+  {
+   "name": "SubtreeHashes",
+   "size": 0,
+   "kind": "id",
+   "note": "subtree roots, in order",
+   "span": "32 x M bytes"
+  },
+  {
+   "name": "Coinbase",
+   "size": 0,
+   "kind": "data",
+   "note": "the full coinbase transaction, parsed by its own structure",
+   "span": "variable, no length prefix"
+  },
+  {
+   "name": "Height",
+   "size": 8,
+   "kind": "len"
+  },
+  {
+   "name": "CoinbaseBUMPLen",
+   "size": 8,
+   "kind": "len"
+  },
+  {
+   "name": "CoinbaseBUMP",
+   "size": 0,
+   "kind": "proof",
+   "note": "Merkle path of the coinbase (BRC-74); absent when the length is 0",
+   "span": "CoinbaseBUMPLen bytes"
+  }
+ ]
+}

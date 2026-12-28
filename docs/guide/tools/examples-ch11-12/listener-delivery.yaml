@@ -1,0 +1,11 @@
+# shard-listener in delivery mode: no multicast in this cluster (Section 19.6).
+workloadType: Deployment
+replicaCount: 2
+networking:
+  mode: unicast
+config:
+  mode: "delivery"
+  shardBits: 4
+  beaconEnabled: false
+  egressAddr: "consumer.apps.svc.cluster.local:9100"
+  egressProto: "udp"

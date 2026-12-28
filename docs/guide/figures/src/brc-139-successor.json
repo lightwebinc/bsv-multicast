@@ -1,0 +1,38 @@
+{
+ "title": "Shard manifest successor block",
+ "spec": "BRC-139",
+ "total": 24,
+ "desc": "The 24-byte successor block of a shard manifest: the next generation ID, the next shard bits, flags, two reserved bytes and the epoch at which the change takes effect.",
+ "fields": [
+  {
+   "name": "SuccessorGenerationID",
+   "size": 16,
+   "kind": "id",
+   "note": "the generation that takes over"
+  },
+  {
+   "name": "SB",
+   "size": 1,
+   "kind": "route",
+   "short": "Bits"
+  },
+  {
+   "name": "Flg",
+   "size": 1,
+   "kind": "route",
+   "short": "Flags"
+  },
+  {
+   "name": "Rsv",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Rsv"
+  },
+  {
+   "name": "TransitionEpoch",
+   "size": 4,
+   "kind": "route",
+   "note": "Unix seconds"
+  }
+ ]
+}

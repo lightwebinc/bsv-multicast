@@ -1,0 +1,33 @@
+{
+ "title": "ANNOUNCE record",
+ "spec": "BRC-223",
+ "total": 38,
+ "desc": "One record of an ANNOUNCE: the 32-byte topic ID, a 4-byte lifetime in seconds, a 2-byte extension length and the record's extensions.",
+ "fields": [
+  {
+   "name": "TopicID",
+   "size": 32,
+   "kind": "id",
+   "note": "SHA-256 of the topic name"
+  },
+  {
+   "name": "Lifetime",
+   "size": 4,
+   "kind": "len",
+   "note": "seconds"
+  },
+  {
+   "name": "ExtLen",
+   "size": 2,
+   "kind": "len",
+   "short": "ExtLen"
+  },
+  {
+   "name": "Extensions",
+   "size": 0,
+   "kind": "data",
+   "span": "ExtLen bytes",
+   "note": "for this record only"
+  }
+ ]
+}

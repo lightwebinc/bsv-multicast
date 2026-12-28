@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Addressing scopes</title>
+  <desc id="d">Two families of scope. On the left, IPv6 multicast scopes set by routers, nested: link (FF02), site (FF05), organization (FF08) and global (FF0E). On the right, what sits above the groups: a topic reaches everyone who asked for it, a consumer lane carries one consumer's topics, and a port names a class of object and a side of the fabric.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12.5px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="420" fill="#000000"/>
+  <text class="hd" x="24" y="36">Underlay scopes: set by routers</text>
+  <text class="hd" x="540" y="36">Above the groups: set by who asked</text>
+  <rect class="ring" x="24" y="52" width="480" height="350" rx="14"/>
+  <text class="mono" x="40" y="78">Global  FF0E::B:idx</text>
+  <text class="lab" x="40" y="97">across domains; source-specific joins only</text>
+  <rect class="ring" x="48" y="110" width="432" height="276" rx="14"/>
+  <text class="mono" x="64" y="136">Organization  FF08::B:idx</text>
+  <text class="lab" x="64" y="155">all sites of one operator</text>
+  <rect class="ring" x="72" y="168" width="384" height="202" rx="14"/>
+  <text class="mono" x="88" y="194">Site  FF05::B:idx</text>
+  <text class="lab" x="88" y="213">one site; the usual scope of a deployment</text>
+  <rect class="ring" x="96" y="226" width="336" height="128" rx="14"/>
+  <text class="mono" x="112" y="252">Link  FF02::B:idx</text>
+  <text class="lab" x="112" y="271">one segment; never forwarded by a router</text>
+  <rect class="node" x="120" y="290" width="288" height="50" rx="10"/>
+  <text class="h" x="264.0" y="314" text-anchor="middle">A host's interface</text>
+  <text class="lab" x="264" y="331" text-anchor="middle">joins groups with MLDv2</text>
+  <rect class="node" x="540" y="52" width="396" height="76" rx="10"/>
+  <text class="h" x="554" y="76">Topic</text>
+  <text class="s" x="554" y="95">everyone who asked for it (BRC-223),</text>
+  <text class="s" x="554" y="112">on any network the multicast plane reaches</text>
+  <rect class="node" x="540" y="142" width="396" height="76" rx="10"/>
+  <text class="h" x="554" y="166">Consumer lane</text>
+  <text class="s" x="554" y="185">one TCP stream from an edge to one consumer,</text>
+  <text class="s" x="554" y="202">carrying only the topics that consumer asked for</text>
+  <rect class="box" x="540" y="232" width="396" height="76" rx="10"/>
+  <text class="h" x="554" y="256">Port</text>
+  <text class="s" x="554" y="275">which class of object, and which side</text>
+  <text class="s" x="554" y="292">of the fabric (Section 2.4)</text>
+</svg>

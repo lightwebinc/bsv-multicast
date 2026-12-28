@@ -1,0 +1,45 @@
+{
+ "title": "Submission record",
+ "spec": "BRC-149",
+ "total": 8,
+ "desc": "The submission record: a 2-byte tag 0xBEEF, a record version, a topic count, the topic names each with a 1-byte length, a 4-byte object length and the BEEF object.",
+ "fields": [
+  {
+   "name": "Tag",
+   "size": 2,
+   "kind": "fixed",
+   "short": "0xBEEF"
+  },
+  {
+   "name": "Ver",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Ver"
+  },
+  {
+   "name": "Topics",
+   "size": 1,
+   "kind": "len",
+   "short": "Count"
+  },
+  {
+   "name": "Topic names",
+   "size": 0,
+   "kind": "id",
+   "span": "TopicCount entries",
+   "note": "each: 1-byte length (1 to 64), then the name in UTF-8"
+  },
+  {
+   "name": "ObjectLen",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "Object",
+   "size": 0,
+   "kind": "data",
+   "span": "ObjectLen bytes",
+   "note": "the BEEF object, starting with its version word"
+  }
+ ]
+}

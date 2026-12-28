@@ -1,0 +1,60 @@
+{
+ "title": "ACK body",
+ "spec": "BRC-223",
+ "base": 40,
+ "total": 60,
+ "desc": "The 60 bytes after the header of an ACK that carries a body: the last sequence number applied, the set count, the scope generation, the set digest and the minimum, default and maximum lifetimes, followed by 4-byte statuses and the answer's extensions.",
+ "fields": [
+  {
+   "name": "LastSeq",
+   "size": 8,
+   "kind": "route",
+   "note": "last applied"
+  },
+  {
+   "name": "SetCount",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "ScopeGen",
+   "size": 4,
+   "kind": "check"
+  },
+  {
+   "name": "SetDigest",
+   "size": 32,
+   "kind": "check",
+   "note": "of the topics held for this sender"
+  },
+  {
+   "name": "LifetimeMin",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "LifetimeDefault",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "LifetimeMax",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "Statuses",
+   "size": 0,
+   "kind": "route",
+   "span": "Count x 4 bytes",
+   "note": "each: record index (2), status (1), reserved (1)"
+  },
+  {
+   "name": "Extensions",
+   "size": 0,
+   "kind": "data",
+   "span": "to the end of the datagram",
+   "note": "scope, notices, assignments"
+  }
+ ]
+}

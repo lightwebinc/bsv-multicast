@@ -1,0 +1,62 @@
+{
+ "title": "Subtree group announcement",
+ "spec": "BRC-127",
+ "total": 64,
+ "desc": "The 64-byte subtree group announcement: magic, protocol version, message type 0x30, flags, a subtree ID, a 128-bit group ID, an epoch, a time to live and two reserved bytes.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Msg 0x30",
+   "size": 1,
+   "kind": "route",
+   "short": "0x30"
+  },
+  {
+   "name": "Flg",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Flg"
+  },
+  {
+   "name": "SubtreeID",
+   "size": 32,
+   "kind": "id",
+   "note": "the subtree being placed in a group"
+  },
+  {
+   "name": "GroupID",
+   "size": 16,
+   "kind": "id",
+   "note": "128-bit group of subtrees"
+  },
+  {
+   "name": "Epoch",
+   "size": 4,
+   "kind": "route",
+   "note": "Unix seconds"
+  },
+  {
+   "name": "TTL",
+   "size": 2,
+   "kind": "route",
+   "short": "TTL"
+  },
+  {
+   "name": "Rsv",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Rsv"
+  }
+ ]
+}

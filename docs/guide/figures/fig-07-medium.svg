@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Medium reference design</title>
+  <desc id="d">Two switches joined as one logical pair. Every host bonds one link to each. Roles run on separate hosts: two proxies, two listeners, two retry endpoints, one manifest sender. One switch of the pair is the MLD querier and the other stands by.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="430" fill="#000000"/>
+  <text class="hd" x="24" y="34">Medium: a switch pair, roles on their own hosts</text>
+  <rect class="box" x="180" y="66" width="250" height="64" rx="10"/>
+  <text class="h" x="194" y="90">Switch A</text>
+  <text class="s" x="194" y="109">querier</text>
+  <rect class="box" x="530" y="66" width="250" height="64" rx="10"/>
+  <text class="h" x="544" y="90">Switch B</text>
+  <text class="s" x="544" y="109">standby querier</text>
+  <path class="line" d="M430 98 L530 98"/>
+  <text class="lab" x="480" y="90" text-anchor="middle">peer link</text>
+  <rect class="node" x="24" y="230" width="132" height="70" rx="10"/>
+  <text class="h" x="34" y="254">Proxy 1</text>
+  <text class="s" x="34" y="273">source ::10</text>
+  <path class="plane" d="M74 230 L74 190 L305 190 L305 130"/>
+  <path class="plane" d="M106 230 L106 170 L655 170 L655 130"/>
+  <rect class="node" x="180" y="230" width="132" height="70" rx="10"/>
+  <text class="h" x="190" y="254">Proxy 2</text>
+  <text class="s" x="190" y="273">source ::11</text>
+  <path class="plane" d="M230 230 L230 190 L305 190 L305 130"/>
+  <path class="plane" d="M262 230 L262 170 L655 170 L655 130"/>
+  <rect class="node" x="336" y="230" width="132" height="70" rx="10"/>
+  <text class="h" x="346" y="254">Listener 1</text>
+  <path class="plane" d="M386 230 L386 190 L305 190 L305 130"/>
+  <path class="plane" d="M418 230 L418 170 L655 170 L655 130"/>
+  <rect class="node" x="492" y="230" width="132" height="70" rx="10"/>
+  <text class="h" x="502" y="254">Listener 2</text>
+  <path class="plane" d="M542 230 L542 190 L305 190 L305 130"/>
+  <path class="plane" d="M574 230 L574 170 L655 170 L655 130"/>
+  <rect class="node" x="648" y="230" width="132" height="70" rx="10"/>
+  <text class="h" x="658" y="254">Retry 1</text>
+  <text class="s" x="658" y="273">tier 0</text>
+  <path class="plane" d="M698 230 L698 190 L305 190 L305 130"/>
+  <path class="plane" d="M730 230 L730 170 L655 170 L655 130"/>
+  <rect class="node" x="804" y="230" width="132" height="70" rx="10"/>
+  <text class="h" x="814" y="254">Retry 2</text>
+  <text class="s" x="814" y="273">tier 0</text>
+  <path class="plane" d="M854 230 L854 190 L305 190 L305 130"/>
+  <path class="plane" d="M886 230 L886 170 L655 170 L655 130"/>
+  <rect class="box" x="310" y="330" width="340" height="54" rx="10"/>
+  <text class="h" x="324" y="354">Manifest sender, management hosts</text>
+  <text class="s" x="24" y="412">Failure domains: one switch, one link or one host of any role can fail with no loss of service. Each host bonds to both switches.</text>
+</svg>

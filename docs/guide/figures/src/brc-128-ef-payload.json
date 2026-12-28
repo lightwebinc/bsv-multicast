@@ -1,0 +1,26 @@
+{
+ "title": "Extended Format payload: how it is told apart",
+ "spec": "BRC-128",
+ "total": 10,
+ "desc": "The first ten bytes of a transaction payload in Extended Format: the 4-byte version, then the 6-byte marker 00 00 00 00 00 EF at payload bytes 4 to 9, then inputs, outputs and lock time.",
+ "fields": [
+  {
+   "name": "Tx version",
+   "size": 4,
+   "kind": "data",
+   "note": "little-endian"
+  },
+  {
+   "name": "EF marker",
+   "size": 6,
+   "kind": "fixed",
+   "note": "00 00 00 00 00 EF"
+  },
+  {
+   "name": "Inputs (each with the spent output's value and script), outputs, lock time",
+   "size": 0,
+   "kind": "data",
+   "span": "rest of the transaction"
+  }
+ ]
+}

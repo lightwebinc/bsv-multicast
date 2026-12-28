@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">The block header service on one host</title>
+  <desc id="d">Several independent header sources of different kinds propose headers to bheaderd. It checks the proof of work and chain rules of every header and keeps the chain with the most work. Programs on the same host read block roots from it on loopback. A source can delay it but cannot make it hold a header without the work.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .ws { font-size: 12.5px; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .plk { font-size: 12px; fill: #e0a53a; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .glk { font-size: 12px; fill: #3fbf7f; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .blk { font-size: 12px; fill: #5b93f5; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .dash { stroke: #9aa3b5; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+    </style>
+  </defs>
+  <rect width="960" height="360" fill="#000000"/>
+  <text class="hd" x="24" y="32" text-anchor="start">Headers: several sources in, one checked chain out</text>
+  <rect class="box" x="24" y="60" width="200" height="54" rx="10"/>
+  <text class="h" x="38" y="84">Bulk header files</text>
+  <text class="s" x="38" y="103">HTTPS, a folder of files</text>
+  <rect class="box" x="24" y="124" width="200" height="54" rx="10"/>
+  <text class="h" x="38" y="148">A header service</text>
+  <text class="s" x="38" y="167">chaintracks routes, HTTPS</text>
+  <rect class="box" x="24" y="188" width="200" height="54" rx="10"/>
+  <text class="h" x="38" y="212">A node</text>
+  <text class="s" x="38" y="231">node protocol, or its API</text>
+  <rect class="node" x="24" y="252" width="200" height="54" rx="10"/>
+  <text class="h" x="38" y="276">The header lane</text>
+  <text class="s" x="38" y="295">from the fabric, by an edge</text>
+  <rect class="key" x="360" y="120" width="220" height="124" rx="10"/>
+  <text class="w" x="374" y="144">bheaderd</text>
+  <text class="ws" x="374" y="163">every header: links, work,</text>
+  <text class="ws" x="374" y="179">target, checkpoints, time.</text>
+  <text class="ws" x="374" y="195">Keeps the chain with the</text>
+  <text class="ws" x="374" y="211">most work. Holds no key.</text>
+  <polyline class="pline" points="224,87 300,87 300,182 358,182" marker-end="url(#p)"/>
+  <polyline class="pline" points="224,151 300,151 300,182 358,182" marker-end="url(#p)"/>
+  <polyline class="pline" points="224,215 300,215 300,182 358,182" marker-end="url(#p)"/>
+  <polyline class="pline" points="224,279 300,279 300,182 358,182" marker-end="url(#p)"/>
+  <text class="pl" x="236" y="52" text-anchor="start">each source only proposes</text>
+  <rect class="node" x="720" y="60" width="216" height="54" rx="10"/>
+  <text class="h" x="734" y="84">overlay-engine</text>
+  <text class="s" x="734" y="103">verifies every object</text>
+  <rect class="node" x="720" y="124" width="216" height="54" rx="10"/>
+  <text class="h" x="734" y="148">overlay-bridge</text>
+  <text class="s" x="734" y="167">optional: its own check</text>
+  <rect class="box" x="720" y="188" width="216" height="54" rx="10"/>
+  <text class="h" x="734" y="212">Commands and renderers</text>
+  <text class="s" x="734" y="231">readers and publishers</text>
+  <rect class="box" x="720" y="252" width="216" height="54" rx="10"/>
+  <text class="h" x="734" y="276">A BRC-100 wallet</text>
+  <text class="s" x="734" y="295">its chain tracker</text>
+  <polyline class="pline" points="580,182 696,182 696,87 718,87" marker-end="url(#p)"/>
+  <polyline class="pline" points="580,182 696,182 696,151 718,151" marker-end="url(#p)"/>
+  <polyline class="pline" points="580,182 696,182 696,215 718,215" marker-end="url(#p)"/>
+  <polyline class="pline" points="580,182 696,182 696,279 718,279" marker-end="url(#p)"/>
+  <text class="mono" x="586" y="172" text-anchor="start">127.0.0.1:8090</text>
+  <text class="lab" x="360" y="270" text-anchor="start">A lying source is refused and counted.</text>
+  <text class="lab" x="360" y="286" text-anchor="start">A silent source can only delay.</text>
+  <text class="lab" x="360" y="316" text-anchor="start">Egress: only to the sources the operator named.</text>
+</svg>

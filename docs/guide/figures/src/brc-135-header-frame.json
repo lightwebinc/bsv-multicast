@@ -1,0 +1,67 @@
+{
+ "title": "Block header frame",
+ "spec": "BRC-135",
+ "total": 172,
+ "desc": "The block header frame, always 172 bytes: the 92-byte header with frame version 0x07, the block hash, flow fields stamped by the emitter, padding and a payload length of 80, then the 80-byte block header.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Ver 0x07",
+   "size": 1,
+   "kind": "fixed",
+   "short": "0x07"
+  },
+  {
+   "name": "Rsv",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Rsv"
+  },
+  {
+   "name": "BlockHash",
+   "size": 32,
+   "kind": "id",
+   "note": "hash of the 80 bytes below"
+  },
+  {
+   "name": "HashKey",
+   "size": 8,
+   "kind": "route",
+   "note": "emitter's flow"
+  },
+  {
+   "name": "SeqNum",
+   "size": 8,
+   "kind": "route"
+  },
+  {
+   "name": "LayoutPad32",
+   "size": 32,
+   "kind": "fixed",
+   "note": "all zeros"
+  },
+  {
+   "name": "Payload length",
+   "size": 4,
+   "kind": "len",
+   "note": "always 80"
+  },
+  {
+   "name": "Block header",
+   "size": 80,
+   "kind": "proof",
+   "note": "carries the proof of work"
+  }
+ ]
+}

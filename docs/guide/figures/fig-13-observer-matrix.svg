@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 399" width="960" height="399" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Four observers: what each can see, prove, and not see</title>
+  <desc id="d">A table of four observers of the multicast network: a fabric switch or router, a network under a clear tunnel, a network under an encrypted tunnel or a cloud provider, and an edge or relay hearing topic interest. For each: what it can see, what it can prove, and what is closed to it.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5366"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .ws { font-size: 12.5px; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .plk { font-size: 12px; fill: #e0a53a; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .glk { font-size: 12px; fill: #3fbf7f; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .rlk { font-size: 12px; fill: #c26b6b; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .blk { font-size: 12px; fill: #5b93f5; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+    </style>
+  </defs>
+  <rect width="960" height="399" fill="#000000"/>
+  <text class="hd" x="32" y="36">Four observers: what each can see, prove, and not see</text>
+  <text class="lab" x="42" y="70">Observer</text>
+  <text class="lab" x="232" y="70">Can see</text>
+  <text class="lab" x="482" y="70">Can prove (from block headers alone)</text>
+  <text class="lab" x="728" y="70">Cannot see or prove</text>
+  <rect class="box" x="32" y="78" width="896" height="75.5" rx="6"/>
+  <text class="h" x="42" y="97">Fabric switch or</text>
+  <text class="h" x="42" y="113">router</text>
+  <path class="dash" d="M222 82 L222 149.5"/>
+  <text class="s" x="232" y="97.0">which port joined which group and</text>
+  <text class="s" x="232" y="112.5">source; every frame header; every</text>
+  <text class="s" x="232" y="128.0">object</text>
+  <path class="dash" d="M472 82 L472 149.5"/>
+  <text class="pl" x="482" y="97.0">an object hashes to the ID its</text>
+  <text class="pl" x="482" y="112.5">frame names. Nothing about who sent</text>
+  <text class="pl" x="482" y="128.0">it</text>
+  <path class="dash" d="M718 82 L718 149.5"/>
+  <text class="gl" x="728" y="97.0">who put a frame on the wire</text>
+  <rect class="box" x="32" y="158.5" width="896" height="60.0" rx="6"/>
+  <text class="h" x="42" y="177.5">Network under a clear</text>
+  <text class="h" x="42" y="193.5">tunnel (GRE, AMT)</text>
+  <path class="dash" d="M222 162.5 L222 214.5"/>
+  <text class="s" x="232" y="177.5">outer addresses; inside: groups,</text>
+  <text class="s" x="232" y="193.0">sources and every frame</text>
+  <path class="dash" d="M472 162.5 L472 214.5"/>
+  <text class="pl" x="482" y="177.5">the same as the fabric: content</text>
+  <text class="pl" x="482" y="193.0">proves itself, the relay does not</text>
+  <path class="dash" d="M718 162.5 L718 214.5"/>
+  <text class="gl" x="728" y="177.5">who put a frame on the wire</text>
+  <rect class="box" x="32" y="223.5" width="896" height="75.5" rx="6"/>
+  <text class="h" x="42" y="242.5">Network under an</text>
+  <text class="h" x="42" y="258.5">encrypted tunnel; a</text>
+  <text class="h" x="42" y="274.5">cloud provider</text>
+  <path class="dash" d="M222 227.5 L222 295.0"/>
+  <text class="s" x="232" y="242.5">outer addresses, sizes, timing</text>
+  <path class="dash" d="M472 227.5 L472 295.0"/>
+  <text class="pl" x="482" y="242.5">nothing about the traffic</text>
+  <path class="dash" d="M718 227.5 L718 295.0"/>
+  <text class="gl" x="728" y="242.5">groups, topics, frames, keys:</text>
+  <text class="gl" x="728" y="258.0">everything inside</text>
+  <rect class="node" x="32" y="304.0" width="896" height="60.0" rx="6"/>
+  <text class="h" x="42" y="323.0">Edge or relay hearing</text>
+  <text class="h" x="42" y="339.0">topic interest</text>
+  <path class="dash" d="M222 308.0 L222 360.0"/>
+  <text class="s" x="232" y="323.0">which topics each address or key</text>
+  <text class="s" x="232" y="338.5">below it wants</text>
+  <path class="dash" d="M472 308.0 L472 360.0"/>
+  <text class="pl" x="482" y="323.0">in signed mode: that this key asked</text>
+  <text class="pl" x="482" y="338.5">for this topic</text>
+  <path class="dash" d="M718 308.0 L718 360.0"/>
+  <text class="gl" x="728" y="323.0">who holds the key; why it</text>
+  <text class="gl" x="728" y="338.5">wants the topic</text>
+  <text class="lab" x="32" y="383.0">Amber: provable. Green: closed to this observer. A proof ends at an object or a key, never at a named person.</text>
+</svg>

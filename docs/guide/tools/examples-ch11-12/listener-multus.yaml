@@ -1,0 +1,22 @@
+# shard-listener with a second interface on the fabric (Section 19.9).
+workloadType: DaemonSet
+nodeSelector:
+  bsv-mcast/role: listener
+networking:
+  mode: multus
+  multus:
+    networkName: mcast-fabric
+    namespace: bsv-mcast
+    interface: net1
+    fabricIPv6: "2001:db8:0:2::20/64"
+config:
+  multicastIf: "net1"
+  shardBits: 4
+  mcScope: "site"
+  sourceMode: "ssm"
+  ssmPublishersStatic:
+    - "2001:db8:0:1::10"
+    - "2001:db8:0:1::11"
+  retryEndpoints: "[2001:db8:0:2::30]:9300,[2001:db8:0:2::31]:9300"
+  egressAddr: "consumer.apps.svc.cluster.local:9100"
+  egressProto: "udp"

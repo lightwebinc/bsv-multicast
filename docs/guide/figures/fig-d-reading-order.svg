@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 338" width="960" height="338" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">The specifications, in reading order</title>
+  <desc id="d">Six steps: group addressing, transaction frames, block and control frames, the object plane and repair, topic interest, the block header service, each with the BRCs and the chapters that teach it.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5366"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .ws { font-size: 12.5px; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .plk { font-size: 12px; fill: #e0a53a; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .glk { font-size: 12px; fill: #3fbf7f; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .rlk { font-size: 12px; fill: #c26b6b; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .blk { font-size: 12px; fill: #5b93f5; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+    </style>
+  </defs>
+  <rect width="960" height="338" fill="#000000"/>
+  <text class="hd" x="32" y="36">The specifications, in reading order</text>
+  <rect class="node" x="32" y="64" width="284" height="80" rx="10"/>
+  <text class="h" x="46" y="88">1 Group addressing</text>
+  <text class="s" x="46" y="107">BRC-129, 148</text>
+  <text class="s" x="46" y="124">chapter 2</text>
+  <rect class="node" x="338" y="64" width="284" height="80" rx="10"/>
+  <text class="h" x="352" y="88">2 Transaction frames</text>
+  <text class="s" x="352" y="107">BRC-124, 128, 130</text>
+  <text class="s" x="352" y="124">chapter 3</text>
+  <path class="line" d="M316 104 L338 104" marker-end="url(#a)"/>
+  <rect class="node" x="644" y="64" width="284" height="80" rx="10"/>
+  <text class="h" x="658" y="88">3 Blocks and control</text>
+  <text class="s" x="658" y="107">BRC-127, 131 to 135,</text>
+  <text class="s" x="658" y="124">139, 142 to 144; chapter 4</text>
+  <path class="line" d="M622 104 L644 104" marker-end="url(#a)"/>
+  <rect class="node" x="32" y="176" width="284" height="80" rx="10"/>
+  <text class="h" x="46" y="200">4 Objects and repair</text>
+  <text class="s" x="46" y="219">BRC-126, 148, 149</text>
+  <text class="s" x="46" y="236">chapter 5</text>
+  <rect class="node" x="338" y="176" width="284" height="80" rx="10"/>
+  <text class="h" x="352" y="200">5 Topic interest</text>
+  <text class="s" x="352" y="219">BRC-223</text>
+  <text class="s" x="352" y="236">chapter 6</text>
+  <path class="line" d="M316 216 L338 216" marker-end="url(#a)"/>
+  <rect class="proof" x="644" y="176" width="284" height="80" rx="10"/>
+  <text class="h" x="658" y="200">6 Block header service</text>
+  <text class="s" x="658" y="219">a draft</text>
+  <text class="s" x="658" y="236">chapter 10</text>
+  <path class="line" d="M622 216 L644 216" marker-end="url(#a)"/>
+  <path class="line" d="M786 144 L786 160 L174 160 L174 176" marker-end="url(#a)"/>
+  <text class="s" x="32" y="280">Groups are addressed; frames carry transactions, blocks and objects to them; a receiver repairs what it</text>
+  <text class="s" x="32" y="297">missed and says which topics it wants; block headers let a station check what it was sent.</text>
+  <text class="bl" x="32" y="322">Blue: published (BRC-223 signed mode is an open amendment).</text>
+  <text class="pl" x="420" y="322">Amber: a draft, no number assigned.</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">The multicast network against the layer model</title>
+  <desc id="d">The network runs above transport. Frames and interest messages ride UDP, and lanes ride TCP, over ordinary IPv6 unicast and multicast. Above transport sit the multicast object plane and topic interest, and above them the overlay hosts and applications that consume objects. Beside them stands settlement: the chain and its block headers, which the plane itself carries.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12.5px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="330" fill="#000000"/>
+  <text class="lab" x="24" y="71">Application (layers 5 to 7)</text>
+  <text class="lab" x="24" y="169">Transport (layer 4)</text>
+  <text class="lab" x="24" y="225">Network (layer 3)</text>
+  <text class="lab" x="24" y="281">Link (layers 1 and 2)</text>
+  <rect class="box" x="200" y="20" width="560" height="42" rx="10"/>
+  <text class="s" x="480" y="46" text-anchor="middle">Overlay hosts and applications: unicast only, behind an edge</text>
+  <rect class="node" x="200" y="70" width="275" height="62" rx="10"/>
+  <text class="h" x="337" y="96" text-anchor="middle">Multicast object plane</text>
+  <text class="s" x="337" y="116" text-anchor="middle">frames, shards, numbers, repair</text>
+  <rect class="node" x="485" y="70" width="275" height="62" rx="10"/>
+  <text class="h" x="622" y="96" text-anchor="middle">Topic interest</text>
+  <text class="s" x="622" y="116" text-anchor="middle">who wants which topic</text>
+  <rect class="box" x="200" y="142" width="560" height="46" rx="10"/>
+  <text class="s" x="480" y="170" text-anchor="middle">UDP datagrams (frames, repair, interest)  ·  TCP streams (submit, lanes)</text>
+  <rect class="box" x="200" y="198" width="560" height="46" rx="10"/>
+  <text class="s" x="480" y="226" text-anchor="middle">IPv6 unicast and multicast  ·  MLDv2  ·  PIM source-specific trees</text>
+  <rect class="box" x="200" y="254" width="560" height="46" rx="10"/>
+  <text class="s" x="480" y="282" text-anchor="middle">Ethernet, tunnels, any link</text>
+  <rect class="proof" x="780" y="20" width="156" height="112" rx="10"/>
+  <text class="h" x="858" y="46" text-anchor="middle">Settlement</text>
+  <text class="s" x="858" y="68" text-anchor="middle">the chain and its</text>
+  <text class="s" x="858" y="85" text-anchor="middle">block headers,</text>
+  <text class="s" x="858" y="102" text-anchor="middle">which the plane</text>
+  <text class="s" x="858" y="119" text-anchor="middle">itself carries</text>
+  <text class="lab" x="858" y="170" text-anchor="middle">ordinary networking</text>
+  <text class="lab" x="858" y="186" text-anchor="middle">below this line</text>
+  <path class="dash" d="M200 137 H936"/>
+</svg>

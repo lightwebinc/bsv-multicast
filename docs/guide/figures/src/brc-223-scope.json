@@ -1,0 +1,51 @@
+{
+ "title": "Scope value",
+ "spec": "BRC-223",
+ "total": 22,
+ "desc": "The value of a scope extension: domain, shard bits, flags, a reserved byte, the 16-byte generation ID, a 2-byte count and the groups as a list of 16-bit indexes or a bitmap.",
+ "fields": [
+  {
+   "name": "Domain",
+   "size": 1,
+   "kind": "route",
+   "short": "Dom"
+  },
+  {
+   "name": "Bits",
+   "size": 1,
+   "kind": "len",
+   "short": "Bits"
+  },
+  {
+   "name": "Flags",
+   "size": 1,
+   "kind": "route",
+   "short": "Flags"
+  },
+  {
+   "name": "Rsv",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Rsv"
+  },
+  {
+   "name": "GenerationID",
+   "size": 16,
+   "kind": "id",
+   "note": "the plane's generation"
+  },
+  {
+   "name": "N",
+   "size": 2,
+   "kind": "len",
+   "short": "N"
+  },
+  {
+   "name": "Groups",
+   "size": 0,
+   "kind": "route",
+   "span": "2N bytes as a list, or N bytes as a bitmap",
+   "note": "nothing when the All flag is set"
+  }
+ ]
+}

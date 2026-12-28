@@ -1,0 +1,38 @@
+{
+ "title": "MISS, ACK and THROTTLED, the repair answers",
+ "spec": "BRC-126",
+ "total": 16,
+ "desc": "The 16-byte answer to a NACK: magic, protocol version, a message type of 0x11 MISS, 0x12 ACK or 0x13 THROTTLED, a flags byte whose meaning depends on the type, and a sequence number.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Type",
+   "size": 1,
+   "kind": "route",
+   "short": "Type"
+  },
+  {
+   "name": "Flags",
+   "size": 1,
+   "kind": "route",
+   "short": "Flags"
+  },
+  {
+   "name": "SeqNum",
+   "size": 8,
+   "kind": "route",
+   "note": "the frame answered for; 0 in a MISS"
+  }
+ ]
+}

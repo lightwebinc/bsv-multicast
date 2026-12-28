@@ -1,0 +1,69 @@
+# Host firewall for a listener. eth1 is the fabric interface.
+table inet fabric_listener {
+    set retry_endpoints {
+        type ipv6_addr
+        elements = { 2001:db8:0:2::30, 2001:db8:0:2::31 }
+    }
+
+    set management {
+        type ipv6_addr
+        flags interval
+        elements = { 2001:db8:0:f::/64 }
+    }
+
+    chain input {
+        type filter hook input priority 0; policy drop;
+
+        ct state established,related accept
+        ct state invalid drop
+        iifname "lo" accept
+
+        # The fabric is IPv6 only.
+        iifname "eth1" meta nfproto ipv4 counter drop
+
+        # Neighbor discovery and MLD. Without these the host cannot join.
+        icmpv6 type {
+            nd-neighbor-solicit, nd-neighbor-advert,
+            nd-router-solicit, nd-router-advert,
+            mld-listener-query, mld-listener-report,
+            mld-listener-done, mld2-listener-report,
+            echo-request, echo-reply,
+            packet-too-big, parameter-problem, time-exceeded
+        } accept
+
+        # Multicast frames and manifests (9001), beacons (9300).
+        iifname "eth1" ip6 daddr ff05::b:0/112 udp dport { 9001, 9300 } accept
+
+        # Repair answers. Stated outright: a reply to a NACK is not always
+        # matched by connection tracking.
+        iifname "eth1" ip6 saddr @retry_endpoints meta l4proto udp accept
+
+        # Management: SSH and the metrics endpoint.
+        iifname != "eth1" ip6 saddr @management tcp dport { 22, 9200 } accept
+
+        counter drop
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+    }
+
+    chain output {
+        type filter hook output priority 0; policy drop;
+
+        ct state established,related accept
+        oifname "lo" accept
+        icmpv6 type {
+            nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit,
+            mld-listener-report, mld-listener-done, mld2-listener-report,
+            echo-request, echo-reply, packet-too-big
+        } accept
+
+        # NACKs to the retry endpoints, and nothing else, leave by the fabric.
+        oifname "eth1" ip6 daddr @retry_endpoints udp dport 9300 accept
+        oifname "eth1" counter drop
+
+        # Delivery to consumers and everything else, off the fabric.
+        oifname != "eth1" accept
+    }
+}

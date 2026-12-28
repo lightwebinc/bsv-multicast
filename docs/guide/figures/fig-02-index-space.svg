@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">The 16-bit index space</title>
+  <desc id="d">The index is split by its first hex digit. 0 is the transaction plane, 0x0000 to 0x0FFF. 1 is the BEEF object plane, which may widen upward as far as 0x8FFF. Planes up to E are reserved, allocated from the top down. F holds a reserved band, 0xF000 to 0xF7FF, and the network service groups, 0xF800 to 0xFFFF: header egress FFFA, subtree data FFFB, subtree group announcements FFFC, beacon FFFD, block broadcast FFFE; FFFF is reserved.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12.5px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="330" fill="#000000"/>
+  <text class="hd" x="48" y="36">The index, by its first hex digit</text>
+  <rect class="key" x="48" y="60" width="54" height="56" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="w" x="75.0" y="93" text-anchor="middle">0</text>
+  <rect class="node" x="102" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="129.0" y="93" text-anchor="middle">1</text>
+  <rect class="box" x="156" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="183.0" y="93" text-anchor="middle">2</text>
+  <rect class="box" x="210" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="237.0" y="93" text-anchor="middle">3</text>
+  <rect class="box" x="264" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="291.0" y="93" text-anchor="middle">4</text>
+  <rect class="box" x="318" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="345.0" y="93" text-anchor="middle">5</text>
+  <rect class="box" x="372" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="399.0" y="93" text-anchor="middle">6</text>
+  <rect class="box" x="426" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="453.0" y="93" text-anchor="middle">7</text>
+  <rect class="box" x="480" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="507.0" y="93" text-anchor="middle">8</text>
+  <rect class="box" x="534" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="561.0" y="93" text-anchor="middle">9</text>
+  <rect class="box" x="588" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="615.0" y="93" text-anchor="middle">A</text>
+  <rect class="box" x="642" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="669.0" y="93" text-anchor="middle">B</text>
+  <rect class="box" x="696" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="723.0" y="93" text-anchor="middle">C</text>
+  <rect class="box" x="750" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="777.0" y="93" text-anchor="middle">D</text>
+  <rect class="box" x="804" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="831.0" y="93" text-anchor="middle">E</text>
+  <rect class="box" x="858" y="60" width="54" height="56" rx="0"/>
+  <text class="h" x="885.0" y="93" text-anchor="middle">F</text>
+  <path class="line" d="M51 122 v8 H99 v-8"/>
+  <text class="h" x="75.0" y="150" text-anchor="middle"></text>
+  <text class="lab" x="75.0" y="168" text-anchor="middle"></text>
+  <text class="h" x="48" y="150">Transactions</text>
+  <text class="lab" x="48" y="168">0x0000 to 0x0FFF</text>
+  <text class="lab" x="48" y="184">shard = top bits of TxID</text>
+  <path class="plane" d="M105 136 H531" marker-end="url(#b)"/>
+  <text class="h" x="318" y="222" text-anchor="middle">BEEF objects: base 0x1000,</text>
+  <text class="lab" x="318" y="240" text-anchor="middle">may widen as far as 0x8FFF</text>
+  <text class="lab" x="318" y="256" text-anchor="middle">shard = top bits of TopicID</text>
+  <path class="dash" d="M318 140 V204"/>
+  <path class="line" d="M855 136 H537" marker-end="url(#a)"/>
+  <text class="lab" x="696" y="160" text-anchor="middle">later planes are</text>
+  <text class="lab" x="696" y="176" text-anchor="middle">taken from E downward</text>
+  <path class="dash" d="M885.0 116 V196"/>
+  <rect class="box" x="598.8" y="200" width="313.2" height="112" rx="10"/>
+  <text class="h" x="610.8" y="222">F: network services</text>
+  <text class="lab" x="610.8" y="244">F000 to F7FF  reserved</text>
+  <text class="lab" x="610.8" y="261">FFFA header egress · FFFB subtree data</text>
+  <text class="lab" x="610.8" y="278">FFFC subtree groups · FFFD beacon</text>
+  <text class="lab" x="610.8" y="295">FFFE block broadcast · FFFF reserved</text>
+</svg>

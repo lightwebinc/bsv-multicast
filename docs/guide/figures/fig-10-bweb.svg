@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">A bweb web node on the network side</title>
+  <desc id="d">A browser reaches the front server on ports 443 and 80. The front server passes requests to bweb on loopback port 8480. bweb reads through a bstore gateway on loopback, which proves the key against the bucket token chain from overlay hosts and fetches blobs from providers or its own store, holding every byte to its hash. The node asks its local overlay engine for the site topic. A checker on loopback answers the name renderer.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .ws { font-size: 12.5px; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .plk { font-size: 12px; fill: #e0a53a; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .glk { font-size: 12px; fill: #3fbf7f; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .blk { font-size: 12px; fill: #5b93f5; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .dash { stroke: #9aa3b5; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+    </style>
+  </defs>
+  <rect width="960" height="420" fill="#000000"/>
+  <text class="hd" x="24" y="32" text-anchor="start">bweb: a web node is a verifying replica behind a TLS front</text>
+  <rect class="box" x="24" y="80" width="130" height="64" rx="10"/>
+  <text class="h" x="38" y="104">Browser</text>
+  <text class="s" x="38" y="123">HTTPS</text>
+  <rect class="zone" x="200" y="50" width="470" height="350" rx="12"/>
+  <text class="lab" x="212" y="68" text-anchor="start">web node</text>
+  <rect class="box" x="220" y="80" width="170" height="64" rx="10"/>
+  <text class="h" x="234" y="104">Front server</text>
+  <text class="s" x="234" y="123">TLS: 443</text>
+  <text class="s" x="234" y="139">80: redirect, ACME</text>
+  <polyline class="line" points="154,112 218,112" marker-end="url(#a)"/>
+  <rect class="key" x="460" y="80" width="190" height="64" rx="10"/>
+  <text class="w" x="474" y="104">bweb</text>
+  <text class="mono" x="474" y="123">127.0.0.1:8480</text>
+  <text class="ws" x="474" y="139">Host to site to key</text>
+  <polyline class="line" points="390,112 458,112" marker-end="url(#a)"/>
+  <rect class="node" x="460" y="190" width="190" height="76" rx="10"/>
+  <text class="h" x="474" y="214">bstore gateway</text>
+  <text class="s" x="474" y="233">reads only; loopback</text>
+  <text class="s" x="474" y="249">S3, or in process</text>
+  <polyline class="line" points="555,144 555,188" marker-end="url(#a)"/>
+  <rect class="node" x="220" y="190" width="170" height="76" rx="10"/>
+  <text class="h" x="234" y="214">overlay-engine</text>
+  <text class="s" x="234" y="233">bweb, bstore modules</text>
+  <text class="mono" x="234" y="249">:8280</text>
+  <polyline class="pline" points="458,216 392,216" marker-end="url(#p)"/>
+  <text class="plk" x="398" y="208" text-anchor="start">proofs</text>
+  <polyline class="line" points="458,248 392,248" marker-end="url(#a)"/>
+  <text class="labk" x="396" y="284" text-anchor="start">asks for topics</text>
+  <rect class="box" x="220" y="310" width="170" height="64" rx="10"/>
+  <text class="h" x="234" y="334">bweb check</text>
+  <text class="s" x="234" y="353">loopback only</text>
+  <rect class="proof" x="460" y="310" width="190" height="64" rx="10"/>
+  <text class="h" x="474" y="334">Header service</text>
+  <text class="s" x="474" y="353">block roots</text>
+  <polyline class="pline" points="555,266 555,308" marker-end="url(#p)"/>
+  <rect class="node" x="16" y="190" width="140" height="76" rx="10"/>
+  <text class="h" x="30" y="214">The site's topic</text>
+  <text class="mono" x="30" y="233">tm_bweb_&lt;id&gt;</text>
+  <text class="s" x="30" y="249">and its bucket</text>
+  <polyline class="plane" points="156,228 218,228" marker-end="url(#b)"/>
+  <rect class="node" x="730" y="190" width="206" height="76" rx="10"/>
+  <text class="h" x="744" y="214">Providers</text>
+  <text class="s" x="744" y="233">blobs over HTTPS,</text>
+  <text class="s" x="744" y="249">each held to its hash</text>
+  <polyline class="pline" points="650,228 728,228" marker-end="url(#p)"/>
+  <rect class="box" x="730" y="310" width="206" height="64" rx="10"/>
+  <text class="h" x="744" y="334">Name renderer (bdns)</text>
+  <text class="s" x="744" y="353">asks: does this address</text>
+  <text class="s" x="744" y="369">serve the site?</text>
+  <polyline class="line" points="728,342 690,342 690,388 305,388 305,376" marker-end="url(#a)"/>
+  <text class="pl" x="730" y="96" text-anchor="start">Amber: proven before a</text>
+  <text class="pl" x="730" y="112" text-anchor="start">byte is answered.</text>
+</svg>

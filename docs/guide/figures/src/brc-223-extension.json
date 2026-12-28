@@ -1,0 +1,26 @@
+{
+ "title": "Extension",
+ "spec": "BRC-223",
+ "total": 3,
+ "desc": "An extension: a 1-byte type whose top bit is the critical bit, a 2-byte length and the value.",
+ "fields": [
+  {
+   "name": "Type",
+   "size": 1,
+   "kind": "route",
+   "short": "Type"
+  },
+  {
+   "name": "Length",
+   "size": 2,
+   "kind": "len",
+   "short": "Length"
+  },
+  {
+   "name": "Value",
+   "size": 0,
+   "kind": "data",
+   "span": "Length bytes"
+  }
+ ]
+}

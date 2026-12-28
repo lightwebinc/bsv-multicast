@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">A worked numbering plan for one site</title>
+  <desc id="d">Site prefix 2001:db8::/48 split into a source segment, a receiver segment, a delivery segment, a submit segment and a management segment, with the host addresses used in Chapter 9, and the group ranges of the site at shard bits 4.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="470" fill="#000000"/>
+  <text class="hd" x="24" y="34">One site, numbered: prefix 2001:db8::/48, shard bits 4</text>
+  <rect class="node" x="24" y="56" width="176" height="180" rx="10"/>
+  <text class="h" x="34" y="80">Source segment</text>
+  <text class="mono" x="34" y="99">2001:db8:0:1::/64</text>
+  <text class="s" x="34" y="116">proxy-1  ::10</text>
+  <text class="s" x="34" y="133">proxy-2  ::11</text>
+  <text class="s" x="34" y="150">router r1  ::1</text>
+  <rect class="node" x="208" y="56" width="176" height="180" rx="10"/>
+  <text class="h" x="218" y="80">Receiver segment</text>
+  <text class="mono" x="218" y="99">2001:db8:0:2::/64</text>
+  <text class="s" x="218" y="116">listener-1  ::20</text>
+  <text class="s" x="218" y="133">listener-2  ::21</text>
+  <text class="s" x="218" y="150">retry-1  ::30</text>
+  <text class="s" x="218" y="167">retry-2  ::31</text>
+  <text class="s" x="218" y="184">manifest-1  ::40</text>
+  <text class="s" x="218" y="201">router r1  ::1</text>
+  <rect class="box" x="392" y="56" width="176" height="180" rx="10"/>
+  <text class="h" x="402" y="80">Delivery segment</text>
+  <text class="mono" x="402" y="99">2001:db8:0:3::/64</text>
+  <text class="s" x="402" y="116">listeners, second interface</text>
+  <text class="s" x="402" y="133">consumers</text>
+  <rect class="box" x="576" y="56" width="176" height="180" rx="10"/>
+  <text class="h" x="586" y="80">Submit segment</text>
+  <text class="mono" x="586" y="99">2001:db8:0:4::/64</text>
+  <text class="s" x="586" y="116">senders</text>
+  <text class="s" x="586" y="133">proxies, second interface</text>
+  <rect class="box" x="760" y="56" width="176" height="180" rx="10"/>
+  <text class="h" x="770" y="80">Management</text>
+  <text class="mono" x="770" y="99">2001:db8:0:f::/64</text>
+  <text class="s" x="770" y="116">every host</text>
+  <text class="s" x="770" y="133">never routed to the fabric</text>
+  <rect class="ring" x="24" y="250" width="912" height="180" rx="10"/>
+  <text class="h" x="40" y="274">Groups of the site (site scope, UDP port 9001 unless noted)</text>
+  <text class="mono" x="40" y="296">FF05::B:0 to FF05::B:F</text>
+  <text class="s" x="300" y="296">16 transaction shard groups</text>
+  <text class="lab" x="640" y="296">sources: ::10, ::11</text>
+  <text class="mono" x="40" y="318">FF05::B:1000 to FF05::B:100F</text>
+  <text class="s" x="300" y="318">16 BEEF shard groups</text>
+  <text class="lab" x="640" y="318">sources: ::10, ::11</text>
+  <text class="mono" x="40" y="340">FF05::B:FFFB, FF05::B:FFFC</text>
+  <text class="s" x="300" y="340">subtree data and subtree group announcements</text>
+  <text class="lab" x="640" y="340">sources: ::10, ::11</text>
+  <text class="mono" x="40" y="362">FF05::B:FFFE</text>
+  <text class="s" x="300" y="362">block broadcast</text>
+  <text class="lab" x="640" y="362">sources: ::10, ::11</text>
+  <text class="mono" x="40" y="384">FF05::B:FFFD port 9001</text>
+  <text class="s" x="300" y="384">shard manifests</text>
+  <text class="lab" x="640" y="384">source: ::40</text>
+  <text class="mono" x="40" y="406">FF05::B:FFFD port 9300</text>
+  <text class="s" x="300" y="406">retry endpoint beacons</text>
+  <text class="lab" x="640" y="406">sources: ::30, ::31</text>
+  <text class="s" x="24" y="456">Router SSM range and switch filter: FF05::B:0/112. Every source address is stable and owned by exactly one process.</text>
+</svg>

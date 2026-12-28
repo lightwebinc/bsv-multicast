@@ -1,0 +1,68 @@
+{
+ "title": "Block frame",
+ "spec": "BRC-131",
+ "total": 92,
+ "desc": "The 92-byte header of a block frame: the transaction frame layout with frame version 0x04, a message type at byte 7, the block hash in the content ID slot and 32 bytes of padding where the subtree ID would be. The payload is a whole block object.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Ver 0x04",
+   "size": 1,
+   "kind": "fixed",
+   "short": "0x04"
+  },
+  {
+   "name": "Msg",
+   "size": 1,
+   "kind": "route",
+   "short": "Msg"
+  },
+  {
+   "name": "ContentID",
+   "size": 32,
+   "kind": "id",
+   "note": "the block hash"
+  },
+  {
+   "name": "HashKey",
+   "size": 8,
+   "kind": "route",
+   "note": "flow"
+  },
+  {
+   "name": "SeqNum",
+   "size": 8,
+   "kind": "route",
+   "note": "gap detection"
+  },
+  {
+   "name": "LayoutPad32",
+   "size": 32,
+   "kind": "fixed",
+   "note": "all zeros"
+  },
+  {
+   "name": "Payload length",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "Block object",
+   "size": 0,
+   "kind": "data",
+   "note": "BRC-144, carried as it is",
+   "span": "payload length bytes"
+  }
+ ]
+}

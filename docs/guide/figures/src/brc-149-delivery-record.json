@@ -1,0 +1,26 @@
+{
+ "title": "Delivery record",
+ "spec": "BRC-149",
+ "total": 36,
+ "desc": "The delivery record an edge writes to a subscriber's stream: the 32-byte topic ID that matched, a 4-byte payload length and the frame payload unchanged.",
+ "fields": [
+  {
+   "name": "TopicID",
+   "size": 32,
+   "kind": "id",
+   "note": "the elected topic that matched"
+  },
+  {
+   "name": "PayloadLen",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "Payload",
+   "size": 0,
+   "kind": "data",
+   "span": "PayloadLen bytes",
+   "note": "the frame payload, unchanged"
+  }
+ ]
+}

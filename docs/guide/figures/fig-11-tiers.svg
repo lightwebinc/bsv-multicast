@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">The tiers of the Internet and the roles each would run</title>
+  <desc id="d">A pyramid of four tiers: transit-free backbones, regional and national providers, access networks, and customer sites. Beside each tier, the roles that fit it. Exchange points and content and cloud networks sit beside the pyramid.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.3; stroke-dasharray: 6 5; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.8; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="500" fill="#000000"/>
+  <text class="hd" x="24" y="34">Where each role sits in the tiers</text>
+  <rect class="node" x="230" y="60" width="220" height="84" rx="10"/>
+  <text class="h" x="340.0" y="90" text-anchor="middle">Transit-free backbones</text>
+  <text class="s" x="340.0" y="112" text-anchor="middle">a few, peer with each other</text>
+  <rect class="node" x="190" y="160" width="300" height="84" rx="10"/>
+  <text class="h" x="340.0" y="190" text-anchor="middle">Regional and national providers</text>
+  <text class="s" x="340.0" y="212" text-anchor="middle">buy transit, peer at exchanges</text>
+  <rect class="node" x="130" y="260" width="420" height="84" rx="10"/>
+  <text class="h" x="340.0" y="290" text-anchor="middle">Access networks</text>
+  <text class="s" x="340.0" y="312" text-anchor="middle">reach homes and offices</text>
+  <rect class="node" x="70" y="360" width="540" height="84" rx="10"/>
+  <text class="h" x="340.0" y="390" text-anchor="middle">Customer sites</text>
+  <text class="s" x="340.0" y="412" text-anchor="middle">enterprises, miners, data centers</text>
+  <path class="dash" d="M450 102 L632 102"/>
+  <path class="dash" d="M490 202 L632 202"/>
+  <path class="dash" d="M550 302 L632 302"/>
+  <path class="dash" d="M610 402 L632 402"/>
+  <text class="s" x="640" y="96">spine routers where trees branch;</text>
+  <text class="s" x="640" y="114">a shared submit address</text>
+  <text class="s" x="640" y="196">native fabric inside: ingress, spine, edges,</text>
+  <text class="s" x="640" y="214">repair tiers; borders</text>
+  <text class="s" x="640" y="296">edges and repair close to consumers;</text>
+  <text class="s" x="640" y="314">unicast delivery; a relay for interest</text>
+  <text class="s" x="640" y="396">listeners or a consumer's tunnel;</text>
+  <text class="s" x="640" y="414">interest relays</text>
+  <text class="lab" x="640" y="54">roles that fit</text>
+  <rect class="box" x="24" y="60" width="150" height="70" rx="10"/>
+  <text class="h" x="38" y="84">Exchange points</text>
+  <text class="s" x="38" y="103">neutral meeting</text>
+  <text class="s" x="38" y="120">places</text>
+  <rect class="box" x="24" y="160" width="150" height="70" rx="10"/>
+  <text class="h" x="38" y="184">Content, cloud</text>
+  <text class="s" x="38" y="203">peer widely, few</text>
+  <text class="s" x="38" y="220">or no transit</text>
+  <path class="dash" d="M174 95 L228 95"/>
+  <path class="dash" d="M174 195 L188 195"/>
+  <text class="lab" x="24" y="474">Money flows up the pyramid as transit and sideways as peering.</text>
+  <text class="lab" x="24" y="492">Tiers describe business relationships, not quality: a fabric role runs wherever one operator controls every router on the path.</text>
+</svg>

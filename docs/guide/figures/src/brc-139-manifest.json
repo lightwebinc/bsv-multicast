@@ -1,0 +1,124 @@
+{
+ "title": "Shard manifest",
+ "spec": "BRC-139",
+ "total": 64,
+ "desc": "The 64-byte header of a shard manifest: magic, protocol version, message type 0x40, flags, the announcer's address and instance, epoch, time to live, announce interval, shard bits, role, three counts, a checksum and a generation ID, followed by the groups, sources, successor and domains sections.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Msg 0x40",
+   "size": 1,
+   "kind": "route",
+   "short": "0x40"
+  },
+  {
+   "name": "Flags",
+   "size": 1,
+   "kind": "route",
+   "short": "Flags"
+  },
+  {
+   "name": "SrcIPv6",
+   "size": 16,
+   "kind": "id",
+   "note": "the announcer's address"
+  },
+  {
+   "name": "InstanceID",
+   "size": 4,
+   "kind": "id"
+  },
+  {
+   "name": "Epoch",
+   "size": 4,
+   "kind": "route",
+   "note": "Unix seconds"
+  },
+  {
+   "name": "TTL",
+   "size": 2,
+   "kind": "route",
+   "short": "TTL"
+  },
+  {
+   "name": "Interval",
+   "size": 2,
+   "kind": "route",
+   "short": "Interval"
+  },
+  {
+   "name": "SB",
+   "size": 1,
+   "kind": "route",
+   "short": "Bits"
+  },
+  {
+   "name": "Role",
+   "size": 1,
+   "kind": "route",
+   "short": "Role"
+  },
+  {
+   "name": "GroupCount",
+   "size": 2,
+   "kind": "len",
+   "short": "Groups N"
+  },
+  {
+   "name": "BitmapBytes",
+   "size": 2,
+   "kind": "len",
+   "short": "Bitmap M"
+  },
+  {
+   "name": "SourceCount",
+   "size": 2,
+   "kind": "len",
+   "short": "Sources K"
+  },
+  {
+   "name": "ManifestCRC",
+   "size": 4,
+   "kind": "check",
+   "note": "CRC32c"
+  },
+  {
+   "name": "GenerationID",
+   "size": 16,
+   "kind": "id",
+   "note": "changes when the shard bits change"
+  },
+  {
+   "name": "Groups",
+   "size": 0,
+   "kind": "route",
+   "note": "the shard groups joined",
+   "span": "2 x N bytes (list) or M bytes (bitmap)"
+  },
+  {
+   "name": "Sources",
+   "size": 0,
+   "kind": "id",
+   "note": "publisher source addresses, for (S,G) joins",
+   "span": "16 x K bytes"
+  },
+  {
+   "name": "Successor, then domains",
+   "size": 0,
+   "kind": "route",
+   "note": "a pending change of shard bits; object planes",
+   "span": "24 bytes when present; domains follow"
+  }
+ ]
+}

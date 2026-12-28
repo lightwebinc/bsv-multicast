@@ -1,0 +1,68 @@
+{
+ "title": "Anchor transaction frame",
+ "spec": "BRC-134",
+ "total": 92,
+ "desc": "The 92-byte header of an anchor transaction frame: the transaction frame layout with frame version 0x06 and 32 bytes of padding where the subtree ID would be, followed by the raw anchor transaction.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Ver 0x06",
+   "size": 1,
+   "kind": "fixed",
+   "short": "0x06"
+  },
+  {
+   "name": "Rsv",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Rsv"
+  },
+  {
+   "name": "Transaction ID",
+   "size": 32,
+   "kind": "id",
+   "note": "not used to pick a group"
+  },
+  {
+   "name": "HashKey",
+   "size": 8,
+   "kind": "route",
+   "note": "anchor flow"
+  },
+  {
+   "name": "SeqNum",
+   "size": 8,
+   "kind": "route",
+   "note": "gap detection"
+  },
+  {
+   "name": "LayoutPad32",
+   "size": 32,
+   "kind": "fixed",
+   "note": "all zeros"
+  },
+  {
+   "name": "Payload length",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "Anchor transaction",
+   "size": 0,
+   "kind": "data",
+   "note": "raw serialized transaction",
+   "span": "payload length bytes"
+  }
+ ]
+}

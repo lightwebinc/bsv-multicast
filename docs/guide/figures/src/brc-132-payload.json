@@ -1,0 +1,42 @@
+{
+ "title": "Subtree data payload",
+ "spec": "BRC-132",
+ "total": 32,
+ "desc": "The subtree data payload: a 24-byte prefix of total fees, total size and node count, then the nodes (32 bytes each for hashes only, 48 bytes each for full nodes), an 8-byte conflict count and the conflict hashes.",
+ "fields": [
+  {
+   "name": "TotalFees",
+   "size": 8,
+   "kind": "len",
+   "note": "satoshis"
+  },
+  {
+   "name": "TotalSizeBytes",
+   "size": 8,
+   "kind": "len"
+  },
+  {
+   "name": "NodeCount (N)",
+   "size": 8,
+   "kind": "len"
+  },
+  {
+   "name": "Nodes",
+   "size": 0,
+   "kind": "id",
+   "note": "full node = hash 32, fee 8, size 8",
+   "span": "32 x N bytes (hashes only) or 48 x N bytes (full nodes)"
+  },
+  {
+   "name": "ConflictCount (M)",
+   "size": 8,
+   "kind": "len"
+  },
+  {
+   "name": "ConflictHashes",
+   "size": 0,
+   "kind": "id",
+   "span": "32 x M bytes"
+  }
+ ]
+}

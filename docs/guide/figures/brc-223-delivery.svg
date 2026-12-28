@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 274" width="960" height="274" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">Delivery address value, IPv6 (BRC-223)</title>
+  <desc id="d">The value of a delivery extension for IPv6: kind, encoding, family, a reserved byte, a 2-byte port, the 16-byte address of the host or group, and for kind 3 only the 16-byte source of the group.</desc>
+  <style>
+    .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+    .h { font-size: 13.5px; font-weight: 650; fill: #eef1f7; }
+    .t { font-size: 11px; font-weight: 650; fill: #eef1f7; }
+    .s { font-size: 11.5px; fill: #b4bccb; }
+    .lab { font-size: 12px; fill: #b4bccb; }
+    .off { font-size: 11px; fill: #7d8799; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  </style>
+  <rect width="960" height="274" fill="#000000"/>
+  <text class="hd" x="64" y="34">Delivery address value, IPv6 (BRC-223)</text>
+  <text class="lab" x="928" y="34" text-anchor="end">one row = 16 bytes · offsets in bytes · 38 B fixed</text>
+  <text class="off" x="91.0" y="68" text-anchor="middle">0</text><text class="off" x="145.0" y="68" text-anchor="middle">1</text><text class="off" x="199.0" y="68" text-anchor="middle">2</text><text class="off" x="253.0" y="68" text-anchor="middle">3</text><text class="off" x="307.0" y="68" text-anchor="middle">4</text><text class="off" x="361.0" y="68" text-anchor="middle">5</text><text class="off" x="415.0" y="68" text-anchor="middle">6</text><text class="off" x="469.0" y="68" text-anchor="middle">7</text><text class="off" x="523.0" y="68" text-anchor="middle">8</text><text class="off" x="577.0" y="68" text-anchor="middle">9</text><text class="off" x="631.0" y="68" text-anchor="middle">10</text><text class="off" x="685.0" y="68" text-anchor="middle">11</text><text class="off" x="739.0" y="68" text-anchor="middle">12</text><text class="off" x="793.0" y="68" text-anchor="middle">13</text><text class="off" x="847.0" y="68" text-anchor="middle">14</text><text class="off" x="901.0" y="68" text-anchor="middle">15</text>
+    <text class="off" x="54" y="105.0" text-anchor="end">0</text>
+  <rect x="64" y="78" width="54" height="46" fill="#0b1426" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="t" x="91.0" y="98" text-anchor="middle">Kind</text>
+  <text class="s" x="91.0" y="114" text-anchor="middle">1</text>
+  <rect x="118" y="78" width="54" height="46" fill="#0b1426" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="t" x="145.0" y="98" text-anchor="middle">Enc</text>
+  <text class="s" x="145.0" y="114" text-anchor="middle">1</text>
+  <rect x="172" y="78" width="54" height="46" fill="#0b1426" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="t" x="199.0" y="98" text-anchor="middle">Fam</text>
+  <text class="s" x="199.0" y="114" text-anchor="middle">1</text>
+  <rect x="226" y="78" width="54" height="46" fill="#14171e" stroke="#4a5366" stroke-width="1.5"/>
+  <text class="t" x="253.0" y="98" text-anchor="middle">Rsv</text>
+  <text class="s" x="253.0" y="114" text-anchor="middle">1</text>
+  <rect x="280" y="78" width="108" height="46" fill="#10233f" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="t" x="334.0" y="98" text-anchor="middle">Port</text>
+  <text class="s" x="334.0" y="114" text-anchor="middle">2</text>
+  <rect x="388" y="78" width="540" height="46" fill="#10233f" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="off" x="54" y="151.0" text-anchor="end">16</text>
+  <rect x="64" y="124" width="324" height="46" fill="#10233f" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="h" x="658.0" y="98" text-anchor="middle">Address</text>
+  <text class="s" x="658.0" y="114" text-anchor="middle">16 B · the host, or the group</text>
+  <rect x="388" y="124" width="540" height="46" fill="#10233f" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="off" x="54" y="197.0" text-anchor="end">32</text>
+  <rect x="64" y="170" width="324" height="46" fill="#10233f" stroke="#5b93f5" stroke-width="1.5"/>
+  <text class="h" x="658.0" y="144" text-anchor="middle">Source (kind 3 only)</text>
+  <text class="s" x="658.0" y="160" text-anchor="middle">16 B · the group's source</text>
+  <rect x="64" y="234" width="16" height="16" fill="#0b1426" stroke="#5b93f5" stroke-width="1.5"/><text class="lab" x="88" y="247">read to forward</text><rect x="213" y="234" width="16" height="16" fill="#14171e" stroke="#4a5366" stroke-width="1.5"/><text class="lab" x="237" y="247">fixed value or reserved</text><rect x="418" y="234" width="16" height="16" fill="#10233f" stroke="#5b93f5" stroke-width="1.5"/><text class="lab" x="442" y="247">names an object or a party</text>
+</svg>

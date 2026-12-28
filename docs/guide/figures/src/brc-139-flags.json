@@ -1,0 +1,57 @@
+{
+ "title": "Shard manifest flags, byte 7",
+ "spec": "BRC-139",
+ "unit": "bits",
+ "total": 8,
+ "desc": "The eight flag bits of a shard manifest, most significant first: DomainsValid, SuccessorValid, PilotOnly, SourcesValid, SourceModeSSM, Shutdown, Authoritative, GroupsValid.",
+ "fields": [
+  {
+   "name": "Domains",
+   "size": 1,
+   "kind": "len",
+   "short": "DomainsValid"
+  },
+  {
+   "name": "Successor",
+   "size": 1,
+   "kind": "len",
+   "short": "SuccessorValid"
+  },
+  {
+   "name": "Pilot",
+   "size": 1,
+   "kind": "route",
+   "short": "PilotOnly"
+  },
+  {
+   "name": "Sources",
+   "size": 1,
+   "kind": "len",
+   "short": "SourcesValid"
+  },
+  {
+   "name": "SSM",
+   "size": 1,
+   "kind": "route",
+   "short": "SourceModeSSM"
+  },
+  {
+   "name": "Shutdown",
+   "size": 1,
+   "kind": "route",
+   "short": "Shutdown"
+  },
+  {
+   "name": "Auth",
+   "size": 1,
+   "kind": "route",
+   "short": "Authoritative"
+  },
+  {
+   "name": "Groups",
+   "size": 1,
+   "kind": "len",
+   "short": "GroupsValid"
+  }
+ ]
+}

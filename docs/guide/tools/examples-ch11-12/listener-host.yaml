@@ -1,0 +1,17 @@
+# shard-listener on host networking: one per fabric node (Section 19.9).
+workloadType: DaemonSet
+nodeSelector:
+  bsv-mcast/role: listener
+networking:
+  mode: host
+config:
+  multicastIf: "eth1"
+  shardBits: 4
+  mcScope: "site"
+  sourceMode: "ssm"
+  ssmPublishersStatic:
+    - "2001:db8:0:1::10"
+    - "2001:db8:0:1::11"
+  retryEndpoints: "[2001:db8:0:2::30]:9300,[2001:db8:0:2::31]:9300"
+  egressAddr: "consumer.apps.svc.cluster.local:9100"
+  egressProto: "udp"

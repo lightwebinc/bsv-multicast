@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">The receive path inside a listener host</title>
+  <desc id="d">Frames of one source and group hash to one NIC receive queue, are handled by one CPU core, wait in a socket receive buffer and are read by a worker. The flow does not spread across queues.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .ring { fill: none; stroke: #5b93f5; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+      .dash { stroke: #4a5366; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="960" height="360" fill="#000000"/>
+  <text class="hd" x="24" y="34">One flow, one queue: where a receiving host saturates</text>
+  <rect class="box" x="24" y="70" width="150" height="220" rx="10"/>
+  <text class="h" x="38" y="94">NIC</text>
+  <text class="s" x="38" y="113">receive-side</text>
+  <text class="s" x="38" y="130">scaling hashes</text>
+  <text class="s" x="38" y="147">source, group</text>
+  <text class="s" x="38" y="164">and ports</text>
+  <rect class="box" x="214" y="80" width="150" height="44" rx="10"/>
+  <text class="h" x="224" y="104">Queue 0</text>
+  <path class="dash" d="M174 102 L214 102"/>
+  <rect class="bad" x="214" y="132" width="150" height="44" rx="10"/>
+  <text class="h" x="224" y="156">Queue 1</text>
+  <path class="plane" d="M174 154 L214 154" marker-end="url(#b)"/>
+  <rect class="box" x="214" y="184" width="150" height="44" rx="10"/>
+  <text class="h" x="224" y="208">Queue 2</text>
+  <path class="dash" d="M174 206 L214 206"/>
+  <rect class="box" x="214" y="236" width="150" height="44" rx="10"/>
+  <text class="h" x="224" y="260">Queue 3</text>
+  <path class="dash" d="M174 258 L214 258"/>
+  <text class="rl" x="376" y="124">all frames of one</text>
+  <text class="rl" x="376" y="140">(S,G) land here</text>
+  <rect class="bad" x="520" y="120" width="130" height="70" rx="10"/>
+  <text class="h" x="530" y="144">One core</text>
+  <text class="s" x="530" y="163">interrupt and</text>
+  <text class="s" x="530" y="180">protocol work</text>
+  <rect class="bad" x="680" y="120" width="120" height="70" rx="10"/>
+  <text class="h" x="690" y="144">Socket</text>
+  <text class="s" x="690" y="163">receive</text>
+  <text class="s" x="690" y="180">buffer</text>
+  <rect class="node" x="830" y="120" width="106" height="70" rx="10"/>
+  <text class="h" x="840" y="144">Worker</text>
+  <text class="s" x="840" y="163">reads in</text>
+  <text class="s" x="840" y="180">batches</text>
+  <path class="plane" d="M364 154 L520 154" marker-end="url(#b)"/>
+  <path class="plane" d="M650 155 L680 155" marker-end="url(#b)"/>
+  <path class="plane" d="M800 155 L830 155" marker-end="url(#b)"/>
+  <text class="s" x="520" y="226">More groups and more sources spread the load across queues.</text>
+  <text class="s" x="520" y="244">More cores do not help a single flow.</text>
+  <text class="s" x="24" y="322">Watch: per-queue drops on the NIC, the backlog drop counter per core, and receive-buffer errors per socket.</text>
+</svg>

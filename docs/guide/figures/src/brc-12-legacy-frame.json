@@ -1,0 +1,49 @@
+{
+ "title": "Legacy transaction frame",
+ "spec": "BRC-12 framing, BRC-124",
+ "total": 44,
+ "desc": "The 44-byte header of the legacy transaction frame: network magic, versions, the transaction ID and the payload length, followed by the raw transaction. It has no flow or sequence fields.",
+ "fields": [
+  {
+   "name": "Network magic",
+   "size": 4,
+   "kind": "fixed",
+   "note": "0xE3E1F3E8"
+  },
+  {
+   "name": "Proto",
+   "size": 2,
+   "kind": "fixed",
+   "short": "Proto"
+  },
+  {
+   "name": "Ver 0x01",
+   "size": 1,
+   "kind": "fixed",
+   "short": "0x01"
+  },
+  {
+   "name": "Rsv",
+   "size": 1,
+   "kind": "fixed",
+   "short": "Rsv"
+  },
+  {
+   "name": "Transaction ID",
+   "size": 32,
+   "kind": "id"
+  },
+  {
+   "name": "Payload length",
+   "size": 4,
+   "kind": "len"
+  },
+  {
+   "name": "Transaction",
+   "size": 0,
+   "kind": "data",
+   "note": "raw serialized transaction",
+   "span": "payload length bytes"
+  }
+ ]
+}

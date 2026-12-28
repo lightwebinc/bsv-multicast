@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">bdns on the network side</title>
+  <desc id="d">A publisher signs zone records, including DNSSEC signatures made with P-384 keys, and submits them once. Overlay hosts carry the zone chain on its own topic. At each operator a renderer reads the zone from the local overlay host, verifies it against block headers, and writes zone files. An ordinary DNS server loads the files and answers resolvers on port 53. The renderer opens no listener.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b93f5"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a53a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf7f"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c26b6b"/></marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .proof { fill: #2a1f08; stroke: #e0a53a; stroke-width: 1.5; }
+      .seal { fill: #0a2418; stroke: #3fbf7f; stroke-width: 1.5; }
+      .bad { fill: #1f1414; stroke: #c26b6b; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #4a5366; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .ws { font-size: 12.5px; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .hd { font-size: 17px; font-weight: 650; fill: #eef1f7; }
+      .mono { font-size: 12px; fill: #eef1f7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .labk { font-size: 12px; fill: #b4bccb; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .pl { font-size: 12px; fill: #e0a53a; }
+      .gl { font-size: 12px; fill: #3fbf7f; }
+      .rl { font-size: 12px; fill: #c26b6b; }
+      .bl { font-size: 12px; fill: #5b93f5; }
+      .plk { font-size: 12px; fill: #e0a53a; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .glk { font-size: 12px; fill: #3fbf7f; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .blk { font-size: 12px; fill: #5b93f5; paint-order: stroke; stroke: #000000; stroke-width: 5px; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+      .pline { stroke: #e0a53a; stroke-width: 1.6; fill: none; }
+      .gline { stroke: #3fbf7f; stroke-width: 1.6; fill: none; }
+      .rline { stroke: #c26b6b; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .dash { stroke: #9aa3b5; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#000000"/>
+  <text class="hd" x="24" y="32" text-anchor="start">bdns: a zone is a topic; port 53 is an ordinary server</text>
+  <rect class="box" x="24" y="70" width="170" height="84" rx="10"/>
+  <text class="h" x="38" y="94">Publisher</text>
+  <text class="s" x="38" y="113">bdns: signs records</text>
+  <text class="s" x="38" y="129">and DNSSEC (P-384)</text>
+  <text class="s" x="38" y="145">with its own keys</text>
+  <rect class="node" x="250" y="80" width="170" height="64" rx="10"/>
+  <text class="h" x="264" y="104">The zone's topic</text>
+  <text class="mono" x="264" y="123">tm_bdns_&lt;chain&gt;</text>
+  <polyline class="pline" points="194,112 248,112" marker-end="url(#p)"/>
+  <text class="plk" x="198" y="104" text-anchor="start">once</text>
+  <rect class="zone" x="480" y="50" width="456" height="320" rx="12"/>
+  <text class="lab" x="492" y="68" text-anchor="start">one operator</text>
+  <rect class="node" x="500" y="80" width="190" height="64" rx="10"/>
+  <text class="h" x="514" y="104">Overlay host</text>
+  <text class="s" x="514" y="123">bdns module, ls_bdns</text>
+  <text class="mono" x="514" y="139">:8280</text>
+  <polyline class="plane" points="420,112 498,112" marker-end="url(#b)"/>
+  <rect class="key" x="500" y="190" width="190" height="84" rx="10"/>
+  <text class="w" x="514" y="214">bdns render</text>
+  <text class="ws" x="514" y="233">verifies every state</text>
+  <text class="ws" x="514" y="249">and signature;</text>
+  <text class="ws" x="514" y="265">opens no listener</text>
+  <polyline class="line" points="595,188 595,146" marker-end="url(#a)"/>
+  <text class="labk" x="602" y="172" text-anchor="start">lookup (HTTP)</text>
+  <rect class="proof" x="740" y="80" width="180" height="64" rx="10"/>
+  <text class="h" x="754" y="104">Header service</text>
+  <text class="s" x="754" y="123">block roots</text>
+  <polyline class="pline" points="690,216 716,216 716,112 738,112" marker-end="url(#p)"/>
+  <rect class="box" x="740" y="190" width="180" height="84" rx="10"/>
+  <text class="h" x="754" y="214">DNS server</text>
+  <text class="s" x="754" y="233">Knot DNS: loads the</text>
+  <text class="s" x="754" y="249">zone files; answers</text>
+  <text class="s" x="754" y="265">UDP and TCP 53</text>
+  <polyline class="line" points="690,248 738,248" marker-end="url(#a)"/>
+  <text class="lab" x="500" y="294" text-anchor="start">writes zone files, runs a reload</text>
+  <rect class="box" x="250" y="290" width="170" height="64" rx="10"/>
+  <text class="h" x="264" y="314">Resolvers</text>
+  <text class="s" x="264" y="333">validate DNSSEC</text>
+  <text class="s" x="264" y="349">as for any zone</text>
+  <polyline class="line" points="420,322 830,322 830,276" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text class="labk" x="440" y="314" text-anchor="start">DNS, port 53</text>
+  <text class="lab" x="24" y="190" text-anchor="start">Every operator that takes</text>
+  <text class="lab" x="24" y="206" text-anchor="start">the zone gets each change</text>
+  <text class="lab" x="24" y="222" text-anchor="start">once, from the plane.</text>
+</svg>

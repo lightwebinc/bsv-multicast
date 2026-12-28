@@ -1,0 +1,16 @@
+# The consumer the listener hands frames to. internalTrafficPolicy: Local
+# keeps each node's listener on that node's consumer pod.
+apiVersion: v1
+kind: Service
+metadata:
+  name: consumer
+  namespace: apps
+spec:
+  selector:
+    app: consumer
+  internalTrafficPolicy: Local
+  ports:
+    - name: frames
+      protocol: UDP
+      port: 9100
+      targetPort: 9100
