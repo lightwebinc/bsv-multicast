@@ -22,7 +22,7 @@ stays on the network side. What a bucket, a zone or an organization
 each one needs from the network, and what the network sees of it.
 
 This chapter prints port numbers. With Chapter 9, *Configuration*, and
-Appendix B it is one of the three places that do. Every number below is a
+Appendix B it is one of the places that do. Every number below is a
 default in public code, named with the setting that changes it.
 
 ## 10.1 The shape every component shares
@@ -676,7 +676,7 @@ One table for the whole stack, by the network piece that fails.
 | The header source | every verifier on the host | new records wait; reads of proven data go on | a second source of another kind |
 | A settlement leg | publishers | a change cannot be mined; reads go on | another leg; a publish is retried |
 | An overlay host | its readers | answers from the other host | catch-up when it returns |
-| A provider | readers of blobs only it holds | `503` for those objects | another advertiser; the hold market replaces it |
+| A provider | readers of blobs only it holds | `503` for those objects | another advertiser |
 
 The column to watch in operation is the second. In almost every row the
 component that notices is the one next to the failure, and it reports

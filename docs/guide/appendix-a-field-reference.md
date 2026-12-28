@@ -370,9 +370,9 @@ Taught in [Chapter 4, *Block, subtree, header, manifest and bundle frames*](04-b
 |---|---|---|---|
 | 0 | 2 | TxLen |  |
 | 2 | 32 | TxID (only when the TxIDsPresent flag is set) |  |
-| 34 | varies | Transaction | TxLen bytes; raw or Extended Format |
+| 2 or 34 | varies | Transaction | TxLen bytes; raw or Extended Format. At 2 when no TxID is present |
 
-Fixed part: 34 bytes.
+Fixed part: 2 or 34 bytes.
 
 ## BEEF object frame
 

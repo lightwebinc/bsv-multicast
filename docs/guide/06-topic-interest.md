@@ -22,8 +22,8 @@ B). No message is longer than 1,232 bytes, so none is ever fragmented on
 an IPv6 path.
 
 > **Two wire versions.** Version 0 is published. Version 1 adds signed
-> mode and reserves some code points; it is an open amendment to the
-> published text and is not yet merged upstream. Everything in this
+> mode and reserves some code points; it is an amendment to the
+> published text. Everything in this
 > chapter is version 0 unless a section says version 1. A version 1
 > station that asks for no signature serves a version 0 sender unchanged.
 
@@ -723,8 +723,8 @@ points, so that a capture can be read.
 
 The choice of critical and not critical follows from what a wrong guess
 would cost. An offer or a piece of evidence that is skipped does no harm.
-A proof that is skipped would let a hop hold a topic on terms it never
-checked, so a hop that does not understand a proof refuses the record.
+A proof that is skipped would let a hop hold a topic it never
+checked a proof for, so a hop that does not understand a proof refuses the record.
 
 ## Summary
 

@@ -20,7 +20,7 @@ Taught in [Chapter 9](09-configuration.md).
 | Port | Transport | What | Set by |
 |---|---|---|---|
 | 9001 | UDP, multicast | frames on every shard group and service group; shard manifests on the beacon group. Hop limit 1 by default at every sender (`-egress-hoplimit`) | ingress proxy `-egress-port`, listener `-listen-port`, retry endpoint `-listen-port` and `-egress-port`, manifest sender `-port` |
-| 9300 | UDP, multicast | retry endpoint beacons, on the beacon group | retry endpoint `-beacon-port` (default 9300) and listener `-beacon-port`, which must match |
+| 9300 | UDP, multicast | retry endpoint beacons, on the beacon group | the retry endpoint always sends beacons to 9300; the listener's `-beacon-port` (default 9300) must stay 9300 |
 | 9300 | UDP, unicast | NACKs to a retry endpoint, and its answers | retry endpoint `-nack-port`; announced in each beacon |
 
 ### Submitting to an ingress proxy

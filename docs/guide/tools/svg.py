@@ -8,7 +8,7 @@ A figure script imports this module, builds a Fig and saves it:
             "A proxy sends three frames; one is lost and asked for again.")
     f.heading("A frame is lost and repaired")
     f.box("node", 40, 70, 180, 64, "Ingress proxy", ["stamps each frame"])
-    f.box("proof", 300, 70, 180, 64, "Carrier", ["signed"])
+    f.box("proof", 300, 70, 180, 64, "Block header", ["proof of work"])
     f.arrow("line", 220, 102, 300, 102)
     f.save("figures/fig-NN-name.svg")
 
@@ -194,9 +194,9 @@ def sample():
         f.arrow(c, 500, y, 640, y)
         f.text(lc, 654, y + 4, f".{c} with a .{lc} label")
     f.text("bl", 654, 150 + 5 * 24 + 4, ".bl, a blue label")
-    xs = f.ladder([("Sender", 140), ("Door", 480), ("Receiver", 820)], top=280, bottom=410)
-    f.message("line", xs["Sender"], xs["Door"], 340, "a message, labeled over the line (.labk)")
-    f.message("pline", xs["Door"], xs["Receiver"], 372, "a provable one", "plk")
+    xs = f.ladder([("Sender", 140), ("Edge", 480), ("Receiver", 820)], top=280, bottom=410)
+    f.message("line", xs["Sender"], xs["Edge"], 340, "a message, labeled over the line (.labk)")
+    f.message("pline", xs["Edge"], xs["Receiver"], 372, "a provable one", "plk")
     f.message("gline", xs["Receiver"], xs["Sender"], 400, "a sealed answer", "glk")
     return f
 

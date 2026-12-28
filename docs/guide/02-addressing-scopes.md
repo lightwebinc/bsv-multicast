@@ -169,7 +169,7 @@ plan.
 
 | Port | Transport | What |
 |---|---|---|
-| 9001 | UDP | multicast frames on every group (default) |
+| 9001 | UDP | multicast frames and manifests on every group (default); beacons use 9300 |
 | 9300 | UDP | NACKs to a retry endpoint (default; each endpoint announces its own) |
 | 8725 | UDP, TCP | submit transactions to a proxy; also a consumer's transaction lane |
 | 8726 | TCP | submit subtrees (privileged) |

@@ -131,7 +131,8 @@ An attacker copies a valid frame and sends it again.
 | | |
 |---|---|
 | Who | anyone who can send to a group or to a listener |
-| Refused by | nothing needs refusing: a second copy of the same object is the same object, and receivers drop duplicates by ID |
+| Refused by | identity: a second copy of the same object is the same object, and receivers drop duplicates by ID |
+| Open | nothing |
 | Where | Chapter 3, *Transaction frames and fragmentation*; Chapter 5. Counters `bsl_frames_deduped_total`, `bsp_ingress_deduped_total` |
 
 ## 14.7 Flooding the submit side
@@ -139,7 +140,7 @@ An attacker copies a valid frame and sends it again.
 | | |
 |---|---|
 | Who | anyone who can reach an ingress proxy's submit address |
-| Bounded by | on the submit side strangers arrive by unicast. That is where rate limits and admission live. They are the proxy's and the firewall's, not a proof |
+| Bounded by | on the submit side strangers arrive by unicast. That is where rate limits and admission live. They are the proxy's and the firewall's |
 | Where | Chapter 7 (separating the planes); Chapter 9 |
 
 ## 14.8 A header source that lies
@@ -151,7 +152,8 @@ work, is exactly as sound as the block headers it holds.
 |---|---|
 | Who | whoever feeds a station its headers |
 | What a lie does | a header source is trusted for one thing: which roots are on the best chain. A source that withholds or forges that can make good proofs fail, or hold a station on a stale chain |
-| Bounded by | proof of work: a forged header must carry real work, checked by hashing. Each station uses its own local header source and should follow several independent sources, never one |
+| Refused by | proof of work: a header without the work fails a check done by hashing |
+| Bounded by | a forged header must carry real work. Each station uses its own local header source and should follow several independent sources, never one |
 | Where | Chapter 10, *Joining overlay services*; the [block header service](../brc-tbd-block-header-service.md) draft |
 | Open | a station whose every source lags does not know it from headers alone. Watch the age of the tip (Chapter 15, *Operating it*) |
 

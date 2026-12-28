@@ -164,7 +164,8 @@ Bond for availability. Do not count on it for capacity.
 
 A link aggregation group places each flow on one member link by hashing
 header fields. All frames of one source and group hash to one member.
-That keeps the flow in order, which is what you want, and it means a
+That keeps one flow's frames on one link, which is what you want, and
+it means a
 single heavy flow gets one member's capacity however many members the
 bond has. More groups and more sources spread across members; one flow
 does not.

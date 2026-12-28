@@ -167,8 +167,8 @@ signature.
 | Edge | a listener that also delivers to consumers and takes topic interest | each consumer's topics |
 | Consumer | sends topic interest to an edge; receives on streams the edge opens | nothing of the network's |
 
-Chapter 8, *Logical design*, places the roles on a site and adds the
-two that serve the others: the manifest sender, which announces the
+Chapter 8, *Logical design*, places the roles that run on a site and adds the two that serve the
+others: the manifest sender, which announces the
 network's groups and sources, and the interest relay, which carries
 topic interest toward an edge.
 

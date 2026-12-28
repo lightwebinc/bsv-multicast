@@ -167,7 +167,7 @@ made both. Two habits keep things apart.
   that interest in one says nothing about another (Chapter 10,
   *Joining overlay services*).
 
-Separation has a limit, which is the next section.
+Separation has a limit: traffic analysis (Section 13.7).
 
 ## 13.7 What is not private
 

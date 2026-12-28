@@ -56,11 +56,10 @@ Rules:
 
 | Rule | Detail |
 |---|---|
-| One subject | the multicast network: frames, groups, the object plane, repair, topic interest, and the networks that carry them. What is built on top of the network is out of scope |
-
+| One subject | the multicast network: frames, groups, the object plane, repair, topic interest, and the networks that carry them. Applications are covered only where they attach to the network (Chapter 10) |
 | Bytes are normative in one place | the specification. A chapter cites the section it draws a format from. If the two disagree the specification wins and the chapter is wrong |
 | Addresses | documentation ranges only: `2001:db8::/32`, `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`; AS 64496 to 64511; multicast examples in the scopes the specifications name |
-| Names | generic host and site names (`edge-1`, `site-a`); no real system, person or organization |
+| Names | generic host and site names (`edge-1`, `site-a`); no real host, person or organization. Public programs keep their names |
 | Words | everyday language, US English, short sentences. Define a term the first time it appears and add it to the glossary |
 | One name for a thing | the specification's word, with a daemon's name once in code type where a reader meets it on a command line: retry endpoint (`retry-endpoint`), ingress proxy (`shard-proxy`), listener (`shard-listener`), manifest sender (`shard-manifest`), interest relay (`interest-relay`), TopicID, transaction ID. The glossary (appendix C) is the list |
 | Claims | no performance figures. Say what bounds a thing, not how fast one deployment ran |
@@ -99,18 +98,6 @@ Amber and green mean the same thing in topology figures: an amber line or
 box is something a station can prove; a green one is something a station
 in the middle cannot read.
 
-**Key-map figures** are for records that have numbered or named keys and
-no fixed offsets (CBOR and JSON records): one row per key with its name,
-type and rule, in the same colors. They are generated too:
-
-```sh
-python3 tools/keymap.py figures/src/keymap/NAME.json > figures/NAME.svg
-```
-
-Their sources live in `figures/src/keymap/`, apart from the anatomy
-sources, so that every `figures/src/*.json` is an anatomy source. Never
-draw byte offsets for a record that has none.
-
 Other keys of an anatomy source: `"unit": "bits"` for a flag byte (the
 ruler counts down from the most significant bit), `"per"` (units per
 row), `"base"` (first offset), and `"short"` on a field for a cell
@@ -133,12 +120,10 @@ back. Examples share one cast, at site `2001:db8::/48` with 4 shard bits:
 | interest relay | `2001:db8:0:3::2` |
 | overlay hosts (engine, bridge, header daemon) | `2001:db8:0:3::50`, `::51` |
 | storage node, web node, name server | `2001:db8:0:3::60`, `::70`, `::80` |
-
 | topics | `tm_guide_files`, `tm_guide_index`, `tm_guide_notes` |
 | the regional provider | AS 64496, `2001:db8::/32`; shared submit address `2001:db8:ff::100` in `2001:db8:ff::/48`; customers a /48 each from `2001:db8:1000::/36` |
 | a second provider | AS 64497, shown with `2001:db8:2001::/48` to `2001:db8:2003::/48` (the one documentation /32 has to serve both) |
 | other networks; transit | AS 64498, 64499; AS 64500, 64501 |
-
 
 Examples built from a specification's vector files keep the vectors' own
 keys and addresses.
@@ -154,7 +139,7 @@ brackets (`<listener-a>`) and shorten hex with `...`; the chapter says so
 once, and the whole transcript is kept in the generator directory. 
 
 Code blocks carry a language tag (`console`, `text`, `nft`,
-`pf`, `frr`, `ini`, `json`, `yaml`). Port numbers belong to chapters 9 and 10 and
+`pf`, `frr`, `ini`, `json`, `yaml`). Port numbers belong to chapters 2, 9 and 10 and
 appendix B; other chapters name the service, not the port (a hex dump
 or a locator in a transcript may show one). Link to a specification as its file in this repository
 (`../brc-124-frame-format.md`).
@@ -188,7 +173,7 @@ classes, with a few local ones of the same colors.
 
 Figures are 960 wide; height is free. File names: `fig-NN-name.svg` or
 `chNN-name.svg` for hand-written figures, the specification's name for
-anatomy and key-map figures. Captions and tables are numbered by chapter
+anatomy figures. Captions and tables are numbered by chapter
 with a hyphen ("Figure 4-1.", "Table 4-1"), in order of appearance, and
 referred to the same way.
 Style text through classes only. A dozen boxes at most in one figure;

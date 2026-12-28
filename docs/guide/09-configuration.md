@@ -486,7 +486,7 @@ retry-endpoint \
 | `-bind-source` | the source of its beacons, so listeners can name it in their bootstrap list |
 | `-nack-addr`, `-nack-port` | the unicast address and port it announces for NACKs |
 | `-beacon-tier` | 0 is tried first; higher tiers are fallbacks |
-| `-beacon-port` | the port beacons are sent to. The default is 9300; the listeners' `-beacon-port` must be the same |
+| (no flag) | beacons always go to port 9300; a listener's `-beacon-port` must stay at that default |
 | `-egress-hoplimit` | the IPv6 hop limit of its beacons and multicast repairs. The default is 1; raise it only when listeners behind a router must hear this endpoint |
 | `-proxy-enabled`, `-upstream-retry-endpoints` | on a higher tier: pass a miss to a lower tier |
 | `-tee-listen` | on a host that also runs a proxy or listener: a loopback address where that process hands over its frames, since a host does not reliably receive its own multicast |
@@ -536,7 +536,7 @@ be changed by the flag named.
 | Port | Transport | What | Set by |
 |---|---|---|---|
 | 9001 | UDP, multicast | frames on every shard and service group; shard manifests on the beacon group | proxy `-egress-port`, listener `-listen-port`, retry endpoint `-listen-port` and `-egress-port`, manifest `-port` |
-| 9300 | UDP, multicast | retry endpoint beacons, on the beacon group | retry endpoint `-beacon-port` (default 9300) and listener `-beacon-port`, which must match |
+| 9300 | UDP, multicast | retry endpoint beacons, on the beacon group | the retry endpoint always sends beacons to 9300; the listener's `-beacon-port` (default 9300) must stay 9300 |
 | 9300 | UDP, unicast | NACKs to a retry endpoint, and its answers | retry endpoint `-nack-port`; announced in each beacon |
 
 ### Submitting to a proxy

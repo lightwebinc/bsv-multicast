@@ -49,7 +49,7 @@ entries, told apart in parentheses.
 |---|---|---|
 | **Capture** | a recording of packets taken from an interface | 15 |
 | **Catch-up** | how an overlay host fills what it missed, from a peer host over HTTP, never from the plane | 10 |
-| **Chain view** | a service a component asks whether an output is still unspent | 10 |
+| **Chain view** | a service or node that answers whether a transaction is mined, and where | 10 |
 | **Closure** | an object as stored: its blobs, each named by its hash, under one root hash | 10 |
 | **CNI** | Container Network Interface: the plugin that builds a Kubernetes cluster's pod network | 12 |
 | **Content network** | a network that holds services and peers widely, buying little or no transit | 11 |
@@ -221,7 +221,7 @@ entries, told apart in parentheses.
 | **Relay** | a hop that holds the union of interest below it and announces it upward | 6 |
 | **Renderer** | the bdns command that reads proven records and writes zone files for a stock name server | 10 |
 | **Rendezvous point** | the meeting router any-source multicast needs; not used with source-specific joins | 8 |
-| **Replay (attack)** | sending a valid frame a second time | 14 |
+| **Replay (attack)** | sending a valid frame a second time (Chapter 14 calls it a frame shown again) | 14 |
 | **Replay (interest)** | a sender says its whole wanted set again, then closes with a DIGEST | 6 |
 | **Result** | the outcome of a whole message, in an ACK | 6 |
 | **RESYNC** | message `0x53`; a poke that asks a sender to send a DIGEST now | 6 |
@@ -260,7 +260,7 @@ entries, told apart in parentheses.
 | **Source-specific join, `(S,G)`** | a join that asks for a group from one named source | 2, 8 |
 | **Source-specific range** | the group range a router treats as source-specific; here `FF0X::B` must be added to it | 8, 9 |
 | **Stamping** | the ingress proxy writing HashKey and SeqNum into a frame; a sender leaves both at zero | 3 |
-| **Station** | any host that takes part above the underlay: a proxy, a listener, a retry endpoint, an edge, an overlay host | 1 |
+| **Station** | any host that takes part above the underlay: a proxy, a listener, a retry endpoint, an edge, an overlay host | 3 |
 | **Status** | the outcome of one record | 6 |
 | **Storage gateway** | the bstore part that speaks S3 to clients and proves what it reads | 10 |
 | **Submission record** | the envelope a publisher sends: tag, topic names, object length, object | 5 |
